@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Settled Is Science? — Unit Test Study Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- LOCALFONTS -->
+<!-- Print double-sided (flip on long edge): 4 pages = 2 sheets. -->
+<style>
+  :root{--ink:#23201a;--ink-soft:#4a443a;--rule:#c9bda3;--rule-soft:#dbd0ba;--accent:#7a2f22;--accent2:#1f4e6b;--accent-warm:#9a6a2f;--good:#3f7d4f;}
+  *{box-sizing:border-box;}
+  @page{size:A4;margin:11mm 13mm;}
+  html,body{margin:0;padding:0;}
+  body{background:#e6dfd0;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:11pt;line-height:1.25;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:11mm 13mm 14mm;box-shadow:0 2px 12px rgba(0,0,0,.15);position:relative;overflow:hidden;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-warm);margin:0 0 2mm;}
+  h1{font-size:23pt;line-height:1;margin:0 0 1mm;font-weight:700;}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid var(--ink);padding-bottom:2.5mm;margin-bottom:3mm;}
+  .head .who{font-family:"JetBrains Mono",monospace;font-size:7.5pt;color:var(--ink-soft);text-align:right;line-height:1.9;}
+  .head .who span{display:inline-block;border-bottom:1px solid var(--rule);min-width:50mm;}
+  .runhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:1.5mm;margin-bottom:3mm;font-family:"JetBrains Mono",monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .kq{border:1.5px solid var(--accent);border-radius:3mm;padding:2mm 4mm;margin:0 0 2.5mm;display:flex;align-items:center;gap:4mm;background:rgba(122,47,34,.05);}
+  .kq .num{font-family:"JetBrains Mono",monospace;font-size:6.8pt;font-weight:700;letter-spacing:.12em;color:var(--accent-warm);border:1px solid var(--accent-warm);border-radius:1.5mm;padding:1mm 2mm;white-space:nowrap;}
+  .kq .q{font-style:italic;font-weight:700;font-size:12.5pt;line-height:1.15;color:var(--accent);}
+  .box{border:1px solid var(--rule);border-radius:2mm;padding:2mm 3.5mm;margin:0 0 2.5mm;background:#faf7f0;}
+  .box h3{font-family:"JetBrains Mono",monospace;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin:0 0 1mm;}
+  .box p,.box li{font-size:10.5pt;margin:0 0 .8mm;}
+  .box ul,.box ol{margin:0;padding-left:5mm;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:3mm;}
+  .plan{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:0 0 3mm;}
+  .plan div{border:1px solid var(--accent2);border-radius:1.5mm;padding:1.4mm 2.2mm;font-size:9.8pt;line-height:1.18;background:rgba(31,78,107,.035);}
+  .plan b{display:block;font-family:"JetBrains Mono",monospace;font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6mm;}
+
+  .sec-h{display:flex;align-items:baseline;gap:3mm;border-bottom:1px solid var(--rule);padding-bottom:1mm;margin:1mm 0 2mm;}
+  .sec-h .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13pt;color:var(--accent);}
+  .sec-h .t{font-weight:700;font-size:14pt;}
+  .sec-h .tag{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .intro{font-size:10.5pt;color:var(--ink-soft);margin:0 0 2mm;}
+
+  .fw{border:1.5px solid var(--accent2);border-radius:2.5mm;padding:2mm 3.5mm 1.5mm;margin:0 0 3mm;}
+  .fw .top{display:flex;align-items:baseline;gap:3mm;margin-bottom:1mm;}
+  .fw .name{font-family:"JetBrains Mono",monospace;font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);}
+  .fw .plain{font-style:italic;font-size:11pt;color:var(--ink-soft);}
+  .fw ul{margin:0 0 1.5mm;padding-left:5mm;} .fw li{font-size:10.5pt;margin:0 0 .4mm;}
+  .eg{border-left:3px solid var(--good);background:rgba(63,125,79,.06);padding:1.2mm 2.5mm;font-size:10.3pt;margin:0 0 1.5mm;}
+  .eg b{font-family:"JetBrains Mono",monospace;font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--good);margin-right:1.5mm;}
+  .fill{display:grid;grid-template-columns:1fr 1fr;gap:3mm;}
+  .fill .slot{border:1px dashed var(--rule);border-radius:1.5mm;padding:1mm 2.2mm 0;}
+  .fill .slot .lab{font-family:"JetBrains Mono",monospace;font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);}
+  .line{border-bottom:1px solid var(--rule);height:6.6mm;}
+  .stem{font-size:9.8pt;font-style:italic;color:var(--ink-soft);margin-top:.6mm;}
+
+  .cuts{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 4mm;margin:0 0 2.5mm;}
+  .cuts div{font-size:10pt;line-height:1.2;padding:.8mm 0;border-bottom:1px solid var(--rule-soft);}
+  .cuts div i{color:var(--ink-soft);}
+  .cases{column-count:2;column-gap:5mm;}
+  .cases h4{font-family:"JetBrains Mono",monospace;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.2mm 0 .8mm;break-after:avoid;}
+  .cases p{font-size:9.7pt;line-height:1.2;margin:0 0 1.1mm;break-inside:avoid;}
+  .cases p b{font-weight:700;}
+
+  .casebox{border:1.5px solid var(--accent);border-radius:2.5mm;padding:2.2mm 4mm;margin:0 0 2.5mm;background:rgba(122,47,34,.035);}
+  .casebox h3{margin:0 0 1mm;font-size:13pt;}
+  .casebox .lab{font-family:"JetBrains Mono",monospace;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .casebox p{font-size:10.3pt;margin:0 0 1mm;line-height:1.2;}
+  .pq{display:grid;grid-template-columns:30mm 1fr;gap:0 3mm;margin:0 0 1.5mm;font-size:10.4pt;}
+  .pq b.k{font-family:"JetBrains Mono",monospace;font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);padding-top:.9mm;}
+  .title{border:1px solid var(--rule);border-radius:2mm;padding:1.6mm 3mm 0;margin:0 0 2.2mm;}
+  .title .tt{font-weight:700;font-size:11pt;}
+  .title .row{display:grid;grid-template-columns:30mm 1fr;gap:0 2mm;align-items:end;}
+  .title .row span{font-family:"JetBrains Mono",monospace;font-size:6.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:1mm;}
+  .rules{border:1.5px solid var(--accent);border-radius:3mm;padding:2mm 4mm;}
+  .rules h3{font-family:"JetBrains Mono",monospace;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 1mm;}
+  .rules p,.rules li{font-size:10.4pt;margin:0 0 .6mm;}
+  .rules ul{margin:0;padding-left:5mm;}
+
+  .foot{position:absolute;left:13mm;right:13mm;bottom:7mm;font-family:"JetBrains Mono",monospace;font-size:6.5pt;color:#9b917c;display:flex;justify-content:space-between;letter-spacing:.06em;}
+  .printbtn{position:fixed;top:12px;right:14px;font-family:"JetBrains Mono",monospace;font-size:12px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;}
+  @media print{ body{background:#fff;} .page{margin:0;box-shadow:none;width:auto;height:274mm;padding:0;page-break-after:always;} .page:last-child{page-break-after:auto;} .printbtn{display:none;} .foot{left:0;right:0;bottom:0;} }
+</style>
+</head>
+<body>
+<button class="printbtn" onclick="window.print()">Print</button>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="head">
+    <div>
+      <p class="kicker">TOK · Natural Sciences · Unit Test Study Sheet</p>
+      <h1>How Settled Is Science?</h1>
+    </div>
+    <div class="who">Name <span></span><br>Group <span></span></div>
+  </div>
+
+  <div class="kq"><span class="num">UNIT QUESTION</span><span class="q">How does scientific knowledge get its authority, and what can't its methods reach?</span></div>
+
+  <div class="box">
+    <h3>The test</h3>
+    <p>Typed in PaperTrail Write, about 65 minutes. You will get <b>one case you have not seen: a claimed sign of life on another world.</b></p>
+    <p><b>Part A (about 25 min):</b> three short answers about the case, one each on <b>methods and tools</b>, <b>perspectives</b> and <b>scope</b>. Use a detail from the case in every answer.</p>
+    <p><b>Part B (about 35 min):</b> a short essay, 350–450 words, on one of the three titles on page 4. Use the case and one case from the unit.</p>
+    <p>You may bring one prep sheet (rules on page 4). Nothing else.</p>
+  </div>
+
+  <div class="plan">
+    <div><b>1 · 20 min</b>Fill in the three framework boxes with your own examples (pages 1–2).</div>
+    <div><b>2 · 15 min</b>Check the cuts and cases on page 3 against your notebook.</div>
+    <div><b>3 · 25 min</b>Run the practice case on page 4 with the three Part A questions.</div>
+    <div><b>4 · 20 min</b>Plan the three titles. Start your prep sheet.</div>
+  </div>
+
+  <div class="box">
+    <h3>Words to use correctly</h3>
+    <div class="cuts" style="margin:0">
+      <div><b>Falsifiable:</b> some observation could show the claim is wrong.</div>
+      <div><b>Independent convergence:</b> lines of evidence from different tools, teams or sources, each able to come out the other way, all agreeing.</div>
+      <div><b>Framework (paradigm):</b> the shared picture a scientific community works inside. It shapes what counts as evidence. A paradigm shift replaces it.</div>
+      <div><b>Observation vs interpretation:</b> what the tool recorded vs what knowers take it to show.</div>
+      <div><b>Known unknown vs unknown unknown:</b> a gap knowers can see and name vs one they can't yet imagine.</div>
+      <div><b>Not yet vs never:</b> a limit new evidence could move vs one no evidence could move. Ask: never according to what?</div>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="n">1</span><span class="t">The three framework questions</span><span class="tag">ask them of any case</span></div>
+  <p class="intro">These are the three questions you will ask of the new case. One example is done for you. Add <b>two more examples</b> from the unit for each: name the case, then say in one sentence what it shows.</p>
+
+  <div class="fw">
+    <div class="top"><span class="name">Methods and tools</span><span class="plain">How did knowers find this out, and how far can they trust it?</span></div>
+    <ul>
+      <li>What did the tool actually observe? What did knowers <b>conclude</b> from it? (They are not the same thing.)</li>
+      <li>Could the observation have come out the other way? If not, it can't test anything (<b>falsifiable</b>).</li>
+      <li>How uncertain is the measurement? Could the tool, or the way the data were processed, be wrong?</li>
+      <li>Are there <b>independent lines</b> of evidence: different tools, different teams, not all traced back to one source? Do they agree (<b>convergence</b>)?</li>
+    </ul>
+    <div class="eg"><b>Example</b>LIGO (2015): lasers measured a stretch far smaller than a proton. Two detectors 3,000 km apart recorded the same signal, 7 thousandths of a second apart, so local shaking is ruled out. The signal was predicted in 1916 and could have failed to appear.</div>
+    <div class="fill">
+      <div class="slot"><div class="lab">Your example · case</div><div class="line"></div><div class="stem">What it shows about methods and tools:</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      <div class="slot"><div class="lab">Your example · case</div><div class="line"></div><div class="stem">What it shows about methods and tools:</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>TOK · Natural Sciences · Unit Test Study Sheet</span><span>Over →</span></div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="runhead"><span>How settled is science? · study sheet</span><span>Part 1 · the framework, continued</span></div>
+
+  <div class="fw">
+    <div class="top"><span class="name">Scope</span><span class="plain">What can this method reach, and what can't it?</span></div>
+    <ul>
+      <li>Which <b>part</b> of the claim can be known, and which part can't?</li>
+      <li>Is the limit <b>not yet</b> (a new kind of evidence could move it) or <b>never</b>? Never according to what: the tool, or the theory?</li>
+      <li>Is it an <b>observation</b>, or what a theory says lies beyond what we can observe?</li>
+      <li>Is the claim being used <b>outside its scope</b> (right in one range, wrong outside it)?</li>
+    </ul>
+    <div class="eg"><b>Example</b>Earth's core: no one can go there. But earthquake waves revealed a core (1906) and a solid inner core (1936). It was a "not yet" that moved when knowers found a new kind of evidence.</div>
+    <div class="fill">
+      <div class="slot"><div class="lab">Your example · case</div><div class="line"></div><div class="stem">What it shows about scope:</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      <div class="slot"><div class="lab">Your example · case</div><div class="line"></div><div class="stem">What it shows about scope:</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="top"><span class="name">Perspectives</span><span class="plain">Who is looking, and what are they looking through?</span></div>
+    <ul>
+      <li>Who is the knower, and from inside which <b>framework</b>? What did they expect to find?</li>
+      <li>When two knowers disagree, where exactly do they split: on what was observed, or on what it counts as evidence for?</li>
+      <li><b>Plausible to whom?</b> Does a claim get rejected because the evidence is weak, or because it doesn't fit what the community already believes?</li>
+      <li>Who has the power to decide which claim counts?</li>
+    </ul>
+    <div class="eg"><b>Example</b>Le Verrier (1859) saw Mercury's gap from inside Newton's framework. A hidden planet, Vulcan, was the best explanation he could imagine. The real answer, a new theory of gravity, was an unknown unknown.</div>
+    <div class="fill">
+      <div class="slot"><div class="lab">Your example · case</div><div class="line"></div><div class="stem">What it shows about perspectives:</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      <div class="slot"><div class="lab">Your example · case</div><div class="line"></div><div class="stem">What it shows about perspectives:</div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    </div>
+  </div>
+
+  <div class="box" style="border-color:var(--accent2)">
+    <h3>One case, all three questions</h3>
+    <p>Pick one case from the unit (not one you used above). Answer all three questions about it in one or two sentences each.</p>
+    <div class="pq" style="margin-top:1.5mm"><b class="k">Case</b><div class="line" style="height:5.5mm"></div></div>
+    <div class="pq"><b class="k">Methods and tools</b><div><div class="line" style="height:5.5mm"></div><div class="line" style="height:5.5mm"></div></div></div>
+    <div class="pq"><b class="k">Perspectives</b><div><div class="line" style="height:5.5mm"></div><div class="line" style="height:5.5mm"></div></div></div>
+    <div class="pq"><b class="k">Scope</b><div><div class="line" style="height:5.5mm"></div><div class="line" style="height:5.5mm"></div></div></div>
+  </div>
+
+  <div class="foot"><span>TOK · Natural Sciences · Unit Test Study Sheet</span><span>Page 2</span></div>
+</div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="page">
+  <div class="runhead"><span>How settled is science? · study sheet</span><span>Part 2 · cuts and cases</span></div>
+
+  <div class="sec-h"><span class="n">2</span><span class="t">The cuts</span><span class="tag">where a claim holds, and where it stops</span></div>
+  <div class="cuts">
+    <div>Evidence that could say no vs evidence that can't <i>(phrenology; astrology vs the Neptune prediction)</i></div>
+    <div>Trying to confirm vs trying to break <i>(Wason 2-4-6; Russell's turkey)</i></div>
+    <div>Validation is a process, not a stamp <i>(peer review: Bem; bixonimania)</i></div>
+    <div>Knowing the features vs knowing which thing <i>(mystery boxes; the proton)</i></div>
+    <div>Not yet vs never <i>(Earth's core; black hole; origin of life)</i></div>
+    <div>Observation vs theory <i>(the black hole photo vs "nothing gets out")</i></div>
+    <div>Independent convergence vs one source repeated <i>(Einstein's four labs vs bixonimania)</i></div>
+    <div>A rescue that can be checked vs one that can't <i>(Neptune, Vulcan vs the kindness bump, land bridges)</i></div>
+    <div>Known unknown vs unknown unknown <i>(Mercury's orbit vs relativity)</i></div>
+    <div>Wrong vs outside its scope <i>(Newton)</i></div>
+    <div>New evidence vs a new reading of old evidence <i>(Mercury in 1915; the coastlines)</i></div>
+    <div>What observations depend on: the tool, its sensitivity, what the knower looks for <i>(LIGO; atomic clocks; the coastlines; OPERA)</i></div>
+    <div>Plausible to whom? <i>(Prusiner; Wegener; Semmelweis)</i></div>
+    <div><b>Core concepts:</b> evidence · certainty · truth · explanation · justification · objectivity · perspective · interpretation</div>
+  </div>
+
+  <div class="sec-h"><span class="n">3</span><span class="t">Cases and details to know</span><span class="tag">check against your notebook</span></div>
+  <div class="cases">
+    <h4>Lesson 1 · How scientific is it?</h4>
+    <p><b>Phrenology.</b> Around 1800 Franz Joseph Gall said the brain has 27 organs, one per faculty, and a bigger organ pushes out a bump on the skull. The Edinburgh Phrenological Society (1820) had a journal and many medical members. In the 1820s Pierre Flourens removed parts of animals' brains: no single faculty ever disappeared on its own. Heads that didn't fit were explained away ("his other organs overpowered it"). Mark Twain got opposite readings from the same phrenologist, once under a false name and once as himself. Samuel Morton used skull measurements to claim a racial ranking. The modern brain map (Broca, 1861; Henry Molaison, 1953) keeps "different parts do different jobs" but drops the bumps.</p>
+    <p><b>Astrology vs the Neptune prediction.</b> Both start from the positions of the planets. Astrology has been tested (people matching charts to personalities without knowing whose was whose) and did no better than chance. The Neptune prediction could have failed, and didn't.</p>
+    <h4>Lesson 2 · What makes evidence count?</h4>
+    <p><b>Wason's 2-4-6 task:</b> people test examples that fit their guess, not examples that could break it.</p>
+    <p><b>Russell's turkey:</b> fed every morning, so it expects food every morning, until the morning it isn't fed.</p>
+    <h4>Lesson 3 · Where the method can't reach</h4>
+    <p><b>The mystery boxes:</b> from outside you can know the features of what's inside without seeing it, but two things with the same features fit the same evidence.</p>
+    <p><b>The proton:</b> no one has ever pulled out a single quark, but electrons fired at protons (Stanford, 1968) bounced off hard points inside.</p>
+    <p><b>Black holes:</b> nothing that crosses the event horizon gets back out. The outside has been observed: ripples in 2015, a photo in 2019.</p>
+    <p><b>Earth's core:</b> earthquake waves revealed a core (1906) and a solid inner core (1936).</p>
+    <p><b>The origin of life:</b> the event left no record of itself. Models show what could have happened, not what did.</p>
+    <h4>Lesson 4 · Can science correct its own mistakes?</h4>
+    <p><b>Bixonimania:</b> an eye disease made up in 2024 by a researcher as a test, posted in fake preprints. AI chatbots described it as real, and a peer-reviewed paper cited it (November 2024). A journalist, not a reviewer, caught it. Retracted March 2026.</p>
+    <p><b>Bem (2011):</b> a published study claiming people can sense the future. It passed peer review. Other labs repeated it and found nothing; the journal refused to publish one failed repeat.</p>
+    <p><b>Antidepressant trials:</b> of 74 trials, 23 never appeared in journals. The published record looked 94% positive; the full record was 51%.</p>
+    <p><b>Prusiner (1982):</b> his claim that a protein alone (a prion) could cause disease was called heresy for years. Nobel Prize, 1997.</p>
+    <h4>Lesson 5 · Settled science?</h4>
+    <p><b>Neptune (1846):</b> Uranus was off course; Le Verrier predicted an unseen planet; Galle found it about one degree from the prediction.</p>
+    <p><b>Mercury and Vulcan:</b> Mercury's orbit turns 43 arcseconds a century more than Newton allows. Le Verrier predicted a hidden planet, Vulcan (1859). It was never found. Einstein's theory (1915) gave exactly the missing 43.</p>
+    <p><b>Einstein's four labs:</b> a raised clock runs faster (33 cm, 2010; GPS clocks gain about 38 millionths of a second a day); light bends (1919 eclipse: 1.75 arcseconds, twice the Newton-style figure); ripples in space (LIGO, 2015); a black hole's shadow the predicted size (2019).</p>
+    <p><b>OPERA (2011):</b> neutrinos measured travelling faster than light. Months later the cause was found: a loose fibre-optic cable.</p>
+    <h4>Knowers and knowledge · power</h4>
+    <p><b>Continental drift.</b> Alfred Wegener (1912): the coastlines of South America and Africa fit, and the same fossils (such as Mesosaurus) appear on both sides of the ocean. Rejected: no known force could move a continent; land bridges were said to explain the fossils. In the 1950s and 1960s, seafloor magnetic stripes and mid-ocean ridges were found; plate tectonics was accepted by the late 1960s.</p>
+    <p><b>Semmelweis (Vienna, 1847).</b> One maternity clinic, run by doctors who also did autopsies, had far more deaths than the clinic run by midwives. Handwashing with chlorinated lime cut deaths (from as high as 15.8% to 1.27%). Senior doctors rejected it: he had no theory of why it worked, he was junior, and his claim blamed them. Germ theory came later.</p>
+  </div>
+
+  <div class="foot"><span>TOK · Natural Sciences · Unit Test Study Sheet</span><span>Over →</span></div>
+</div>
+
+<!-- ============ PAGE 4 ============ -->
+<div class="page">
+  <div class="runhead"><span>How settled is science? · study sheet</span><span>Part 3 · practice · Part 4 · plan</span></div>
+
+  <div class="sec-h"><span class="n">4</span><span class="t">Practice case</span><span class="tag">the same kind of case as the test</span></div>
+  <div class="casebox">
+    <span class="lab">Practice case</span>
+    <h3>A possible sign of life in a rock from Mars</h3>
+    <p>In 1984 scientists in Antarctica picked up a 2-kilogram rock now called ALH84001. Tests showed it came from Mars: it formed about 4 billion years ago, was blasted into space by an impact, and landed on Earth about 13,000 years ago.</p>
+    <p>In August 1996 a NASA team led by David McKay announced that the rock might contain traces of ancient life from Mars. Using powerful microscopes and chemical tests, they reported four features: small globules of carbonate minerals, which on Earth usually form in water; organic molecules; tiny magnetic crystals shaped like those some bacteria make; and worm-like shapes that looked like fossil bacteria. The team took samples from deep inside the rock to avoid contamination from the Antarctic ice.</p>
+    <p>Other scientists examined each feature. The worm-like shapes were 20 to 100 nanometres across, smaller than any living cell known at the time. Non-living chemistry could make the carbonates and the organic molecules, and some of the organic molecules might have come from Earth. The magnetic crystals were the hardest to explain away. Today most scientists do not accept the claim, but the debate has never fully ended.</p>
+  </div>
+  <p class="intro" style="margin-bottom:1.5mm">Answer in your notebook, a short paragraph each, with one detail from the case in every answer. These are the same questions as Part A.</p>
+  <div class="pq"><b class="k">1 · Methods and tools</b><div>What did the team actually observe, and what did they conclude from it? Find a detail that shows how uncertain the evidence was. What does that detail do to how certain the team can be?</div></div>
+  <div class="pq"><b class="k">2 · Perspectives</b><div>The NASA team and the other scientists looked at the same rock and reached different conclusions. Where exactly do they split? What does that show about how much an observation depends on the knower?</div></div>
+  <div class="pq"><b class="k">3 · Scope</b><div>Is "there was once life on Mars" a "not yet" or a "never" for the natural sciences? What would have to happen for science to change its mind about this claim, in either direction? Use the words "independent convergence".</div></div>
+
+  <div class="sec-h" style="margin-top:2.5mm"><span class="n">5</span><span class="t">Plan the titles</span><span class="tag">Part B · choose one on the day</span></div>
+  <div class="title"><div class="tt">1. "Science changes its mind when the evidence changes, and only then." To what extent do you agree?</div>
+    <div class="row"><span>Knowledge question</span><div class="line" style="height:5mm"></div></div>
+    <div class="row"><span>Claim · case</span><div class="line" style="height:5.5mm"></div></div>
+    <div class="row"><span>Cut · case</span><div class="line" style="height:5.5mm"></div></div></div>
+  <div class="title"><div class="tt">2. "What scientists can know is decided by the tools they have." Discuss.</div>
+    <div class="row"><span>Knowledge question</span><div class="line" style="height:5mm"></div></div>
+    <div class="row"><span>Claim · case</span><div class="line" style="height:5.5mm"></div></div>
+    <div class="row"><span>Cut · case</span><div class="line" style="height:5.5mm"></div></div></div>
+  <div class="title"><div class="tt">3. "When experts disagree about the same evidence, no one can know who is right." Discuss with reference to the natural sciences.</div>
+    <div class="row"><span>Knowledge question</span><div class="line" style="height:5mm"></div></div>
+    <div class="row"><span>Claim · case</span><div class="line" style="height:5.5mm"></div></div>
+    <div class="row"><span>Cut · case</span><div class="line" style="height:5.5mm"></div></div></div>
+
+  <div class="rules">
+    <h3>Your prep sheet</h3>
+    <ul>
+      <li>One side of paper, handwritten, made at home. Any help allowed, including AI. Hand it in with your test.</li>
+      <li>If a sentence appears word for word on your sheet and in your answer, it earns nothing. Your sheet should hold tools, not paragraphs: your three framework questions, cuts, cases and key details.</li>
+      <li>Your essay must turn the title into a knowledge question, make a claim and test it against a detail in a case, make a second, different cut, and say where the line falls. Use at least two of scope, methods and tools, perspectives, and two core concepts, doing real work.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>TOK · Natural Sciences · Unit Test Study Sheet</span><span>Sources: lesson materials · ALH84001: Science, 1996; NASA</span></div>
+</div>
+</body>
+</html>

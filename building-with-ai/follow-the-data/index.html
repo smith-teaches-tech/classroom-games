@@ -100,7 +100,7 @@
 
   /* Section 1: delivery */
   .s1 { display: grid; grid-template-columns: 1fr 270px; gap: 22px; align-items: start; }
-  .flow { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr; align-items: center; gap: 4px; }
+  .flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: center; gap: 4px; }
   .node {
     border: 2px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center;
     background: #fff; font-weight: 600; font-size: 0.95rem; transition: all .25s;
@@ -220,6 +220,8 @@
         <div class="node" id="n-server"><span class="ico">🗄️</span>FoodRush server<small>collects every order</small></div>
         <div class="arrow" id="a-2">⇄</div>
         <div class="node" id="n-app"><span class="ico">📱</span>Your app<small>shows you the map</small></div>
+        <div class="arrow" id="a-3">⇄</div>
+        <div class="node" id="n-map"><span class="ico">🗺️</span>Map service<small>like Google Maps</small></div>
       </div>
 
       <div class="msg" id="msg">
@@ -256,7 +258,7 @@
   </div>
 
   <div class="takeaway">
-    <b>The big idea:</b> your app sends a <b>question</b> (just a web address). The server builds an <b>answer</b> in its own shape, as JSON, and sends it back. Your app picks out the parts it needs. Your app only finds out something new when it <b>asks again</b>.
+    <b>The big idea:</b> your app sends a <b>question</b> (just a web address). The server builds an <b>answer</b> in its own shape, usually as JSON, and sends it back. Your app picks out the parts it needs, and only finds out something new when it <b>asks again</b>. Most apps use more than one API: FoodRush uses its own server for the order and a map service for the map.
   </div>
 </section>
 
@@ -308,43 +310,8 @@
 </section>
 
 <!-- ============ SECTION 3 ============ -->
-<section class="card" id="s3">
-  <h2><span class="num">3</span> Break it</h2>
-  <p class="intro">Both apps below show how many minutes until the food arrives. The careless app trusts every answer. The careful app checks first. Break the answer and see what each app does.</p>
-
-  <div class="row" id="breaks">
-    <button class="btn small" data-s="good">Normal answer</button>
-    <button class="btn small ghost" data-s="renamed">Server renames a label</button>
-    <button class="btn small ghost" data-s="empty">Value is empty</button>
-    <button class="btn small ghost" data-s="broken">Missing comma</button>
-    <button class="btn small ghost" data-s="down">Server is down</button>
-  </div>
-
-  <p class="label" style="margin-top:16px">What the server sent</p>
-  <pre class="raw" id="raw3"></pre>
-
-  <div class="apps">
-    <div class="mini" id="careless">
-      <div class="appbar">FoodRush</div>
-      <span class="tag careless">Careless app</span>
-      <div class="body" id="careless-body"></div>
-    </div>
-    <div class="mini" id="careful">
-      <div class="appbar">FoodRush</div>
-      <span class="tag careful">Careful app</span>
-      <div class="body" id="careful-body"></div>
-    </div>
-  </div>
-  <div class="why" id="why3"></div>
-
-  <div class="takeaway">
-    <b>Try to break your own app on purpose.</b> APIs change, go down, and send empty values. A good app checks the answer before using it and never shows a blank screen.
-  </div>
-</section>
-
-<!-- ============ SECTION 4 ============ -->
 <section class="card" id="s4">
-  <h2><span class="num">4</span> Where does the code run?</h2>
+  <h2><span class="num">3</span> Where does the code run?</h2>
   <p class="intro">Your project uses three places. Each one has a different job.</p>
 
   <div class="places">
@@ -368,47 +335,33 @@
   <h3>Where should each thing go?</h3>
   <div class="items" id="items"></div>
 
-  <div class="myth">
-    <b>Myth:</b> "GitHub Pages is static, so my page can't show new data."<br>
-    <b>Truth:</b> the <i>files</i> don't change, but the code inside them runs in the browser, and the browser can ask for new data any time. Your Build 2 app did this every time it loaded posts from Supabase.
-  </div>
 
   <div class="takeaway">
     <b>GitHub Pages delivers your code. The browser runs it. Supabase runs the code that has to stay hidden.</b>
   </div>
 </section>
 
-<!-- ============ SECTION 5 ============ -->
+<!-- ============ SECTION 4 ============ -->
 <section class="card" id="s5">
-  <h2><span class="num">5</span> Your Build 4 site</h2>
-  <p class="intro">Your live site asks your Edge Function. Your Edge Function asks two APIs, keeps only what your page needs, and sends back one small answer. Here's an example: "the weather below the space station."</p>
+  <h2><span class="num">4</span> Your Build 4 site</h2>
+  <p class="intro">Your live site asks your Edge Function. Your Edge Function asks the API, keeps only what your page needs, and sends back one small answer. If the API needs a key, the key stays inside your Edge Function as a secret. Here's an example: a live space station tracker.</p>
 
   <div class="chain">
-    <div class="node"><span class="ico">💻</span>Your page<small>asks every 60 seconds</small></div>
+    <div class="node"><span class="ico">💻</span>Your page<small>asks every 30 seconds</small></div>
     <div class="arrow active">⇄</div>
-    <div class="node"><span class="ico">🔒</span>Your Edge Function<small>asks both APIs, builds one answer</small></div>
+    <div class="node"><span class="ico">🔒</span>Your Edge Function<small>asks the API, keeps the key, builds one small answer</small></div>
     <div class="arrow active">⇄</div>
-    <div class="stack">
-      <div class="node a">🛰️ API A: Where is the ISS?</div>
-      <div class="node b">🌦️ API B: Weather at that spot</div>
-    </div>
+    <div class="node a"><span class="ico">🛰️</span>The API<small>wheretheiss.at</small></div>
   </div>
 
-  <div class="two">
-    <div class="src-a">
-      <p class="label">Step 1 · Your function asks API A</p>
-      <div class="qurl">https://api.wheretheiss.at/v1/satellites/25544</div>
-      <pre class="json" id="j-a"></pre>
-    </div>
-    <div class="src-b">
-      <p class="label">Step 2 · Your function uses API A's answer to ask API B</p>
-      <div class="qurl" id="q-b"></div>
-      <pre class="json" id="j-b"></pre>
-    </div>
+  <div class="src-a">
+    <p class="label">Step 1 · Your function asks the API</p>
+    <div class="qurl">https://api.wheretheiss.at/v1/satellites/25544</div>
+    <pre class="json" id="j-a"></pre>
   </div>
 
-  <h3>Step 3 · Build your function's answer</h3>
-  <p class="intro" style="margin-bottom:8px">Your page shows the station on a map and the temperature below it. Click the values your page needs, in either answer above. Click again to remove one. Keep it small: leave out anything your page won't use.</p>
+  <h3>Step 2 · Build your function's answer</h3>
+  <p class="intro" style="margin-bottom:8px">Your page shows the station on a map and how fast it's going. Click the values your page needs in the API's answer. Click again to remove one. Keep it small: leave out anything your page won't use.</p>
 
   <div class="answer-box">
     <div>
@@ -424,15 +377,28 @@
       <p class="label">Your page</p>
       <div class="preview" id="preview">
         <div style="font-size:2.2rem">🛰️</div>
-        <div class="big" id="pv-temp">—</div>
+        <div class="big" id="pv-speed">—</div>
         <div id="pv-pos" style="color:var(--muted)">Pick some values first.</div>
         <div id="pv-time" style="color:var(--muted);font-size:0.85rem;margin-top:6px"></div>
       </div>
     </div>
   </div>
 
+  <h3>Step 3 · Make it more than a copy</h3>
+  <p class="intro" style="margin-bottom:8px">Showing the API's numbers is the start. Your extension makes your site do something the API doesn't do by itself. Two ways:</p>
+  <div class="two">
+    <div class="item">
+      <div class="what">🔗 Combine it with a second API</div>
+      <div style="font-size:0.95rem">Use one API's answer to ask another. Your function takes the station's position and asks a weather API: "What's the weather right below the ISS?"</div>
+    </div>
+    <div class="item">
+      <div class="what">🧮 Use the data</div>
+      <div style="font-size:0.95rem">Work something out from the numbers. "The ISS is 3,214 km from Dhahran right now." "It went 900 km since you opened this page." "Alert! It's passing over Saudi Arabia."</div>
+    </div>
+  </div>
+
   <div class="plan">
-    <b>Plan your site:</b> My live <span class="blank"></span> site shows <span class="blank"></span> from <span class="blank"></span> and <span class="blank"></span> from <span class="blank"></span>. It asks for new data every <span class="blank"></span> because the data changes every <span class="blank"></span>.
+    <b>Plan your site:</b> My live <span class="blank"></span> site shows <span class="blank"></span> from the <span class="blank"></span> API. It asks for new data every <span class="blank"></span> because the data changes every <span class="blank"></span>. My extension: <span class="blank" style="min-width:260px"></span>.
   </div>
 </section>
 
@@ -509,8 +475,8 @@ function makeReader(pre, readout, taskList, getData) {
   var st = JSON.parse(JSON.stringify(start));
   var timer = null;
 
-  var nodes = { driver: document.getElementById('n-driver'), server: document.getElementById('n-server'), app: document.getElementById('n-app') };
-  var arrows = [document.getElementById('a-1'), document.getElementById('a-2')];
+  var nodes = { driver: document.getElementById('n-driver'), server: document.getElementById('n-server'), app: document.getElementById('n-app'), map: document.getElementById('n-map') };
+  var arrows = [document.getElementById('a-1'), document.getElementById('a-2'), document.getElementById('a-3')];
   var msg = document.getElementById('msg');
   var scooter = document.getElementById('scooter');
   var statusEl = document.getElementById('status');
@@ -544,28 +510,36 @@ function makeReader(pre, readout, taskList, getData) {
     var s = st.step;
     if (s === 1) {
       light(['driver', 'server'], 0);
-      msg.innerHTML = '<div class="who">Step 1 of 4 · Driver\'s phone → FoodRush server</div>' +
+      msg.innerHTML = '<div class="who">Step 1 of 5 · Driver\'s phone → FoodRush server</div>' +
         '<p style="margin:0 0 8px">Every few seconds, the driver\'s phone tells the server where it is.</p>' +
         '<pre class="raw">' + esc(JSON.stringify({ driver_id: 'D-208', lat: lat(st.pos), lng: lng(st.pos), sent_at: timeStr() }, null, 2)) + '</pre>';
     } else if (s === 2) {
       light(['app', 'server'], 1);
-      msg.innerHTML = '<div class="who">Step 2 of 4 · Your app → FoodRush server</div>' +
+      msg.innerHTML = '<div class="who">Step 2 of 5 · Your app → FoodRush server</div>' +
         '<p style="margin:0 0 8px">Your app asks a question: "Any news on order A17?" A question is just a web address.</p>' +
         '<pre class="raw">https://api.foodrush.example/orders/A17</pre>' +
         '<p class="note">Your app doesn\'t send empty boxes to fill in. It just asks, and the server decides what to send back.</p>';
     } else if (s === 3) {
       light(['server', 'app'], 1);
-      msg.innerHTML = '<div class="who">Step 3 of 4 · FoodRush server → Your app</div>' +
+      msg.innerHTML = '<div class="who">Step 3 of 5 · FoodRush server → Your app</div>' +
         '<p style="margin:0 0 8px">The server builds a fresh answer, as JSON, in its own shape.</p>' +
         '<pre class="raw">' + esc(JSON.stringify(answer(), null, 2)) + '</pre>';
     } else if (s === 4) {
+      light(['app', 'map'], 2);
+      var m = answer();
+      msg.innerHTML = '<div class="who">Step 4 of 5 · Your app → Map service</div>' +
+        '<p style="margin:0 0 8px">FoodRush doesn\'t draw its own maps. Your app sends the driver\'s position to a second API, a map service like Google Maps.</p>' +
+        '<pre class="raw">center:  ' + m.driver.lat + ', ' + m.driver.lng + '\nzoom:    street level</pre>' +
+        '<p class="note">This answer isn\'t JSON. The map service sends back the map itself: streets, buildings and a pin. APIs can send pictures too.</p>';
+    } else if (s === 5) {
       light(['app'], -1);
       var a = answer();
-      msg.innerHTML = '<div class="who">Step 4 of 4 · Your app updates the screen</div>' +
+      msg.innerHTML = '<div class="who">Step 5 of 5 · Your app updates the screen</div>' +
         '<p style="margin:0 0 8px">Your app picks out only what it needs:</p>' +
         '<pre class="raw">driver.lat     → ' + a.driver.lat + '   (moves the scooter)\n' +
         'driver.lng     → ' + a.driver.lng + '\n' +
         'minutes_away   → ' + a.minutes_away + '         (the text under the map)</pre>' +
+        '<p class="note" style="margin-top:6px">Plus the map picture from the map service.</p>' +
         '<p class="note">It ignores the rest. Then it waits and asks again.</p>';
       var pt = route[st.pos];
       scooter.setAttribute('x', pt[0]);
@@ -579,7 +553,7 @@ function makeReader(pre, readout, taskList, getData) {
   }
 
   function next() {
-    if (st.step === 4) {
+    if (st.step === 5) {
       if (delivered()) { stopAuto(); reset(); return; }
       // a few seconds pass: the driver moves
       st.pos = Math.min(st.pos + 1, route.length - 1);
@@ -664,76 +638,7 @@ function makeReader(pre, readout, taskList, getData) {
   });
 })();
 
-/* ---------- SECTION 3: break it ---------- */
-(function () {
-  var cases = {
-    good: {
-      raw: '{"order": "A17", "status": "on the way", "minutes_away": 7}',
-      why: 'A normal answer. Both apps work. Now break it.'
-    },
-    renamed: {
-      raw: '{"order": "A17", "status": "on the way", "eta": 7}',
-      why: 'FoodRush renamed <code>minutes_away</code> to <code>eta</code>. The careless app looks for <code>minutes_away</code>, finds nothing, and shows "undefined". The careful app checks that the number is there first.'
-    },
-    empty: {
-      raw: '{"order": "A17", "status": "on the way", "minutes_away": null}',
-      why: 'The label is there but the value is empty (<code>null</code>). The careless app prints it anyway. The careful app checks that it\'s a real number.'
-    },
-    broken: {
-      raw: '{"order": "A17" "status": "on the way", "minutes_away": 7}',
-      why: 'One missing comma and the whole answer is no longer valid JSON. The careless app crashes and the screen goes blank. The careful app catches the problem and tries again later.'
-    },
-    down: {
-      raw: null,
-      why: 'No answer came back at all. The careless app waits forever. The careful app gives up after a few seconds and keeps showing the last good update.'
-    }
-  };
-
-  var rawEl = document.getElementById('raw3');
-  var bad = document.getElementById('careless'), badBody = document.getElementById('careless-body');
-  var goodBody = document.getElementById('careful-body');
-  var why = document.getElementById('why3');
-
-  function careless(raw) {
-    bad.classList.remove('crash');
-    if (raw === null) return '<span class="spinner"></span>Loading…<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">(still loading… forever)</div>';
-    var data;
-    try { data = JSON.parse(raw); } catch (e) {
-      bad.classList.add('crash');
-      return '💥 The app crashed. Blank screen.';
-    }
-    return 'Arriving in ' + data.minutes_away + ' min';
-  }
-
-  function careful(raw) {
-    if (raw === null) return 'Can\'t reach FoodRush right now.<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">Showing the last update: 7 min (10:14). Trying again soon.</div>';
-    var data;
-    try { data = JSON.parse(raw); } catch (e) {
-      return 'Something went wrong with the update.<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">Showing the last update: 7 min (10:14). Trying again soon.</div>';
-    }
-    if (typeof data.minutes_away !== 'number') return 'Arrival time not available right now.<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">Your order is ' + (data.status || 'on its way') + '.</div>';
-    return 'Arriving in ' + data.minutes_away + ' min';
-  }
-
-  function show(key) {
-    var c = cases[key];
-    rawEl.textContent = c.raw === null ? '(nothing came back)' : c.raw;
-    badBody.innerHTML = careless(c.raw);
-    goodBody.innerHTML = careful(c.raw);
-    why.innerHTML = c.why;
-    document.querySelectorAll('#breaks button').forEach(function (b) {
-      b.classList.toggle('ghost', b.getAttribute('data-s') !== key);
-    });
-  }
-
-  document.getElementById('breaks').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-s]');
-    if (b) show(b.getAttribute('data-s'));
-  });
-  show('good');
-})();
-
-/* ---------- SECTION 4: where does the code run? ---------- */
+/* ---------- SECTION 3: where does the code run? ---------- */
 (function () {
   var places = { gh: '📦 GitHub Pages', br: '💻 The browser', sb: '🔒 Edge Function' };
   var items = [
@@ -756,10 +661,10 @@ function makeReader(pre, readout, taskList, getData) {
       no: { gh: 'Close. The code is stored on GitHub Pages, but it runs in the visitor\'s browser. GitHub Pages can\'t run code.', sb: 'No. The Edge Function can\'t draw on someone\'s screen. It only sends back data.' }
     },
     {
-      what: 'The code that asks two APIs and combines their answers',
+      what: 'The code that asks the API for data, using your API key',
       right: 'sb',
-      yes: 'Right, for Build 4. The Edge Function can hold a key, servers don\'t get blocked the way browsers sometimes do, and your page gets one small answer instead of two big ones.',
-      no: { gh: 'No. GitHub Pages can\'t run code at all. It only stores files.', br: 'It could work in the browser for some APIs, but in Build 4 this goes in your Edge Function: it can hold a key, it won\'t get blocked, and your page gets one small answer.' }
+      yes: 'Right. The Edge Function keeps the key secret, servers don\'t get blocked the way browsers sometimes do, and your page gets one small answer instead of a big one.',
+      no: { gh: 'No. GitHub Pages can\'t run code at all. It only stores files.', br: 'No. If this code runs in the browser, the key has to be in the browser too, and anyone can copy it. It goes in your Edge Function.' }
     }
   ];
 
@@ -788,42 +693,25 @@ function makeReader(pre, readout, taskList, getData) {
   });
 })();
 
-/* ---------- SECTION 5: build the answer ---------- */
+/* ---------- SECTION 4: build the answer ---------- */
 (function () {
   var A = {
     name: 'iss', id: 25544, latitude: -12.2531, longitude: 101.4983, altitude: 418.92,
     velocity: 27583.1, visibility: 'daylight', footprint: 4507.6, timestamp: 1796023800,
     daynum: 2461374.8, solar_lat: -21.5, solar_lon: 72.3, units: 'kilometers'
   };
-  var B = {
-    latitude: -12.25, longitude: 101.5, generationtime_ms: 0.05, utc_offset_seconds: 0,
-    timezone: 'GMT', elevation: 0,
-    current_units: { time: 'iso8601', interval: 'seconds', temperature_2m: '°C', wind_speed_10m: 'km/h' },
-    current: { time: '2026-11-30T07:15', interval: 900, temperature_2m: 27.4, wind_speed_10m: 18.2 }
-  };
-  var preA = document.getElementById('j-a'), preB = document.getElementById('j-b');
+  var preA = document.getElementById('j-a');
   showJSON(preA, A);
-  showJSON(preB, B);
-  document.getElementById('q-b').textContent =
-    'https://api.open-meteo.com/v1/forecast?latitude=' + A.latitude + '&longitude=' + A.longitude + '&current=temperature_2m,wind_speed_10m';
 
-  var needed = ['A:latitude', 'A:longitude', 'B:current.temperature_2m'];
-  var picked = []; // e.g. 'A:latitude'
+  var needed = ['latitude', 'longitude', 'velocity'];
+  var names = { latitude: 'the latitude', longitude: 'the longitude', velocity: 'the speed (velocity)' };
+  var picked = [];
   var outPre = document.getElementById('j-out');
   var fb = document.getElementById('fb5');
 
-  function outName(key) {
-    var src = key[0], path = key.slice(2);
-    var last = path.split('.').pop();
-    return (src === 'A' ? 'iss_' : 'weather_') + last;
-  }
-
   function build() {
     var out = {};
-    picked.forEach(function (key) {
-      var src = key[0], path = key.slice(2);
-      out[outName(key)] = getPath(src === 'A' ? A : B, path);
-    });
+    picked.forEach(function (k) { out['iss_' + k] = A[k]; });
     out.updated = '07:15:00';
     return out;
   }
@@ -831,48 +719,40 @@ function makeReader(pre, readout, taskList, getData) {
   function render() {
     var out = build();
     outPre.textContent = JSON.stringify(out, null, 2);
-    [['A', preA], ['B', preB]].forEach(function (pair) {
-      pair[1].querySelectorAll('button.v').forEach(function (b) {
-        var key = pair[0] + ':' + b.getAttribute('data-path');
-        b.classList.toggle('picked-' + pair[0].toLowerCase(), picked.indexOf(key) > -1);
-      });
+    preA.querySelectorAll('button.v').forEach(function (b) {
+      b.classList.toggle('picked-a', picked.indexOf(b.getAttribute('data-path')) > -1);
     });
     var has = function (k) { return picked.indexOf(k) > -1; };
-    document.getElementById('pv-temp').textContent = has('B:current.temperature_2m') ? B.current.temperature_2m + ' °C below' : '—';
-    document.getElementById('pv-pos').textContent = (has('A:latitude') && has('A:longitude'))
-      ? 'The ISS is over ' + A.latitude + ', ' + A.longitude
+    document.getElementById('pv-speed').textContent = has('velocity') ? Math.round(A.velocity).toLocaleString() + ' km/h' : '—';
+    document.getElementById('pv-pos').textContent = (has('latitude') && has('longitude'))
+      ? 'Over ' + A.latitude + ', ' + A.longitude + ' (a dot on the map)'
       : (picked.length ? 'The map needs both the latitude and the longitude.' : 'Pick some values first.');
     document.getElementById('pv-time').textContent = picked.length ? 'Updated ' + out.updated : '';
     fb.className = 'fbox';
   }
 
-  function toggle(src, e) {
+  preA.addEventListener('click', function (e) {
     var b = e.target.closest('button.v');
     if (!b) return;
-    var key = src + ':' + b.getAttribute('data-path');
-    var i = picked.indexOf(key);
-    if (i > -1) picked.splice(i, 1); else picked.push(key);
+    var k = b.getAttribute('data-path');
+    var i = picked.indexOf(k);
+    if (i > -1) picked.splice(i, 1); else picked.push(k);
     render();
-  }
-  preA.addEventListener('click', function (e) { toggle('A', e); });
-  preB.addEventListener('click', function (e) { toggle('B', e); });
+  });
 
   document.getElementById('b-clear').addEventListener('click', function () { picked = []; render(); });
 
   document.getElementById('b-check').addEventListener('click', function () {
     var missing = needed.filter(function (k) { return picked.indexOf(k) === -1; });
     var extra = picked.filter(function (k) { return needed.indexOf(k) === -1; });
-    var names = { 'A:latitude': 'the ISS latitude', 'A:longitude': 'the ISS longitude', 'B:current.temperature_2m': 'the temperature (temperature_2m)' };
     if (!missing.length && !extra.length) {
       fb.className = 'fbox right';
-      fb.innerHTML = '✅ Perfect. Two big answers went in, and one small answer comes out with only what your page uses. Your function also adds <code>updated</code> so your page can show when the data is from.';
+      fb.innerHTML = '✅ Perfect. A big answer went in, and one small answer comes out with only what your page uses. Your function also adds <code>updated</code> so your page can show when the data is from.';
       return;
     }
     var parts = [];
     if (missing.length) parts.push('Your page still needs: ' + missing.map(function (k) { return names[k]; }).join(', ') + '.');
-    if (extra.length) parts.push('Your page doesn\'t use: ' + extra.map(function (k) { return '<code>' + esc(k.slice(2)) + '</code>'; }).join(', ') + '. Leave it out to keep the answer small.');
-    var dupLat = picked.indexOf('B:latitude') > -1 || picked.indexOf('B:longitude') > -1;
-    if (dupLat) parts.push('Tip: API B\'s latitude and longitude are just the numbers your function sent it. Take the position from API A.');
+    if (extra.length) parts.push('Your page doesn\'t use: ' + extra.map(function (k) { return '<code>' + esc(k) + '</code>'; }).join(', ') + '. Leave it out to keep the answer small.');
     fb.className = 'fbox wrong';
     fb.innerHTML = '❌ ' + parts.join(' ');
   });
