@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow the Data · Building with AI</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --ink: #1c2333;
+    --muted: #5d667a;
+    --line: #dfe3ec;
+    --accent: #2f6fed;
+    --accent-soft: #e8efff;
+    --good: #1c8f4e;
+    --good-soft: #e3f6ea;
+    --bad: #cf3d3d;
+    --bad-soft: #fde8e8;
+    --warn: #b7791f;
+    --warn-soft: #fdf3e1;
+    --a: #7a3ee8;
+    --a-soft: #f1eafe;
+    --b: #0c8f7d;
+    --b-soft: #e0f5f1;
+    --code: #141a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  header {
+    background: var(--code);
+    color: #fff;
+    padding: 34px 20px 30px;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 2.2rem; letter-spacing: -0.5px; }
+  header p { margin: 6px 0 0; color: #b9c2d8; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 24px 26px;
+    margin-bottom: 26px;
+  }
+  h2 { margin: 0 0 6px; font-size: 1.45rem; display: flex; gap: 12px; align-items: center; }
+  h2 .num {
+    flex: none;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  h3 { margin: 18px 0 6px; font-size: 1.1rem; }
+  .intro { color: var(--muted); margin: 0 0 16px; }
+  .btn {
+    font: inherit; font-size: 0.95rem; font-weight: 600;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+    padding: 9px 16px; border-radius: 10px; cursor: pointer;
+  }
+  .btn.ghost { background: #fff; color: var(--accent); }
+  .btn.small { padding: 6px 11px; font-size: 0.88rem; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn.on { background: var(--good); border-color: var(--good); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .takeaway {
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 18px;
+  }
+  .takeaway b { color: var(--accent); }
+  pre.json, pre.raw {
+    background: var(--code); color: #dfe6f5;
+    border-radius: 10px; padding: 14px 16px; margin: 0;
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem;
+    line-height: 1.6; overflow-x: auto; white-space: pre;
+  }
+  pre.json .k { color: #8fb6ff; }
+  pre.json button.v {
+    font: inherit; border: none; border-radius: 4px; padding: 0 3px; margin: 0;
+    cursor: pointer; background: rgba(255,255,255,0.09);
+  }
+  pre.json button.v:hover { background: rgba(255,255,255,0.25); }
+  pre.json button.v.t-string { color: #f5c97b; }
+  pre.json button.v.t-number { color: #8ee0a6; }
+  pre.json button.v.t-boolean, pre.json button.v.t-null { color: #f08f8f; }
+  pre.json button.v.picked { outline: 2px solid #fff; background: rgba(255,255,255,0.3); }
+  pre.json button.v.picked-a { outline: 2px solid #c9a8ff; background: rgba(160,110,255,0.35); }
+  pre.json button.v.picked-b { outline: 2px solid #7fe3d2; background: rgba(20,180,160,0.35); }
+  .label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 0 0 6px; }
+
+  /* Section 1: delivery */
+  .s1 { display: grid; grid-template-columns: 1fr 270px; gap: 22px; align-items: start; }
+  .flow { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr; align-items: center; gap: 4px; }
+  .node {
+    border: 2px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center;
+    background: #fff; font-weight: 600; font-size: 0.95rem; transition: all .25s;
+  }
+  .node .ico { font-size: 1.8rem; display: block; }
+  .node small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+  .node.active { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+  .arrow { text-align: center; font-size: 1.4rem; color: var(--line); transition: color .25s; }
+  .arrow.active { color: var(--accent); }
+  .msg { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 210px; background: #fbfcff; }
+  .msg .who { font-weight: 700; margin-bottom: 4px; }
+  .msg .note { color: var(--muted); font-size: 0.93rem; margin: 8px 0 0; }
+  .phone {
+    width: 260px; border-radius: 30px; background: var(--code); padding: 12px; margin: 0 auto;
+  }
+  .screen { background: #fff; border-radius: 20px; overflow: hidden; }
+  .appbar { background: #ff6b35; color: #fff; font-weight: 800; padding: 10px 14px; font-size: 1rem; }
+  .status { padding: 10px 14px 4px; font-weight: 700; }
+  .status small { display: block; font-weight: 400; color: var(--muted); }
+  .asked { padding: 0 14px 12px; color: var(--muted); font-size: 0.82rem; }
+  .flash { animation: flash .8s; }
+  @keyframes flash { 0% { background: #fff6b3; } 100% { background: transparent; } }
+
+  /* Section 2 */
+  .tasks { list-style: none; padding: 0; margin: 0 0 12px; }
+  .tasks li { padding: 4px 0; }
+  .tasks li.done { color: var(--good); font-weight: 600; }
+  .readout {
+    margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft);
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.9rem; min-height: 44px;
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .live-note { font-size: 0.88rem; color: var(--muted); margin: 6px 0 8px; }
+
+  /* Section 3 */
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .mini {
+    border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff;
+  }
+  .mini .appbar { font-size: 0.92rem; }
+  .mini .body { padding: 16px 14px; min-height: 96px; font-weight: 600; }
+  .mini.crash .body { background: #2a2a2a; color: #ff9c9c; }
+  .mini .tag { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; display: inline-block; margin: 10px 14px 0; }
+  .tag.careless { background: var(--bad-soft); color: var(--bad); }
+  .tag.careful { background: var(--good-soft); color: var(--good); }
+  .why { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--warn-soft); }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #ccc; border-top-color: #555; border-radius: 50%; animation: spin 1s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Section 4 */
+  .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .place { border-radius: 12px; padding: 14px; border: 2px solid var(--line); }
+  .place .ico { font-size: 1.6rem; }
+  .place h4 { margin: 4px 0; font-size: 1.02rem; }
+  .place p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .items { margin-top: 18px; display: grid; gap: 12px; }
+  .item { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .item .what { font-weight: 700; margin-bottom: 8px; }
+  .item .fb { margin-top: 10px; font-size: 0.93rem; padding: 8px 12px; border-radius: 8px; display: none; }
+  .item .fb.right { display: block; background: var(--good-soft); color: #145c34; }
+  .item .fb.wrong { display: block; background: var(--bad-soft); color: #8a2323; }
+  .myth { margin-top: 18px; border: 2px dashed var(--warn); border-radius: 12px; padding: 14px 16px; background: var(--warn-soft); }
+
+  /* Section 5 */
+  .chain { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; gap: 4px; align-items: center; margin-bottom: 16px; }
+  .chain .node.a { border-color: var(--a); background: var(--a-soft); }
+  .chain .node.b { border-color: var(--b); background: var(--b-soft); }
+  .stack { display: grid; gap: 8px; }
+  .qurl {
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.82rem; word-break: break-all;
+    background: #f0f2f7; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px;
+  }
+  .src-a .label { color: var(--a); }
+  .src-b .label { color: var(--b); }
+  .answer-box { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .preview {
+    border: 2px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; background: #fff;
+  }
+  .preview .big { font-size: 1.6rem; font-weight: 800; }
+  .fbox { margin-top: 10px; padding: 10px 14px; border-radius: 10px; display: none; }
+  .fbox.right { display: block; background: var(--good-soft); color: #145c34; }
+  .fbox.wrong { display: block; background: var(--bad-soft); color: #8a2323; }
+  .plan {
+    margin-top: 18px; border: 2px solid var(--ink); border-radius: 12px; padding: 16px 18px; font-size: 1.05rem; line-height: 2.2;
+  }
+  .blank { display: inline-block; min-width: 120px; border-bottom: 2px solid var(--ink); }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 16px 34px; }
+
+  @media (max-width: 820px) {
+    .s1, .two, .apps, .answer-box { grid-template-columns: 1fr; }
+    .places { grid-template-columns: 1fr; }
+    .flow, .chain { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Follow the Data</h1>
+  <p>Building with AI · How live data moves between apps</p>
+</header>
+
+<main>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="card" id="s1">
+  <h2><span class="num">1</span> Where's my food?</h2>
+  <p class="intro">You ordered from FoodRush (a made-up delivery app). The little scooter on your screen moves, but your phone has no idea where the driver is. Step through to see how it finds out.</p>
+
+  <div class="s1">
+    <div>
+      <div class="flow">
+        <div class="node" id="n-driver"><span class="ico">🛵</span>Driver's phone<small>knows where the driver is</small></div>
+        <div class="arrow" id="a-1">⇄</div>
+        <div class="node" id="n-server"><span class="ico">🗄️</span>FoodRush server<small>collects every order</small></div>
+        <div class="arrow" id="a-2">⇄</div>
+        <div class="node" id="n-app"><span class="ico">📱</span>Your app<small>shows you the map</small></div>
+      </div>
+
+      <div class="msg" id="msg">
+        <div class="who">Press "Next step" to start.</div>
+        <p class="note">Watch which box lights up and what gets sent.</p>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="b-next">Next step</button>
+        <button class="btn ghost" id="b-auto">Keep asking (auto)</button>
+        <button class="btn ghost" id="b-reset">Reset</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="appbar">FoodRush</div>
+          <svg id="map" viewBox="0 0 240 200" width="100%" style="display:block;background:#eef3ea">
+            <g stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round">
+              <path d="M20 170 H220"/><path d="M60 20 V190"/><path d="M140 20 V190"/>
+              <path d="M20 110 H220"/><path d="M20 50 H220"/><path d="M200 20 V190"/>
+            </g>
+            <path id="route" d="M30 170 H60 V110 H140 V50 H200" stroke="#ff6b35" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+            <text x="2" y="150" font-size="20">🍔</text>
+            <text x="196" y="44" font-size="20">🏠</text>
+            <text id="scooter" x="30" y="178" font-size="20" text-anchor="middle">🛵</text>
+          </svg>
+          <div class="status" id="status">Order placed<small>Waiting for news…</small></div>
+          <div class="asked" id="asked">Your app has asked the server 0 times</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <b>The big idea:</b> your app sends a <b>question</b> (just a web address). The server builds an <b>answer</b> in its own shape, as JSON, and sends it back. Your app picks out the parts it needs. Your app only finds out something new when it <b>asks again</b>.
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="card" id="s2">
+  <h2><span class="num">2</span> Read the answer</h2>
+  <p class="intro">JSON is a list of labels and values. Your app's code finds a value by following its labels, like an address. Click any value to see its address.</p>
+
+  <div class="two">
+    <div>
+      <p class="label">FoodRush's answer</p>
+      <pre class="json" id="j-food"></pre>
+      <div class="readout" id="r-food">Click a value in the answer.</div>
+    </div>
+    <div>
+      <p class="label">Find these</p>
+      <ul class="tasks" id="t-food">
+        <li data-path="minutes_away">☐ How many minutes until the food arrives?</li>
+        <li data-path="driver.name">☐ The driver's name</li>
+        <li data-path="status">☐ Where the order is right now</li>
+      </ul>
+      <p style="margin:0;color:var(--muted);font-size:0.93rem">Notice <code>driver.name</code>. The name lives inside <code>driver</code>, so the address has two parts.</p>
+    </div>
+  </div>
+
+  <h3>Now a real one: where is the space station right now?</h3>
+  <p class="intro" style="margin-bottom:10px">This button asks a real, free API (wheretheiss.at). No key, no account.</p>
+  <div class="row"><button class="btn" id="b-iss">Ask the API</button></div>
+  <p class="live-note" id="iss-note"></p>
+  <div class="two">
+    <div>
+      <pre class="json" id="j-iss">Press "Ask the API".</pre>
+      <div class="readout" id="r-iss">Click a value in the answer.</div>
+    </div>
+    <div>
+      <p class="label">Find these</p>
+      <ul class="tasks" id="t-iss">
+        <li data-path="latitude">☐ The station's latitude</li>
+        <li data-path="longitude">☐ The station's longitude</li>
+        <li data-path="velocity">☐ How fast it's going (km per hour)</li>
+      </ul>
+      <p style="margin:0;color:var(--muted);font-size:0.93rem">Press "Ask the API" again in a few seconds. Which numbers changed?</p>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <b>Every API answers in its own shape.</b> You can't guess the labels. You read the JSON (or the API's instructions) to find the address of what you need.
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="card" id="s3">
+  <h2><span class="num">3</span> Break it</h2>
+  <p class="intro">Both apps below show how many minutes until the food arrives. The careless app trusts every answer. The careful app checks first. Break the answer and see what each app does.</p>
+
+  <div class="row" id="breaks">
+    <button class="btn small" data-s="good">Normal answer</button>
+    <button class="btn small ghost" data-s="renamed">Server renames a label</button>
+    <button class="btn small ghost" data-s="empty">Value is empty</button>
+    <button class="btn small ghost" data-s="broken">Missing comma</button>
+    <button class="btn small ghost" data-s="down">Server is down</button>
+  </div>
+
+  <p class="label" style="margin-top:16px">What the server sent</p>
+  <pre class="raw" id="raw3"></pre>
+
+  <div class="apps">
+    <div class="mini" id="careless">
+      <div class="appbar">FoodRush</div>
+      <span class="tag careless">Careless app</span>
+      <div class="body" id="careless-body"></div>
+    </div>
+    <div class="mini" id="careful">
+      <div class="appbar">FoodRush</div>
+      <span class="tag careful">Careful app</span>
+      <div class="body" id="careful-body"></div>
+    </div>
+  </div>
+  <div class="why" id="why3"></div>
+
+  <div class="takeaway">
+    <b>Try to break your own app on purpose.</b> APIs change, go down, and send empty values. A good app checks the answer before using it and never shows a blank screen.
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="card" id="s4">
+  <h2><span class="num">4</span> Where does the code run?</h2>
+  <p class="intro">Your project uses three places. Each one has a different job.</p>
+
+  <div class="places">
+    <div class="place">
+      <div class="ico">📦</div>
+      <h4>GitHub Pages</h4>
+      <p>Stores your files and hands them to every visitor. The files never change by themselves. Anyone can read them.</p>
+    </div>
+    <div class="place">
+      <div class="ico">💻</div>
+      <h4>The visitor's browser</h4>
+      <p>Runs the code in your files on the visitor's screen. It can ask APIs for new data. Anyone can open it and read it.</p>
+    </div>
+    <div class="place">
+      <div class="ico">🔒</div>
+      <h4>Supabase Edge Function</h4>
+      <p>Runs your code on a server. Visitors can't see inside it. It can hold secret keys.</p>
+    </div>
+  </div>
+
+  <h3>Where should each thing go?</h3>
+  <div class="items" id="items"></div>
+
+  <div class="myth">
+    <b>Myth:</b> "GitHub Pages is static, so my page can't show new data."<br>
+    <b>Truth:</b> the <i>files</i> don't change, but the code inside them runs in the browser, and the browser can ask for new data any time. Your Build 2 app did this every time it loaded posts from Supabase.
+  </div>
+
+  <div class="takeaway">
+    <b>GitHub Pages delivers your code. The browser runs it. Supabase runs the code that has to stay hidden.</b>
+  </div>
+</section>
+
+<!-- ============ SECTION 5 ============ -->
+<section class="card" id="s5">
+  <h2><span class="num">5</span> Your Build 4 site</h2>
+  <p class="intro">Your live site asks your Edge Function. Your Edge Function asks two APIs, keeps only what your page needs, and sends back one small answer. Here's an example: "the weather below the space station."</p>
+
+  <div class="chain">
+    <div class="node"><span class="ico">💻</span>Your page<small>asks every 60 seconds</small></div>
+    <div class="arrow active">⇄</div>
+    <div class="node"><span class="ico">🔒</span>Your Edge Function<small>asks both APIs, builds one answer</small></div>
+    <div class="arrow active">⇄</div>
+    <div class="stack">
+      <div class="node a">🛰️ API A: Where is the ISS?</div>
+      <div class="node b">🌦️ API B: Weather at that spot</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="src-a">
+      <p class="label">Step 1 · Your function asks API A</p>
+      <div class="qurl">https://api.wheretheiss.at/v1/satellites/25544</div>
+      <pre class="json" id="j-a"></pre>
+    </div>
+    <div class="src-b">
+      <p class="label">Step 2 · Your function uses API A's answer to ask API B</p>
+      <div class="qurl" id="q-b"></div>
+      <pre class="json" id="j-b"></pre>
+    </div>
+  </div>
+
+  <h3>Step 3 · Build your function's answer</h3>
+  <p class="intro" style="margin-bottom:8px">Your page shows the station on a map and the temperature below it. Click the values your page needs, in either answer above. Click again to remove one. Keep it small: leave out anything your page won't use.</p>
+
+  <div class="answer-box">
+    <div>
+      <p class="label">Your function's answer (what your page receives)</p>
+      <pre class="json" id="j-out"></pre>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="b-check">Check my answer</button>
+        <button class="btn ghost" id="b-clear">Start over</button>
+      </div>
+      <div class="fbox" id="fb5"></div>
+    </div>
+    <div>
+      <p class="label">Your page</p>
+      <div class="preview" id="preview">
+        <div style="font-size:2.2rem">🛰️</div>
+        <div class="big" id="pv-temp">—</div>
+        <div id="pv-pos" style="color:var(--muted)">Pick some values first.</div>
+        <div id="pv-time" style="color:var(--muted);font-size:0.85rem;margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <b>Plan your site:</b> My live <span class="blank"></span> site shows <span class="blank"></span> from <span class="blank"></span> and <span class="blank"></span> from <span class="blank"></span>. It asks for new data every <span class="blank"></span> because the data changes every <span class="blank"></span>.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Building with AI · Follow the Data<br>
+  FoodRush and its server are made up. The space station answer in section 2 is real whenever the API can be reached.
+</footer>
+
+<script>
+/* ---------- shared helpers ---------- */
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Turn a JSON value into HTML where every value is a clickable button holding its address (path).
+function jsonHTML(v, path, indent) {
+  var pad = '  '.repeat(indent);
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    var s = '[\n';
+    v.forEach(function (item, i) {
+      s += pad + '  ' + jsonHTML(item, path.concat(String(i)), indent + 1) + (i < v.length - 1 ? ',' : '') + '\n';
+    });
+    return s + pad + ']';
+  }
+  if (v !== null && typeof v === 'object') {
+    var keys = Object.keys(v);
+    if (!keys.length) return '{}';
+    var out = '{\n';
+    keys.forEach(function (k, i) {
+      out += pad + '  <span class="k">"' + esc(k) + '"</span>: ' +
+        jsonHTML(v[k], path.concat(k), indent + 1) + (i < keys.length - 1 ? ',' : '') + '\n';
+    });
+    return out + pad + '}';
+  }
+  var type = v === null ? 'null' : typeof v;
+  var txt = type === 'string' ? '"' + esc(v) + '"' : String(v);
+  return '<button class="v t-' + type + '" data-path="' + esc(path.join('.')) + '">' + txt + '</button>';
+}
+
+function getPath(obj, path) {
+  return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
+}
+
+function showJSON(el, data) { el.innerHTML = jsonHTML(data, [], 0); }
+
+// Clickable JSON with a readout and a task list.
+function makeReader(pre, readout, taskList, getData) {
+  pre.addEventListener('click', function (e) {
+    var b = e.target.closest('button.v');
+    if (!b) return;
+    var p = b.getAttribute('data-path');
+    var val = getPath(getData(), p);
+    pre.querySelectorAll('button.v.picked').forEach(function (x) { x.classList.remove('picked'); });
+    b.classList.add('picked');
+    readout.innerHTML = 'Address: <b>' + esc(p) + '</b> &nbsp;→&nbsp; value: <b>' + esc(JSON.stringify(val)) + '</b>';
+    if (taskList) {
+      taskList.querySelectorAll('li').forEach(function (li) {
+        if (li.getAttribute('data-path') === p && !li.classList.contains('done')) {
+          li.classList.add('done');
+          li.textContent = li.textContent.replace('☐', '✅') + '  (' + p + ')';
+        }
+      });
+    }
+  });
+}
+
+/* ---------- SECTION 1: delivery ---------- */
+(function () {
+  var route = [[30,170],[60,170],[60,140],[60,110],[100,110],[140,110],[140,80],[140,50],[170,50],[200,50]];
+  var start = { pos: 0, minutes: 9, asked: 0, step: 0, clock: [10,14,0] };
+  var st = JSON.parse(JSON.stringify(start));
+  var timer = null;
+
+  var nodes = { driver: document.getElementById('n-driver'), server: document.getElementById('n-server'), app: document.getElementById('n-app') };
+  var arrows = [document.getElementById('a-1'), document.getElementById('a-2')];
+  var msg = document.getElementById('msg');
+  var scooter = document.getElementById('scooter');
+  var statusEl = document.getElementById('status');
+  var askedEl = document.getElementById('asked');
+
+  function lat(p) { return +(26.2800 + (200 - route[p][1]) * 0.0001).toFixed(4); }
+  function lng(p) { return +(50.2000 + route[p][0] * 0.0001).toFixed(4); }
+  function timeStr() {
+    var c = st.clock;
+    return c[0] + ':' + String(c[1]).padStart(2, '0') + ':' + String(c[2]).padStart(2, '0');
+  }
+  function tick() { st.clock[2] += 20; if (st.clock[2] >= 60) { st.clock[2] -= 60; st.clock[1] += 1; } }
+  function delivered() { return st.pos >= route.length - 1; }
+
+  function answer() {
+    return {
+      order: 'A17',
+      status: delivered() ? 'delivered' : 'on the way',
+      driver: { name: 'Omar', lat: lat(st.pos), lng: lng(st.pos) },
+      minutes_away: st.minutes,
+      updated: timeStr()
+    };
+  }
+
+  function light(nodeKeys, arrowIdx) {
+    Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle('active', nodeKeys.indexOf(k) > -1); });
+    arrows.forEach(function (a, i) { a.classList.toggle('active', i === arrowIdx); });
+  }
+
+  function render() {
+    var s = st.step;
+    if (s === 1) {
+      light(['driver', 'server'], 0);
+      msg.innerHTML = '<div class="who">Step 1 of 4 · Driver\'s phone → FoodRush server</div>' +
+        '<p style="margin:0 0 8px">Every few seconds, the driver\'s phone tells the server where it is.</p>' +
+        '<pre class="raw">' + esc(JSON.stringify({ driver_id: 'D-208', lat: lat(st.pos), lng: lng(st.pos), sent_at: timeStr() }, null, 2)) + '</pre>';
+    } else if (s === 2) {
+      light(['app', 'server'], 1);
+      msg.innerHTML = '<div class="who">Step 2 of 4 · Your app → FoodRush server</div>' +
+        '<p style="margin:0 0 8px">Your app asks a question: "Any news on order A17?" A question is just a web address.</p>' +
+        '<pre class="raw">https://api.foodrush.example/orders/A17</pre>' +
+        '<p class="note">Your app doesn\'t send empty boxes to fill in. It just asks, and the server decides what to send back.</p>';
+    } else if (s === 3) {
+      light(['server', 'app'], 1);
+      msg.innerHTML = '<div class="who">Step 3 of 4 · FoodRush server → Your app</div>' +
+        '<p style="margin:0 0 8px">The server builds a fresh answer, as JSON, in its own shape.</p>' +
+        '<pre class="raw">' + esc(JSON.stringify(answer(), null, 2)) + '</pre>';
+    } else if (s === 4) {
+      light(['app'], -1);
+      var a = answer();
+      msg.innerHTML = '<div class="who">Step 4 of 4 · Your app updates the screen</div>' +
+        '<p style="margin:0 0 8px">Your app picks out only what it needs:</p>' +
+        '<pre class="raw">driver.lat     → ' + a.driver.lat + '   (moves the scooter)\n' +
+        'driver.lng     → ' + a.driver.lng + '\n' +
+        'minutes_away   → ' + a.minutes_away + '         (the text under the map)</pre>' +
+        '<p class="note">It ignores the rest. Then it waits and asks again.</p>';
+      var pt = route[st.pos];
+      scooter.setAttribute('x', pt[0]);
+      scooter.setAttribute('y', pt[1] + 8);
+      statusEl.innerHTML = delivered()
+        ? 'Delivered! Enjoy 🍔<small>Updated ' + a.updated + '</small>'
+        : 'Omar is on the way · ' + a.minutes_away + ' min<small>Updated ' + a.updated + '</small>';
+      statusEl.classList.remove('flash'); void statusEl.offsetWidth; statusEl.classList.add('flash');
+    }
+    askedEl.textContent = 'Your app has asked the server ' + st.asked + (st.asked === 1 ? ' time' : ' times');
+  }
+
+  function next() {
+    if (st.step === 4) {
+      if (delivered()) { stopAuto(); reset(); return; }
+      // a few seconds pass: the driver moves
+      st.pos = Math.min(st.pos + 1, route.length - 1);
+      st.minutes = delivered() ? 0 : Math.max(1, st.minutes - 1);
+      tick();
+      st.step = 1;
+    } else {
+      st.step += 1;
+    }
+    if (st.step === 2) st.asked += 1;
+    render();
+  }
+
+  function reset() {
+    st = JSON.parse(JSON.stringify(start));
+    light([], -1);
+    msg.innerHTML = '<div class="who">Press "Next step" to start.</div><p class="note">Watch which box lights up and what gets sent.</p>';
+    scooter.setAttribute('x', 30); scooter.setAttribute('y', 178);
+    statusEl.innerHTML = 'Order placed<small>Waiting for news…</small>';
+    askedEl.textContent = 'Your app has asked the server 0 times';
+  }
+
+  var autoBtn = document.getElementById('b-auto');
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } autoBtn.textContent = 'Keep asking (auto)'; autoBtn.classList.remove('on'); }
+  autoBtn.addEventListener('click', function () {
+    if (timer) { stopAuto(); return; }
+    autoBtn.textContent = 'Stop'; autoBtn.classList.add('on');
+    next();
+    timer = setInterval(next, 1400);
+  });
+  document.getElementById('b-next').addEventListener('click', function () { stopAuto(); next(); });
+  document.getElementById('b-reset').addEventListener('click', function () { stopAuto(); reset(); });
+})();
+
+/* ---------- SECTION 2: read the answer ---------- */
+(function () {
+  var food = {
+    order: 'A17',
+    status: 'on the way',
+    restaurant: 'Burger Barn',
+    driver: { name: 'Omar', vehicle: 'scooter', lat: 26.2912, lng: 50.2104 },
+    minutes_away: 7,
+    items: ['cheeseburger', 'fries'],
+    updated: '10:14:03'
+  };
+  showJSON(document.getElementById('j-food'), food);
+  makeReader(document.getElementById('j-food'), document.getElementById('r-food'), document.getElementById('t-food'), function () { return food; });
+
+  // A saved answer from wheretheiss.at, used if the live request fails.
+  var issSaved = {
+    name: 'iss', id: 25544, latitude: 47.6201, longitude: -122.4893, altitude: 421.38,
+    velocity: 27587.42, visibility: 'eclipsed', footprint: 4513.7, timestamp: 1796022000,
+    daynum: 2461374.79, solar_lat: -21.43, solar_lon: 74.12, units: 'kilometers'
+  };
+  var issData = null;
+  var preIss = document.getElementById('j-iss');
+  var note = document.getElementById('iss-note');
+  makeReader(preIss, document.getElementById('r-iss'), document.getElementById('t-iss'), function () { return issData || {}; });
+
+  document.getElementById('b-iss').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    note.textContent = 'Asking…';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
+    fetch('https://api.wheretheiss.at/v1/satellites/25544', ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+      .then(function (d) {
+        issData = d;
+        note.textContent = 'Live answer, received at ' + new Date().toLocaleTimeString() + '.';
+      })
+      .catch(function () {
+        issData = issSaved;
+        note.textContent = 'Couldn\'t reach the API right now, so this is a saved answer from earlier. Same shape, older numbers.';
+      })
+      .then(function () {
+        clearTimeout(t);
+        showJSON(preIss, issData);
+        btn.disabled = false;
+        btn.textContent = 'Ask again';
+      });
+  });
+})();
+
+/* ---------- SECTION 3: break it ---------- */
+(function () {
+  var cases = {
+    good: {
+      raw: '{"order": "A17", "status": "on the way", "minutes_away": 7}',
+      why: 'A normal answer. Both apps work. Now break it.'
+    },
+    renamed: {
+      raw: '{"order": "A17", "status": "on the way", "eta": 7}',
+      why: 'FoodRush renamed <code>minutes_away</code> to <code>eta</code>. The careless app looks for <code>minutes_away</code>, finds nothing, and shows "undefined". The careful app checks that the number is there first.'
+    },
+    empty: {
+      raw: '{"order": "A17", "status": "on the way", "minutes_away": null}',
+      why: 'The label is there but the value is empty (<code>null</code>). The careless app prints it anyway. The careful app checks that it\'s a real number.'
+    },
+    broken: {
+      raw: '{"order": "A17" "status": "on the way", "minutes_away": 7}',
+      why: 'One missing comma and the whole answer is no longer valid JSON. The careless app crashes and the screen goes blank. The careful app catches the problem and tries again later.'
+    },
+    down: {
+      raw: null,
+      why: 'No answer came back at all. The careless app waits forever. The careful app gives up after a few seconds and keeps showing the last good update.'
+    }
+  };
+
+  var rawEl = document.getElementById('raw3');
+  var bad = document.getElementById('careless'), badBody = document.getElementById('careless-body');
+  var goodBody = document.getElementById('careful-body');
+  var why = document.getElementById('why3');
+
+  function careless(raw) {
+    bad.classList.remove('crash');
+    if (raw === null) return '<span class="spinner"></span>Loading…<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">(still loading… forever)</div>';
+    var data;
+    try { data = JSON.parse(raw); } catch (e) {
+      bad.classList.add('crash');
+      return '💥 The app crashed. Blank screen.';
+    }
+    return 'Arriving in ' + data.minutes_away + ' min';
+  }
+
+  function careful(raw) {
+    if (raw === null) return 'Can\'t reach FoodRush right now.<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">Showing the last update: 7 min (10:14). Trying again soon.</div>';
+    var data;
+    try { data = JSON.parse(raw); } catch (e) {
+      return 'Something went wrong with the update.<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">Showing the last update: 7 min (10:14). Trying again soon.</div>';
+    }
+    if (typeof data.minutes_away !== 'number') return 'Arrival time not available right now.<div style="font-weight:400;color:var(--muted);font-size:0.85rem;margin-top:6px">Your order is ' + (data.status || 'on its way') + '.</div>';
+    return 'Arriving in ' + data.minutes_away + ' min';
+  }
+
+  function show(key) {
+    var c = cases[key];
+    rawEl.textContent = c.raw === null ? '(nothing came back)' : c.raw;
+    badBody.innerHTML = careless(c.raw);
+    goodBody.innerHTML = careful(c.raw);
+    why.innerHTML = c.why;
+    document.querySelectorAll('#breaks button').forEach(function (b) {
+      b.classList.toggle('ghost', b.getAttribute('data-s') !== key);
+    });
+  }
+
+  document.getElementById('breaks').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-s]');
+    if (b) show(b.getAttribute('data-s'));
+  });
+  show('good');
+})();
+
+/* ---------- SECTION 4: where does the code run? ---------- */
+(function () {
+  var places = { gh: '📦 GitHub Pages', br: '💻 The browser', sb: '🔒 Edge Function' };
+  var items = [
+    {
+      what: 'Your secret API key',
+      right: 'sb',
+      yes: 'Right. The Edge Function is the only place visitors can\'t see. If a key is in GitHub or the browser, anyone can copy it.',
+      no: { gh: 'No. Everything on GitHub Pages is public. Anyone could read your key in your files.', br: 'No. Anyone can open the browser\'s developer tools and read every line of code, including your key.' }
+    },
+    {
+      what: 'index.html: what your page looks like',
+      right: 'gh',
+      yes: 'Right. It\'s a file that doesn\'t change by itself. GitHub Pages hands the same file to every visitor.',
+      no: { br: 'Close. The browser shows it, but the file has to live somewhere first. GitHub Pages stores it and hands it out.', sb: 'No. Your page layout isn\'t secret, so it doesn\'t need to hide in a server.' }
+    },
+    {
+      what: 'The code that draws the map and shows the numbers',
+      right: 'br',
+      yes: 'Right. It has to run on the visitor\'s screen, so it runs in their browser.',
+      no: { gh: 'Close. The code is stored on GitHub Pages, but it runs in the visitor\'s browser. GitHub Pages can\'t run code.', sb: 'No. The Edge Function can\'t draw on someone\'s screen. It only sends back data.' }
+    },
+    {
+      what: 'The code that asks two APIs and combines their answers',
+      right: 'sb',
+      yes: 'Right, for Build 4. The Edge Function can hold a key, servers don\'t get blocked the way browsers sometimes do, and your page gets one small answer instead of two big ones.',
+      no: { gh: 'No. GitHub Pages can\'t run code at all. It only stores files.', br: 'It could work in the browser for some APIs, but in Build 4 this goes in your Edge Function: it can hold a key, it won\'t get blocked, and your page gets one small answer.' }
+    }
+  ];
+
+  var wrap = document.getElementById('items');
+  items.forEach(function (it, i) {
+    var div = document.createElement('div');
+    div.className = 'item';
+    var btns = Object.keys(places).map(function (k) {
+      return '<button class="btn small ghost" data-i="' + i + '" data-p="' + k + '">' + places[k] + '</button>';
+    }).join(' ');
+    div.innerHTML = '<div class="what">' + esc(it.what) + '</div><div class="row">' + btns + '</div><div class="fb" id="fb4-' + i + '"></div>';
+    wrap.appendChild(div);
+  });
+
+  wrap.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]');
+    if (!b) return;
+    var i = +b.getAttribute('data-i'), p = b.getAttribute('data-p');
+    var it = items[i];
+    var fb = document.getElementById('fb4-' + i);
+    var ok = p === it.right;
+    fb.className = 'fb ' + (ok ? 'right' : 'wrong');
+    fb.textContent = ok ? '✅ ' + it.yes : '❌ ' + it.no[p];
+    b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.add('ghost'); });
+    b.classList.remove('ghost');
+  });
+})();
+
+/* ---------- SECTION 5: build the answer ---------- */
+(function () {
+  var A = {
+    name: 'iss', id: 25544, latitude: -12.2531, longitude: 101.4983, altitude: 418.92,
+    velocity: 27583.1, visibility: 'daylight', footprint: 4507.6, timestamp: 1796023800,
+    daynum: 2461374.8, solar_lat: -21.5, solar_lon: 72.3, units: 'kilometers'
+  };
+  var B = {
+    latitude: -12.25, longitude: 101.5, generationtime_ms: 0.05, utc_offset_seconds: 0,
+    timezone: 'GMT', elevation: 0,
+    current_units: { time: 'iso8601', interval: 'seconds', temperature_2m: '°C', wind_speed_10m: 'km/h' },
+    current: { time: '2026-11-30T07:15', interval: 900, temperature_2m: 27.4, wind_speed_10m: 18.2 }
+  };
+  var preA = document.getElementById('j-a'), preB = document.getElementById('j-b');
+  showJSON(preA, A);
+  showJSON(preB, B);
+  document.getElementById('q-b').textContent =
+    'https://api.open-meteo.com/v1/forecast?latitude=' + A.latitude + '&longitude=' + A.longitude + '&current=temperature_2m,wind_speed_10m';
+
+  var needed = ['A:latitude', 'A:longitude', 'B:current.temperature_2m'];
+  var picked = []; // e.g. 'A:latitude'
+  var outPre = document.getElementById('j-out');
+  var fb = document.getElementById('fb5');
+
+  function outName(key) {
+    var src = key[0], path = key.slice(2);
+    var last = path.split('.').pop();
+    return (src === 'A' ? 'iss_' : 'weather_') + last;
+  }
+
+  function build() {
+    var out = {};
+    picked.forEach(function (key) {
+      var src = key[0], path = key.slice(2);
+      out[outName(key)] = getPath(src === 'A' ? A : B, path);
+    });
+    out.updated = '07:15:00';
+    return out;
+  }
+
+  function render() {
+    var out = build();
+    outPre.textContent = JSON.stringify(out, null, 2);
+    [['A', preA], ['B', preB]].forEach(function (pair) {
+      pair[1].querySelectorAll('button.v').forEach(function (b) {
+        var key = pair[0] + ':' + b.getAttribute('data-path');
+        b.classList.toggle('picked-' + pair[0].toLowerCase(), picked.indexOf(key) > -1);
+      });
+    });
+    var has = function (k) { return picked.indexOf(k) > -1; };
+    document.getElementById('pv-temp').textContent = has('B:current.temperature_2m') ? B.current.temperature_2m + ' °C below' : '—';
+    document.getElementById('pv-pos').textContent = (has('A:latitude') && has('A:longitude'))
+      ? 'The ISS is over ' + A.latitude + ', ' + A.longitude
+      : (picked.length ? 'The map needs both the latitude and the longitude.' : 'Pick some values first.');
+    document.getElementById('pv-time').textContent = picked.length ? 'Updated ' + out.updated : '';
+    fb.className = 'fbox';
+  }
+
+  function toggle(src, e) {
+    var b = e.target.closest('button.v');
+    if (!b) return;
+    var key = src + ':' + b.getAttribute('data-path');
+    var i = picked.indexOf(key);
+    if (i > -1) picked.splice(i, 1); else picked.push(key);
+    render();
+  }
+  preA.addEventListener('click', function (e) { toggle('A', e); });
+  preB.addEventListener('click', function (e) { toggle('B', e); });
+
+  document.getElementById('b-clear').addEventListener('click', function () { picked = []; render(); });
+
+  document.getElementById('b-check').addEventListener('click', function () {
+    var missing = needed.filter(function (k) { return picked.indexOf(k) === -1; });
+    var extra = picked.filter(function (k) { return needed.indexOf(k) === -1; });
+    var names = { 'A:latitude': 'the ISS latitude', 'A:longitude': 'the ISS longitude', 'B:current.temperature_2m': 'the temperature (temperature_2m)' };
+    if (!missing.length && !extra.length) {
+      fb.className = 'fbox right';
+      fb.innerHTML = '✅ Perfect. Two big answers went in, and one small answer comes out with only what your page uses. Your function also adds <code>updated</code> so your page can show when the data is from.';
+      return;
+    }
+    var parts = [];
+    if (missing.length) parts.push('Your page still needs: ' + missing.map(function (k) { return names[k]; }).join(', ') + '.');
+    if (extra.length) parts.push('Your page doesn\'t use: ' + extra.map(function (k) { return '<code>' + esc(k.slice(2)) + '</code>'; }).join(', ') + '. Leave it out to keep the answer small.');
+    var dupLat = picked.indexOf('B:latitude') > -1 || picked.indexOf('B:longitude') > -1;
+    if (dupLat) parts.push('Tip: API B\'s latitude and longitude are just the numbers your function sent it. Take the position from API A.');
+    fb.className = 'fbox wrong';
+    fb.innerHTML = '❌ ' + parts.join(' ');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
