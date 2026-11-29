@@ -286,7 +286,7 @@ const TOOLS = [
 const FEATURED = [
   {h:"tok/natural-sciences/split-the-board/", n:"Split the Board", blurb:"Students test number triples against seven rules to find the hidden one, then learn that real science never promises the right rule is on the board."},
   {h:"extended-essay/", n:"The Extended Essay Hub", blurb:"Step-by-step guidance, subject guides, criteria and scored samples, for students and supervisors."},
-  {h:"building-with-ai/", n:"Building with AI", kicker:"A course I designed", blurb:"Students design and ship their own web apps: repository, database, sign-in and file storage."}
+  {h:"#bwai", n:"Building with AI", kicker:"A course I designed", blurb:"Students design and ship their own web apps: repository, database, sign-in and file storage."}
 ];
 
 /* ══════════════════════════════════════════════════════════════════
@@ -327,7 +327,7 @@ nav.innerHTML=h;
 
 /* featured + new */
 $("feat").innerHTML=FEATURED.map(f=>{
-  const t=TOOLS.find(x=>x.h===f.h)||{c:"tok",n:f.n};const c=course(t.c);
+  const t=TOOLS.find(x=>x.h===f.h)||{c:(f.h.charAt(0)==="#"&&course(f.h.slice(1))?f.h.slice(1):"tok"),n:f.n};const c=course(t.c);
   return '<a class="fc" href="'+esc(f.h)+'" style="--c:'+c.col+'"><div><div class="k">'+esc(f.kicker||c.name)+'</div><h3>'+esc(f.n||t.n)+'</h3></div><p>'+esc(f.blurb)+'</p></a>';
 }).join("");
 const fresh=TOOLS.filter(t=>t.new);
@@ -367,6 +367,8 @@ function pick(id,scroll){
 }
 shelf.addEventListener("click",e=>{const s=e.target.closest(".spine");if(s)pick(s.dataset.id,true);});
 nav.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();pick(a.dataset.id,true);});
+/* featured cards that point to a course list (href="#id") open that list here */
+$("feat").addEventListener("click",e=>{const a=e.target.closest("a.fc");if(!a)return;const h=a.getAttribute("href");if(h.charAt(0)==="#"&&course(h.slice(1))){e.preventDefault();pick(h.slice(1),true);}});
 
 let tmr;
 q.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{term=q.value.trim().toLowerCase();render();},80);});
