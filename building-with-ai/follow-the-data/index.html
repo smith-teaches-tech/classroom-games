@@ -188,10 +188,50 @@
   }
   .blank { display: inline-block; min-width: 120px; border-bottom: 2px solid var(--ink); }
 
+
+  /* Section 3: the helper's form */
+  .ex-pick { margin-bottom: 14px; }
+  .s3 { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; margin-top: 14px; }
+  .s3 > div { min-width: 0; }
+  .paper {
+    position: relative; background: #fffdf6; border: 2px solid #d9d2bd; border-radius: 6px;
+    padding: 16px 16px 20px; box-shadow: 3px 4px 0 #ece6d2; font-family: "Courier New", Courier, monospace;
+  }
+  .paper .ptitle { font-weight: 700; font-size: 1rem; border-bottom: 2px solid #d9d2bd; padding-bottom: 6px; margin-bottom: 10px; font-family: inherit; }
+  .fld { display: grid; grid-template-columns: 1fr; gap: 2px; margin-bottom: 10px; padding: 6px 8px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+  .fld .fl { font-size: 0.82rem; color: var(--muted); }
+  .fld .fv { min-height: 26px; border-bottom: 2px solid #1c2333; font-weight: 700; font-size: 1.02rem; color: #1f4fc4; }
+  .fld.active { border-color: var(--accent); background: var(--accent-soft); }
+  .fld.filled .fv { color: var(--good); }
+  .fld.group-start { margin-top: 12px; }
+  .stamp {
+    position: absolute; right: 10px; bottom: -16px; transform: rotate(-12deg) scale(2.4); opacity: 0;
+    border: 3px solid var(--bad); color: var(--bad); font-weight: 800; padding: 3px 8px; border-radius: 6px;
+    background: rgba(255,255,255,0.85); font-family: inherit; font-size: 0.9rem; pointer-events: none;
+    transition: transform .35s cubic-bezier(.2,1.6,.4,1), opacity .2s;
+  }
+  .stamp.down { transform: rotate(-12deg) scale(1); opacity: 1; }
+  .fly {
+    position: fixed; z-index: 50; pointer-events: none; background: #8ee0a6; color: #10331e; font-weight: 700;
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem; padding: 2px 6px; border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25); transition: transform .7s cubic-bezier(.5,0,.2,1);
+  }
+  .shake { animation: shake .45s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  pre.json button.v.nope { outline: 2px solid #ff8a8a; background: rgba(255,80,80,0.4); }
+  pre.json button.v.used { opacity: 0.45; text-decoration: line-through; }
+  .scroll { max-height: 380px; overflow: auto; border-radius: 10px; }
+  .ans { margin-bottom: 10px; }
+  .hmsg { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fbfcff; min-height: 70px; }
+  .hmsg .who { font-weight: 700; margin-bottom: 4px; }
+  .hmsg.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .hmsg.good { border-color: var(--good); background: var(--good-soft); }
+  .hidden { display: none; }
+
   footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 16px 34px; }
 
   @media (max-width: 820px) {
-    .s1, .two, .apps, .answer-box { grid-template-columns: 1fr; }
+    .s1, .two, .apps, .answer-box, .s3 { grid-template-columns: 1fr; }
     .places { grid-template-columns: 1fr; }
     .flow, .chain { grid-template-columns: 1fr; }
     .arrow { transform: rotate(90deg); }
@@ -309,9 +349,57 @@
   </div>
 </section>
 
-<!-- ============ SECTION 3 ============ -->
+<!-- ============ SECTION 3: the helper's form ============ -->
+<section class="card" id="s3">
+  <h2><span class="num">3</span> Your helper fills in a form</h2>
+  <p class="intro">Think of your Edge Function as your helper. Your page hands it an <b>empty form</b> with the boxes it wants filled. The form never goes to the API. Your helper asks the API with a web address, gets back the API's whole answer, and copies only the matching values onto the form. Then it stamps the time and hands the form back to your page.</p>
+
+  <div class="row ex-pick">
+    <b style="font-size:0.95rem">Pick an example:</b>
+    <button class="btn small" id="ex-crypto">💰 Crypto Board: one number per question</button>
+    <button class="btn small ghost" id="ex-quake">🌋 Earthquake Watch: a long list</button>
+  </div>
+
+  <div class="chain">
+    <div class="node" id="f-page"><span class="ico">💻</span>Your page<small>has an empty form</small></div>
+    <div class="arrow" id="f-a1">⇄</div>
+    <div class="node" id="f-helper"><span class="ico">🔒</span>Your helper<small>Edge Function on Supabase</small></div>
+    <div class="arrow" id="f-a2">⇄</div>
+    <div class="node" id="f-api"><span class="ico">🌐</span>The API<small id="f-api-name">Coinbase</small></div>
+  </div>
+
+  <div class="s3">
+    <div>
+      <p class="label">Your page's form</p>
+      <div class="paper" id="paper">
+        <div class="ptitle" id="ptitle"></div>
+        <div id="fields"></div>
+        <div class="stamp" id="stamp"></div>
+      </div>
+      <div class="row" style="margin-top:28px">
+        <button class="btn" id="f-next">Next step</button>
+        <button class="btn ghost" id="f-reset">Start over</button>
+      </div>
+    </div>
+    <div>
+      <div class="hmsg" id="hmsg"></div>
+      <div id="f-questions" class="hidden" style="margin-top:12px"></div>
+      <div id="f-answers" class="hidden" style="margin-top:4px"></div>
+      <div id="f-out" class="hidden" style="margin-top:12px">
+        <p class="label">Your helper sends this back to your page</p>
+        <pre class="raw" id="f-outpre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <b>Your page decides which boxes it needs. The API decides what it sends.</b> Your helper matches them up. If the API sends one number, your helper asks more than once. If it sends a long list, your helper picks the best few. Designing your form is question 4 on your Planning Sheet.
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
 <section class="card" id="s4">
-  <h2><span class="num">3</span> Where does the code run?</h2>
+  <h2><span class="num">4</span> Where does the code run?</h2>
   <p class="intro">Your project uses three places. Each one has a different job.</p>
 
   <div class="places">
@@ -341,9 +429,9 @@
   </div>
 </section>
 
-<!-- ============ SECTION 4 ============ -->
+<!-- ============ SECTION 5 ============ -->
 <section class="card" id="s5">
-  <h2><span class="num">4</span> Your Build 4 site</h2>
+  <h2><span class="num">5</span> Your Build 4 site</h2>
   <p class="intro">Your live site asks your Edge Function. Your Edge Function asks the API, keeps only what your page needs, and sends back one small answer. If the API needs a key, the key stays inside your Edge Function as a secret. Here's an example: a live space station tracker.</p>
 
   <div class="chain">
@@ -406,7 +494,7 @@
 
 <footer>
   Building with AI · Follow the Data<br>
-  FoodRush and its server are made up. The space station answer in section 2 is real whenever the API can be reached.
+  FoodRush and its server are made up. The space station answer in section 2 is real whenever the API can be reached. The crypto and earthquake answers in section 3 are saved examples in the real shapes, with made-up numbers.
 </footer>
 
 <script>
@@ -638,7 +726,237 @@ function makeReader(pre, readout, taskList, getData) {
   });
 })();
 
-/* ---------- SECTION 3: where does the code run? ---------- */
+/* ---------- SECTION 3: the helper fills in a form ---------- */
+(function () {
+  function q(mag, place, time, id, felt, alert, sig, mt) {
+    return {
+      type: 'Feature',
+      properties: {
+        mag: mag, place: place, time: time, updated: time + 412000, tz: null,
+        url: 'https://earthquake.usgs.gov/earthquakes/eventpage/' + id,
+        felt: felt, alert: alert, status: 'reviewed', tsunami: 0, sig: sig,
+        net: id.slice(0, 2), magType: mt, type: 'earthquake',
+        title: 'M ' + mag + ' - ' + place
+      },
+      geometry: { type: 'Point', coordinates: [0, 0, 10] },
+      id: id
+    };
+  }
+  var quakeAnswer = {
+    type: 'FeatureCollection',
+    metadata: { generated: 1796032800000, title: 'USGS All Earthquakes, Past Day', status: 200, count: 287 },
+    features: [
+      q(1.2, '12 km SW of Tres Pinos, CA', 1796031500000, 'nc75104412', null, null, 22, 'md'),
+      q(4.6, '45 km E of Hachijo-jima, Japan', 1796029300000, 'us7000p1aa', 3, null, 326, 'mb'),
+      q(2.3, '8 km NNE of Pahala, Hawaii', 1796027100000, 'hv74512903', null, null, 81, 'ml'),
+      q(5.1, 'Central Mid-Atlantic Ridge', 1796024800000, 'us7000p19x', null, 'green', 400, 'mww'),
+      q(3.8, '87 km S of Sand Point, Alaska', 1796021200000, 'ak0261k9z2', null, null, 222, 'ml'),
+      q(4.9, 'Fiji region', 1796018600000, 'us7000p17c', null, null, 369, 'mb')
+    ]
+  };
+  // fill in real-looking coordinates
+  var co = [[-121.39, 36.71, 6.2], [140.31, 33.12, 35], [-155.45, 19.27, 30.1], [-29.6, 1.1, 10], [-160.3, 54.5, 22.4], [-178.1, -17.9, 560]];
+  quakeAnswer.features.forEach(function (f, i) { f.geometry.coordinates = co[i]; });
+
+  var EX = {
+    crypto: {
+      title: 'Crypto Board',
+      apiName: 'Coinbase',
+      questions: [
+        'https://api.coinbase.com/v2/prices/BTC-USD/spot',
+        'https://api.coinbase.com/v2/prices/ETH-USD/spot',
+        'https://api.coinbase.com/v2/prices/SOL-USD/spot'
+      ],
+      askNote: 'Coinbase sends one price per question, so your helper asks <b>3 times</b>, once for each coin.',
+      answers: [
+        { data: { base: 'BTC', currency: 'USD', amount: '97412.55' } },
+        { data: { base: 'ETH', currency: 'USD', amount: '3621.08' } },
+        { data: { base: 'SOL', currency: 'USD', amount: '214.37' } }
+      ],
+      scroll: false,
+      fields: [
+        { label: 'Bitcoin price (USD)', src: 0, path: 'data.amount', hint: 'Look in answer 1, inside data.' },
+        { label: 'Ethereum price (USD)', src: 1, path: 'data.amount', hint: 'Which answer is about ETH?' },
+        { label: 'Solana price (USD)', src: 2, path: 'data.amount', hint: 'Which answer is about SOL?' }
+      ],
+      out: function (v) { return { btc: Number(v[0]), eth: Number(v[1]), sol: Number(v[2]) }; }
+    },
+    quake: {
+      title: 'Earthquake Watch',
+      apiName: 'USGS',
+      questions: ['https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson'],
+      askNote: 'One question is enough, but the answer is huge: <b>287 earthquakes</b>, each with about 20 labels. We\'re showing 6 so it fits. Scroll through it.',
+      answers: [quakeAnswer],
+      scroll: true,
+      fields: [
+        { label: 'Strongest: place', src: 0, path: 'features.3.properties.place', hint: 'Compare the mag values. Which earthquake has the biggest?', group: true },
+        { label: 'Strongest: magnitude', src: 0, path: 'features.3.properties.mag', hint: 'Same earthquake. Now its mag.' },
+        { label: '2nd strongest: place', src: 0, path: 'features.5.properties.place', hint: 'Which mag is the next biggest?', group: true },
+        { label: '2nd strongest: magnitude', src: 0, path: 'features.5.properties.mag', hint: 'Same earthquake. Now its mag.' },
+        { label: '3rd strongest: place', src: 0, path: 'features.1.properties.place', hint: 'Which mag comes third?', group: true },
+        { label: '3rd strongest: magnitude', src: 0, path: 'features.1.properties.mag', hint: 'Same earthquake. Now its mag.' }
+      ],
+      out: function (v) {
+        return { strongest: [
+          { place: v[0], mag: v[1] }, { place: v[2], mag: v[3] }, { place: v[4], mag: v[5] }
+        ] };
+      }
+    }
+  };
+
+  var cur = 'crypto', ex = EX.crypto, step = 0, active = 0, vals = [];
+  var el = function (id) { return document.getElementById(id); };
+  var nodes = { page: el('f-page'), helper: el('f-helper'), api: el('f-api') };
+  var arrows = [el('f-a1'), el('f-a2')];
+  var hmsg = el('hmsg'), fieldsEl = el('fields'), stamp = el('stamp');
+  var qEl = el('f-questions'), aEl = el('f-answers'), outBox = el('f-out'), nextBtn = el('f-next');
+
+  function light(keys, arrowIdx) {
+    Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle('active', keys.indexOf(k) > -1); });
+    arrows.forEach(function (a, i) { a.classList.toggle('active', i === arrowIdx); });
+  }
+  function say(who, html, kind) {
+    hmsg.className = 'hmsg' + (kind ? ' ' + kind : '');
+    hmsg.innerHTML = '<div class="who">' + who + '</div>' + html;
+  }
+  function boxes() { return fieldsEl.querySelectorAll('.fld'); }
+  function setActive(i) {
+    active = i;
+    boxes().forEach(function (b, j) { b.classList.toggle('active', j === i && step === 2); });
+  }
+  function nextEmpty() {
+    for (var i = 0; i < ex.fields.length; i++) if (vals[i] === undefined) return i;
+    return -1;
+  }
+
+  function reset() {
+    ex = EX[cur]; step = 0; vals = [];
+    el('ptitle').textContent = '📄 ' + ex.title + ' form';
+    el('f-api-name').textContent = ex.apiName;
+    fieldsEl.innerHTML = ex.fields.map(function (f, i) {
+      return '<div class="fld' + (f.group && i ? ' group-start' : '') + '" data-i="' + i + '"><span class="fl">' + esc(f.label) + '</span><span class="fv"></span></div>';
+    }).join('') + '<div class="fld" style="cursor:default"><span class="fl">Last updated</span><span class="fv" id="f-time"></span></div>';
+    stamp.className = 'stamp'; stamp.textContent = '';
+    qEl.className = 'hidden'; aEl.className = 'hidden'; outBox.className = 'hidden';
+    nextBtn.disabled = false;
+    light(['page'], -1);
+    say('Step 1 of 4 · Your page has an empty form',
+      '<p style="margin:0">Your page knows which boxes it needs to fill its screen. They\'re all empty. Press <b>Next step</b> to hand the form to your helper.</p>');
+    el('ex-crypto').classList.toggle('ghost', cur !== 'crypto');
+    el('ex-quake').classList.toggle('ghost', cur !== 'quake');
+  }
+
+  function next() {
+    if (step === 0) {
+      step = 1;
+      light(['page', 'helper'], 0);
+      say('Step 2 of 4 · Your page → your helper',
+        '<p style="margin:0">Your helper reads the form, but it <b>doesn\'t take the form to the API</b>. The API has never seen your form and doesn\'t care what boxes it has. Your helper just asks with a web address:</p>');
+      qEl.className = '';
+      qEl.innerHTML = ex.questions.map(function (u) { return '<div class="qurl">' + esc(u) + '</div>'; }).join('');
+    } else if (step === 1) {
+      step = 2;
+      light(['helper', 'api'], 1);
+      say('Step 3 of 4 · The API → your helper',
+        '<p style="margin:0 0 6px">' + ex.askNote + ' It answers in <b>its own shape</b>.</p><p style="margin:0"><b>Now you\'re the helper.</b> Click the value that goes in the highlighted box on the form.</p>');
+      aEl.className = '';
+      aEl.innerHTML = ex.answers.map(function (a, i) {
+        return '<div class="ans" data-src="' + i + '"><p class="label">' + (ex.answers.length > 1 ? 'Answer ' + (i + 1) + ' (' + esc(a.data.base) + ')' : 'The API\'s answer') + '</p>' +
+          '<div class="' + (ex.scroll ? 'scroll' : '') + '"><pre class="json">' + jsonHTML(a, [], 0) + '</pre></div></div>';
+      }).join('');
+      nextBtn.disabled = true;
+      setActive(0);
+    }
+  }
+
+  function finish() {
+    step = 3;
+    setActive(-1);
+    var t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    stamp.textContent = 'UPDATED ' + t;
+    stamp.classList.add('down');
+    el('f-time').textContent = t;
+    var out = ex.out(vals); out.updated = t;
+    light(['helper', 'page'], 0);
+    say('Step 4 of 4 · Your helper → your page',
+      '<p style="margin:0">Every box is filled. Your helper stamps the time and sends the form back as one small JSON answer. Your page puts each value in its spot. In a few seconds it hands over a fresh empty form and the whole trip happens again.</p>', 'good');
+    outBox.className = '';
+    el('f-outpre').textContent = JSON.stringify(out, null, 2);
+    aEl.querySelectorAll('button.v').forEach(function (b) { b.disabled = true; });
+  }
+
+  function fly(fromBtn, toBox, text, done) {
+    var a = fromBtn.getBoundingClientRect(), b = toBox.querySelector('.fv').getBoundingClientRect();
+    var chip = document.createElement('span');
+    chip.className = 'fly'; chip.textContent = text;
+    chip.style.left = a.left + 'px'; chip.style.top = a.top + 'px';
+    document.body.appendChild(chip);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        chip.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px)';
+      });
+    });
+    var finished = false;
+    function end() { if (finished) return; finished = true; chip.remove(); done(); }
+    chip.addEventListener('transitionend', end);
+    setTimeout(end, 900);
+  }
+
+  function bounce(btn, box, html) {
+    btn.classList.add('nope', 'shake'); box.classList.add('shake');
+    setTimeout(function () { btn.classList.remove('nope', 'shake'); box.classList.remove('shake'); }, 600);
+    say('Not that one', html, 'bad');
+  }
+
+  aEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button.v');
+    if (!btn || step !== 2 || active < 0) return;
+    var src = +btn.closest('[data-src]').getAttribute('data-src');
+    var path = btn.getAttribute('data-path');
+    var f = ex.fields[active];
+    var box = boxes()[active];
+    if (src === f.src && path === f.path) {
+      var v = getPath(ex.answers[src], path);
+      vals[active] = v;
+      btn.classList.add('used');
+      var idx = active;
+      setActive(-1);
+      fly(btn, box, String(v), function () {
+        box.querySelector('.fv').textContent = String(v);
+        box.classList.add('filled');
+        var n = nextEmpty();
+        if (n === -1) { finish(); return; }
+        setActive(n);
+        say('✅ Copied onto the form', '<p style="margin:0">Your helper copied <code>' + esc(path) + '</code>' + (ex.answers.length > 1 ? ' from answer ' + (src + 1) : '') + '. Now fill the next highlighted box: <b>' + esc(ex.fields[n].label) + '</b>.</p>', 'good');
+      });
+      return;
+    }
+    var key = path.split('.').pop(), want = f.path.split('.').pop();
+    var other = ex.fields.some(function (g, j) { return j !== active && g.src === src && g.path === path; });
+    var msg;
+    if (key === 'base' || key === 'currency') msg = 'That\'s <code>' + esc(path) + '</code>, a name, not a price. ' + esc(f.hint);
+    else if (key === 'title') msg = 'Close, but <code>title</code> mixes the magnitude and the place together. Your form wants them in separate boxes.';
+    else if (other) msg = 'That value belongs in a different box on the form. ' + esc(f.hint);
+    else if (key === want) msg = 'Right kind of value, wrong ' + (ex.answers.length > 1 ? 'answer' : 'earthquake') + '. ' + esc(f.hint);
+    else msg = 'That\'s <code>' + esc(path) + '</code>. The box needs something else. ' + esc(f.hint);
+    bounce(btn, box, '<p style="margin:0">' + msg + '</p>');
+  });
+
+  fieldsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.fld[data-i]');
+    if (!b || step !== 2) return;
+    var i = +b.getAttribute('data-i');
+    if (vals[i] === undefined) setActive(i);
+  });
+
+  nextBtn.addEventListener('click', next);
+  el('f-reset').addEventListener('click', reset);
+  el('ex-crypto').addEventListener('click', function () { cur = 'crypto'; reset(); });
+  el('ex-quake').addEventListener('click', function () { cur = 'quake'; reset(); });
+  reset();
+})();
+
+/* ---------- SECTION 4: where does the code run? ---------- */
 (function () {
   var places = { gh: '📦 GitHub Pages', br: '💻 The browser', sb: '🔒 Edge Function' };
   var items = [
@@ -693,7 +1011,7 @@ function makeReader(pre, readout, taskList, getData) {
   });
 })();
 
-/* ---------- SECTION 4: build the answer ---------- */
+/* ---------- SECTION 5: build the answer ---------- */
 (function () {
   var A = {
     name: 'iss', id: 25544, latitude: -12.2531, longitude: 101.4983, altitude: 418.92,
