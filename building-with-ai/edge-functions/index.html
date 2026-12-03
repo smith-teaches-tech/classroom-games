@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Functions · Building with AI</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#1c2333; --muted:#5d667a; --line:#dfe3ec; --accent:#2f6fed; --accent-soft:#e8efff;
+          --good:#1c8f4e; --good-soft:#e3f6ea; --bad:#cf3d3d; --bad-soft:#fde8e8; --warn-soft:#fdf3e1; --code:#141a2a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:17px; line-height:1.55; }
+  header { background:var(--code); color:#fff; padding:34px 20px 30px; text-align:center; }
+  header h1 { margin:0; font-size:2.2rem; } header p { margin:6px 0 0; color:#b9c2d8; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 24px 26px; margin-bottom:26px; }
+  h2 { margin:0 0 8px; font-size:1.45rem; display:flex; gap:12px; align-items:center; }
+  h2 .num { flex:none; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:1rem; }
+  h3 { margin:20px 0 6px; font-size:1.1rem; }
+  .intro { color:var(--muted); margin:0 0 14px; }
+  code { background:#eef0f6; padding:1px 5px; border-radius:4px; font-size:0.9em; }
+  pre { background:var(--code); color:#dfe6f5; border-radius:10px; padding:14px 16px; margin:0; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:0.84rem; line-height:1.55; overflow-x:auto; }
+  .btn { font:inherit; font-size:0.95rem; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:9px 16px; border-radius:10px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn.ghost { background:#fff; color:var(--accent); } .btn.small { padding:5px 10px; font-size:0.85rem; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .chain { display:grid; grid-template-columns:1fr 36px 1fr 36px 1fr; gap:4px; align-items:center; margin:14px 0; }
+  .node { border:2px solid var(--line); border-radius:12px; padding:12px 8px; text-align:center; background:#fff; font-weight:600; }
+  .node .ico { font-size:1.8rem; display:block; } .node small { display:block; font-weight:400; color:var(--muted); font-size:0.82rem; }
+  .node.hl { border-color:var(--accent); background:var(--accent-soft); }
+  .arrow { text-align:center; font-size:1.4rem; color:var(--accent); }
+  .takeaway { background:var(--accent-soft); border-left:5px solid var(--accent); border-radius:8px; padding:12px 16px; margin-top:16px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .try { border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .try h4 { margin:0 0 8px; }
+  .result { margin-top:10px; padding:10px 12px; border-radius:8px; background:#f0f2f7; min-height:48px; font-size:0.93rem; }
+  .result.ok { background:var(--good-soft); color:#145c34; } .result.no { background:var(--bad-soft); color:#8a2323; }
+  .result pre { margin-top:6px; font-size:0.78rem; }
+  table { border-collapse:collapse; width:100%; font-size:0.95rem; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0f2f7; }
+  ol.reasons li { margin-bottom:6px; }
+  .step { border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .step .sh { font-weight:700; font-size:1.05rem; margin-bottom:4px; }
+  .step .sn { display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; font-size:0.85rem; align-items:center; justify-content:center; margin-right:8px; }
+  .step p { margin:4px 0; }
+  .copywrap { position:relative; margin-top:8px; }
+  .copywrap .btn { position:absolute; top:8px; right:8px; }
+  .copywrap pre { padding-right:78px; }
+  .note { background:var(--warn-soft); border-radius:8px; padding:8px 12px; font-size:0.93rem; margin-top:8px; }
+  footer { text-align:center; color:var(--muted); font-size:0.85rem; padding:0 16px 34px; }
+  @media (max-width:760px) { .two, .chain { grid-template-columns:1fr; } .arrow { transform:rotate(90deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Edge Functions</h1>
+  <p>Building with AI · Build 4 · Your helper on Supabase</p>
+</header>
+<main>
+
+<section class="card">
+  <h2><span class="num">1</span> What is an Edge Function?</h2>
+  <p>Your website lives on GitHub Pages, and anyone can read every line of it: right-click, then <b>View Page Source</b>. An <b>Edge Function</b> is a small program that lives on Supabase, where nobody can see inside it. Think of it as <b>your helper</b>.</p>
+  <div class="chain">
+    <div class="node"><span class="ico">💻</span>Your page<small>on GitHub Pages</small></div>
+    <div class="arrow">⇄</div>
+    <div class="node hl"><span class="ico">🔒</span>Your helper<small>Edge Function on Supabase</small></div>
+    <div class="arrow">⇄</div>
+    <div class="node"><span class="ico">🌐</span>The API<small>Steam, USGS, Coinbase…</small></div>
+  </div>
+  <p>Your page asks your helper. Your helper asks the API. Your helper sends back only what your page needs. Your helper has its own web address, like this:</p>
+  <pre>https://YOUR-PROJECT-ID.supabase.co/functions/v1/live-data</pre>
+</section>
+
+<section class="card">
+  <h2><span class="num">2</span> Why not let the page ask the API directly?</h2>
+  <p class="intro">Try it. These buttons make <b>this page</b> ask two APIs, right now, from your browser.</p>
+  <div class="two">
+    <div class="try">
+      <h4>🛰️ The space station API</h4>
+      <button class="btn" id="t-iss">Ask from this page</button>
+      <div class="result" id="r-iss">Press the button.</div>
+    </div>
+    <div class="try">
+      <h4>🎮 Steam: how many people are playing Counter-Strike 2?</h4>
+      <button class="btn" id="t-steam">Ask from this page</button>
+      <div class="result" id="r-steam">Press the button.</div>
+    </div>
+  </div>
+  <div id="after-steam" style="display:none;margin-top:12px">
+    <p style="margin:0 0 8px"><b>Now open the same Steam address in a new tab:</b></p>
+    <a class="btn ghost" href="https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=730" target="_blank" rel="noopener">Open Steam's answer in a new tab ↗</a>
+    <p style="margin:10px 0 0">It works in a tab! The data is there. Steam decides which websites' pages are allowed to read its answers, and it says <b>none</b>. Your browser enforces that rule. This rule is called <b>CORS</b>. But Steam doesn't mind another computer asking, and your helper is another computer.</p>
+  </div>
+
+  <h3>Four reasons to use a helper</h3>
+  <ol class="reasons">
+    <li><b>Secrets.</b> A key in your GitHub code is a key anyone can copy. Your helper keeps it in the Supabase Secrets locker. In the next build, your AI key goes there.</li>
+    <li><b>Some APIs refuse to talk to a web page.</b> Like Steam, above. Your helper isn't a web page, so it isn't blocked.</li>
+    <li><b>Too much data.</b> The earthquake API sends hundreds of lines. Your helper picks the 5 that matter, so your page stays fast on a phone.</li>
+    <li><b>Changing your mind.</b> To switch to a different API address, you change the secret in Supabase. You don't have to push anything.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2><span class="num">3</span> What goes where</h2>
+  <table>
+    <tr><th style="width:24%">Thing</th><th style="width:22%">Where it lives</th><th>Who can see it</th></tr>
+    <tr><td>Your page files</td><td>GitHub</td><td>Everyone</td></tr>
+    <tr><td>Your helper's web address</td><td>GitHub, in <code>config.js</code></td><td>Everyone. That's fine: it's an address, not a key.</td></tr>
+    <tr><td>Your helper's code</td><td>Supabase</td><td>Only you. Paste a copy into <code>project.md</code> so Gemini can read it next time.</td></tr>
+    <tr><td>The API's address (and any key)</td><td>Supabase Secrets, as <code>API_URL</code></td><td>Only your helper</td></tr>
+  </table>
+  <h3>Your repository</h3>
+<pre>username.github.io/
+  index.html          ← your homepage: add a card that links to game-pulse/
+  your-big-app/
+  game-pulse/         ← your Build 4 folder, named after your project
+    index.html        what's on the page
+    style.css         how it looks
+    config.js         your helper's web address and how often to ask
+    app.js            asks your helper, shows the data, asks again
+    project.md        what it does, which API, what your helper sends back</pre>
+  <div class="takeaway"><b>No keys go in GitHub.</b> Not even the publishable key from Build 2. Your page only needs your helper's address.</div>
+</section>
+
+<section class="card">
+  <h2><span class="num">4</span> Set up your helper, step by step</h2>
+  <p class="intro">This example is <b>Game Pulse</b>, which asks Steam about 3 games. For your own project, use the Gemini prompt in step 3.</p>
+
+  <div class="step"><div class="sh"><span class="sn">1</span>Make your Build 4 project</div>
+    <p>In Supabase, open your Build 1 project: <b>Project Settings → General → Pause project</b>. Never pause your big app's project. Then <b>New project</b>, and name it after your site. You don't need any tables.</p></div>
+
+  <div class="step"><div class="sh"><span class="sn">2</span>Save your secret</div>
+    <p><b>Edge Functions → Secrets</b>. Name: <code>API_URL</code>. Value: your API's address from Planning Sheet question 2. Press <b>Save</b>.</p>
+    <p>For Game Pulse, the address stops right after <code>appid=</code>, because your helper adds each game's number:</p>
+    <div class="copywrap"><pre id="c-secret">https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=</pre><button class="btn small" data-copy="c-secret">Copy</button></div></div>
+
+  <div class="step"><div class="sh"><span class="sn">3</span>Write your helper</div>
+    <p><b>Edge Functions → Deploy a new function → Via Editor</b>. Name it <code>live-data</code>. Delete the sample code and paste your helper's code. Then press <b>Deploy function</b> and wait for the message that it's done.</p>
+    <p><b>Game Pulse's code</b> (read the comments: they say what each part does):</p>
+    <div class="copywrap"><pre id="c-code">// live-data: the helper for Game Pulse.
+// It asks Steam how many people are playing 3 games right now,
+// keeps only the numbers the page needs, and sends back one small answer.
+
+// These headers let a page on GitHub Pages read this function&#x27;s answer.
+const corsHeaders = {
+  &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+  &quot;Access-Control-Allow-Headers&quot;: &quot;authorization, x-client-info, apikey, content-type&quot;,
+};
+
+// The games to ask about. Find a game&#x27;s number in its Steam store address.
+const GAMES = [
+  { name: &quot;Counter-Strike 2&quot;, appid: 730 },
+  { name: &quot;Dota 2&quot;, appid: 570 },
+  { name: &quot;Stardew Valley&quot;, appid: 413150 },
+];
+
+function reply(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, &quot;Content-Type&quot;: &quot;application/json&quot; },
+  });
+}
+
+Deno.serve(async (req) =&gt; {
+  // A browser sometimes checks first with an OPTIONS request. Say yes.
+  if (req.method === &quot;OPTIONS&quot;) return new Response(&quot;ok&quot;, { headers: corsHeaders });
+
+  try {
+    // The API address lives in Supabase Secrets, not in this code.
+    const apiUrl = Deno.env.get(&quot;API_URL&quot;);
+    if (!apiUrl) throw new Error(&quot;The API_URL secret is missing&quot;);
+
+    // One question per game, all asked at the same time.
+    const games = await Promise.all(
+      GAMES.map(async (game) =&gt; {
+        const res = await fetch(apiUrl + game.appid);
+        if (!res.ok) throw new Error(&quot;Steam answered with status &quot; + res.status);
+        const data = await res.json();
+        return { name: game.name, players: data.response.player_count };
+      }),
+    );
+
+    games.sort((a, b) =&gt; b.players - a.players); // most players first
+    return reply({ games, updated: new Date().toISOString() });
+  } catch (err) {
+    return reply({ error: err instanceof Error ? err.message : String(err) }, 502);
+  }
+});
+</pre><button class="btn small" data-copy="c-code">Copy</button></div>
+    <p style="margin-top:12px"><b>Your own project:</b> ask Gemini, filling in the blanks from Planning Sheet questions 3 and 4.</p>
+    <div class="copywrap"><pre id="c-prompt" style="white-space:pre-wrap">Write a Supabase Edge Function in TypeScript for the Supabase dashboard editor. It reads an API address from the secret API_URL using Deno.env.get. Using that address, it asks the API for: ____. From the answers, it keeps only these values: ____. It adds &quot;updated&quot; with the current time and returns them as JSON. Add CORS headers so my GitHub Pages site can call it, and answer OPTIONS requests. If the API fails, return {&quot;error&quot;: &quot;...&quot;} with status 502.</pre><button class="btn small" data-copy="c-prompt">Copy</button></div></div>
+
+  <div class="step"><div class="sh"><span class="sn">4</span>Turn off JWT checking</div>
+    <p>Open your function's settings and turn off the setting that checks for a <b>JWT</b>, then save. A JWT is the pass a person gets when they sign in. Nobody signs in to this site, so with JWT checking on, Supabase turns every visitor away (error 401).</p></div>
+
+  <div class="step"><div class="sh"><span class="sn">5</span>Test your helper</div>
+    <p>Copy your function's web address from Supabase and paste it into a new browser tab. You should see your helper's small answer, like this:</p>
+<pre>{"games":[{"name":"Counter-Strike 2","players":1203456},{"name":"Dota 2","players":612345},{"name":"Stardew Valley","players":48210}],"updated":"2026-12-03T04:16:15.816Z"}</pre>
+    <p>See <code>{"error": ...}</code> instead? Read the message, then check your secret.</p></div>
+
+  <div class="step"><div class="sh"><span class="sn">6</span>Connect your page</div>
+    <p>Put your helper's address in <code>config.js</code>:</p>
+<pre>const FUNCTION_URL = "https://YOUR-PROJECT-ID.supabase.co/functions/v1/live-data";
+const REFRESH_SECONDS = 60;</pre>
+    <p>In <code>app.js</code>, your page asks your helper with two lines:</p>
+<pre>const res = await fetch(FUNCTION_URL);
+const data = await res.json();</pre>
+    <p>Then it puts each value on the page, and asks again every <code>REFRESH_SECONDS</code>.</p></div>
+
+  <div class="step"><div class="sh"><span class="sn">7</span>Push and check it live</div>
+    <p>Push to GitHub, wait a minute, and open your live site. Watch for the "Last updated" time to change.</p></div>
+</section>
+
+<section class="card">
+  <h2><span class="num">5</span> When something goes wrong</h2>
+  <table>
+    <tr><th style="width:38%">What you see</th><th>What to do</th></tr>
+    <tr><td>Error 401 when the page or browser tab calls your helper</td><td>JWT checking is still on. Go back to step 4.</td></tr>
+    <tr><td>"Blocked by CORS policy" in the Console</td><td>Your helper is missing CORS headers. Ask Gemini to add them and to answer OPTIONS requests, then deploy again.</td></tr>
+    <tr><td>Error 404 or "Function not found"</td><td>The address in <code>config.js</code> doesn't match your function's name. Copy the address again from Supabase.</td></tr>
+    <tr><td>Your helper answers with <code>{"error": ...}</code></td><td>Check the <code>API_URL</code> secret: open it in a browser tab. If your helper adds to the address (a coin, a game number or a story number), check that the full address works too.</td></tr>
+    <tr><td>The numbers never change</td><td>Check the timer in <code>app.js</code>, and check how often your API's data changes (Project Menu).</td></tr>
+    <tr><td>Your live site still shows the old page after you push</td><td>GitHub takes a minute to rebuild. Wait, then refresh.</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px">
+    <a class="btn ghost" href="../game-pulse/">See the Game Pulse demo</a>
+    <a class="btn ghost" href="../follow-the-data/">Back to Follow the Data</a>
+  </div>
+</section>
+
+</main>
+<footer>Building with AI · Edge Functions</footer>
+
+<script>
+function show(el, cls, html) { el.className = 'result ' + cls; el.innerHTML = html; }
+function ask(url, out, onFail) {
+  show(out, '', 'Asking…');
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+  return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      clearTimeout(t);
+      var txt = JSON.stringify(d, null, 1);
+      if (txt.length > 400) txt = txt.slice(0, 400) + '\n…';
+      show(out, 'ok', '✅ It worked. This page can read the answer:<pre></pre>');
+      out.querySelector('pre').textContent = txt;
+    })
+    .catch(function () { clearTimeout(t); onFail(); });
+}
+document.getElementById('t-iss').addEventListener('click', function () {
+  var out = document.getElementById('r-iss');
+  ask('https://api.wheretheiss.at/v1/satellites/25544', out, function () {
+    show(out, 'no', 'Couldn\'t reach the space station API right now. Check the internet connection and try again.');
+  });
+});
+document.getElementById('t-steam').addEventListener('click', function () {
+  var out = document.getElementById('r-steam');
+  ask('https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=730', out, function () {
+    show(out, 'no', '❌ Blocked. Your browser wouldn\'t let this page read Steam\'s answer. Open the Console (right-click → Inspect → Console) to see the red CORS message.');
+  }).then(function () { document.getElementById('after-steam').style.display = 'block'; });
+});
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.getAttribute('data-copy')).textContent;
+    var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
+    else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+  });
+});
+</script>
+</body>
+</html>
