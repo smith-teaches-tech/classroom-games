@@ -110,6 +110,7 @@
   .pos .ps b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-right:4px;}
   .pos.mine{border-color:var(--blue);box-shadow:0 0 0 2px rgba(31,63,110,.15);}
 
+  .navr{display:flex;gap:10px;align-items:center;}
   .steps{display:flex;gap:0;margin:4px 0 16px;border:1px solid var(--line);}
   .steps div{flex:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 4px;color:#a99c80;background:var(--paper-2);border-right:1px solid var(--line);}
   .steps div:last-child{border-right:none;}
@@ -210,7 +211,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 
 
 /* ---------- teacher lock ---------- */
-var LOCKED={"shift": "TAUbF0QKCwwDEk9DCggKCBkVUF9YDQ4bUAIeABcaWk8eDVBfKwcCTQcAC0EQBkcdBRVSCBBVSAkZF0xdAAARTRMNExIXVEUDEkNMXRRXNwwCABYIAwRHHhgIFBUXSRQZERMGQQ0HRxkYBFJdAQRZChERAUEGDBMaFQQcQRABAgICGFIACg1HAhISFxMSCBMEHw9OTgEEWUFQDRsKAUkqCAICBxMdi+f0A0EXGRAbBk0DFhsPA0dbQgBfThFaKEcDFRZSFQwMCB8JQREACovn9ARBBgAPDEcCBgQAQREHEwQcQRsVRAwfHRwAGw8XSVsIHV8TDQhVSAgdX1IVDAxHAhISFxMSCBMEHw8BW0QdDwhQDxcWRAYJCANBEw8ASRMFFUEdDQBJCAMVElxBIQAJHgQEGw9EAQYJUBUdQQIAH009BAACERseTUwDTAAKDVtCEl9SEhAACwFQBhsXAUkpCAcVHQ+G6f4eUAAcEhMMFR5QBx0TRAgXHRwEAU1EHQ8IUCwdDgpJBgMUQTwEFB0SAxVPTk4UV1sdTjIdQRABAk0fAwEEFh8GGRkOHBJEGhMMCU1SAAoNRxkYBFIVDAwIHwlBBgkFHUcICBEeAA0HFE0ECRcMRAoPDB4GFxJKSS4eUBUaABBJBgEHAAsSRB0VGBVeUikLBQNNHw9SFQtJEwURFVICCAgOAF5BKw4Ri+f0HA1SFQEaE00ZFVIAEEkTBRVBFw8AR1tCAF9OTgAAEVNMThYIElc=", "obs": "TAUbF0QKCwwDEk9DCggKCBkVUF9YDQ4bUAIeABcaWk8eDVBfMAECTRMUBkGG6fNNBAkXQRMGFQEUQQQSRB4PDARBBQRECgYDUA4QEgEbEQhQDhRBDR1bQhQIBF9YDQ4bUAIeABcaWk8eA1BfWBlZIxEVBxMBSQMCFRIcg+TwE00TCRMPAwxHDxUCExQXDEcaFUEeDgsCRwwEQRsVSkklGARBTgQJVwgPAwQAFwUdDgIeEk5OAQRZTRQOXEEwAQIUUAUXEQEHA00fD1IVDAxHUQMREw9ECgsMAxJPQwcKRVMEDh0NF1VIHgAAHF9EQQkCUAUXFQEKEwICTVIPC0kVBAARHgRNRUcCHkEaDhNJFAgeEhsVDR8CTQQJF0EQBggBA0ETEwFJTwMfQRMVCwQODlACHg4HAktNHg5SFQ0EAk0UCBQHARsCAxMEW01ECAkJUA4cQRMBBhlQFRoERAIJAgcEAEENGkcBHw4ZCAoORwsfE0hBEwECGRgEAEEQAQIUUBMXAgsOCQQDBFISCwQCGRgIHAZECBRNTBICAApJBAEREgFcRgoET04EBAgADAkOFV1dEhQICVNQAAZBBQULTVgVGgRECggMAxUeCAoMFEReQTMPAEkGTQMIHAYIDEcCEhIXExIIEwQfD1ICBQdHHhkMAg0dSQUIUBYADgoOR0U/MTczJUBJUV8RTF0UVzQCSkEdAxcMFRsRFRsOChpHGRgABkEJCAkUUAgcBQEZAgMUBBwVRB0IAhwSUgoBDBdNFggcBQ0HAE0RExdBEgwVFFAJExMASRMCUA4EBBYdEh8eT1IjER1HGhgABkEHBhIDBBJSABdJBgNQDhASARsRDAQIHQ9ISQYDFEETEkQMEQQUBBwCAUVHCgIOBRJEHg4ZGEEcBBNJEwIfDQFBBQcDTR4EBUECGwYAFRYdEw8aSVFfEUxdSw0OG05dXQUNH1k=", "cause": "TAUbF0QKCwwDEk9DEB4IT05dFggSSQQBERIBXEYEDgMZQR0DF0tZURQIBEEHBQYeA1xQDAhLWS4fFB4FRAoGGAMEUgBECg8MHgYXXUsNDhtOIFIPAR5HAgJBHw4WDEceFQ8BCBAAEQhQFR0OCEkIHRUPAUEFSQAMAEFaLAEbBBgCGJDh/RpHWUOD8tJISSskNy5bT0QoRwMVFlIVDAwIHwlBFxkUBQYEHhJSAAgFRxkYBFIOBhoCHwYABggLBxRBUA4eBUQICQlQDxcWREEiBB4SBgQNB05DUDIdDAEGCQhQExcCCw4JBAMEAUEXBgoIBAkbDwNJBh5QBAQIAAwJDhVBWhUMDEcOHwABFQgACQgDTVIOCgoCTRQTGwcQSQ8MFEETQQkMBAURDxsSCUBJTTkPFgQUDAkJFQ8GQQcBAg4bElICBR0EBVAAUgwNGhMMGwRSSSs5Ij8xSFxdSw0OG05dFggSSQQBERIBXEYEDgMZQQYJRldbCRkXUgIICBQeTUMfDUZXJAIFDRZBFBsCGxUPBkEFSQQFEQ8VBFhGAwQGXzwORB0IAhxBEQAKSRUIEQIaQQ0dR0UECRdBBwwJGQIEUg4CSQZNEg0TAg9JDwIcBFtPRD0PCFAHAAAJDBACAgpSBQsMFAOS4esVRBsCDh8GHAgXDEcEBEETEkQMEQQUBBwCAUlPCxkZFwVECggDBAgcBAodFEReQTcZFAUGBB4IHAZEABNNERYTGERBMRgcAhMPSEkXBQIEHA4IBgAUWU9SLwtJFQQGAB5BEAECAgIYUhULSRQaGRURCUQdCE1YLRdBMgwVHxkEAEEMCANNHg4GCQ0HAE0EDlITARkLDBMEUi8BHhMCHkEFCBABTkNMThYIEldbQhQIBF8=", "cut0": "MUEABBcKEghQFRoAEEkKDBsEAUEFSQkIB0ECEwENDg4ECB0PRB0PDARBEQ4RBQNNFgAbDURBhe3sDR0OD0kPCAIEUgcLG0cMUBEeAAoME4/w/FtBEhpHDFATFxIHHAJNHg4GCQ0HAE0TDgcNAEkCGxUTUgIMDAQGUEmQ4fgBDh5QDgYJARtHAgIGEw8XSQgbFRMCDhMMFQgUQRsVhun6RF5BIQQHBgkJUAIHFV5JEwQdBFxBMhwLDhEPUhYFGkcfFQABDgoIBQEVQRsPRFhfW0BaUgACHQIfUAUXAgUNAh5QDhRBAggOARUFUhIBCBUOGAQBQQ0dRxoREhyD5PATQw==", "cut1": "JxMdDwNJCBgEEhsFAUkOGQNBAQILGQJNWC8XFhAGCU0DFRsNCEkABAYEAUEQAQJNAggVCRBJBgMDFhcTF0kBAgJBEBMNDQAIA0ETDwBJFQITChcVF0BHGwNBBRMLBwBNERVSCBAaRw4fExdBTB0PCFASGRQIBUcPBQwCEkQHAhsVE1IVFggEBhUFUgAKEBMFGQ8VSEpJNAgTDhwFRAoSGUpBE0EJCBdNEwAcQQYMRxgDBBQUCEkQBAQJHRQQSQUIGQ8VQRABAk0EBAATDR0IHwlNUgMRHUcYAwQUFAhJDh4eg/L4EEkTBRVBAQAJDEcMA0EGExEMSQ==", "cut2": "OQ8WBBQMCQkVDwZBCAAJCANBWgUNDwEIAgQcFUQdCAIcEl5BEAwGAANNUgUBCgYJFRJbQRIaRwARDwtBCAAJCANBBgkFHUcMHA1SFRYIBAhQAxMCD0kTAlAOHAREGggYAgIXT0Q6Ag4fDxZBBxwTV1AEEwIMSQsEHgRSAAgaCE0YAAFBEAZHDxVBEwMIDEcZH0EBAB1JCQJeQT4ICgwUTQQJExVECggYHAVSDwEfAh9QBRsSBQ4VCBVBEwUASQkCBAkbDwNH", "cut3": "PgQEBBZJBg4TDgAFDQcATQQOUg4RG0cPFRIGQRABAgICGFIXF0kJCAYEAE1EDxIBHEEBFQsZSU0kCRdBhun7AxUXFxOG6fpNEw4fBBdJAR8fDFIVDAxHGRgEHRMdRUcDHxVSBxYGCk0RD1IOBhoCHwYABggLB0tNEQ8WQRABAk0TBBwVFgxHBANBBQkBGwJNAAkLEg0KDh4EElIEHBkCDgRBBgkBSRMFFQ4AGEQdCE0SExcAD0dHPhUCHQ8ASQQYBFtSFQwMRwERFgFBCw9HAxEVBxMBSREeUA4HE0QdDwgfEwtBCw9HGRgEUg0FHhRDUC8TFREbAk0dAAtBCgYTTRMJEw8DDFxNHxQAQQkIF00fB1IIEEkDAhUSXA==", "check": "Pyo="};
+var LOCKED={"shift": "TAUbF0QKCwwDEk9DCggKCBkVUF9YDQ4bUAIeABcaWk8eDVBfKwcCTQcAC0EQBkcdBRVSCBBVSAkZF0xdAAARTRMNExIXVEUDEkNMXRRXNwwCABYIAwRHHhgIFBUXSRQZERMGQQ0HRxkYBFJdAQRZChERAUEGDBMaFQQcQRABAgICGFIACg1HAhISFxMSCBMEHw9OTgEEWUFQDRsKAUkqCAICBxMdi+f0A0EXGRAbBk0DFhsPA0dbQgBfThFaKEcDFRZSFQwMCB8JQREACovn9ARBBgAPDEcCBgQAQREHEwQcQRsVRAwfHRwAGw8XSVsIHV8TDQhVSAgdX1IVDAxHAhISFxMSCBMEHw8BW0QdDwhQDxcWRAYJCANBEw8ASRMFFUEdDQBJCAMVElxBIQAJHgQEGw9EAQYJUBUdQQIAH009BAACERseTUwDTAAKDVtCEl9SEhAACwFQBhsXAUkpCAcVHQ+G6f4eUAAcEhMMFR5QBx0TRAgXHRwEAU1EHQ8IUCwdDgpJBgMUQTwEFB0SAxVPTk4UV1sdTjIdQRABAk0fAwEEFh8GGRkOHBJEGhMMCU1SAAoNRxkYBFIVDAwIHwlBBgkFHUcICBEeAA0HFE0ECRcMRAoPDB4GFxJKSS4eUBUaABBJBgEHAAsSRB0VGBVeUikLBQNNHw9SFQtJEwURFVICCAgOAF5BKw4Ri+f0HA1SFQEaE00ZFVIOCkkTBRVBHAQcHUceHAgWBEpVSB1OXV0FDR9ZUV8FGxda", "obs": "TAUbF0QKCwwDEk9DCggKCBkVUF9YDQ4bUAIeABcaWk8eDVBfMAECTRMUBkGG6fNNBAkXQRMGFQEUQQQSRB4PDARBBQRECgYDUA4QEgEbEQhQDhRBDR1bQhQIBF9YDQ4bUAIeABcaWk8eA1BfWBlZIxEVBxMBSQMCFRIcg+TwE00TCRMPAwxHDxUCExQXDEcaFUEeDgsCRwwEQRsVSkklGARBTgQJVwgPAwQAFwUdDgIeEk5OAQRZTRQOXEEwAQIUUAUXEQEHA00fD1IVDAxHUQMREw9ECgsMAxJPQwcKRVMEDh0NF1VIHgAAHF9EQQkCUAUXFQEKEwICTVIPC0kVBAARHgRNRUcCHkEaDhNJFAgeEhsVDR8CTQQJF0EQBggBA0ETEwFJTwMfQRMVCwQODlACHg4HAktNHg5SFQ0EAk0UCBQHARsCAxMEW01ECAkJUA4cQRMBBhlQFRoERAIJAgcEAEENGkcBHw4ZCAoORwsfE0hBEwECGRgEAEEQAQIUUBMXAgsOCQQDBFISCwQCGRgIHAZECBRNTBICAApJBAEREgFcRgoET04EBAgADAkOFV1dEhQICVNQAAZBBQULTVgVGgRECggMAxUeCAoMFEReQTMPAEkGTQMIHAYIDEcCEhIXExIIEwQfD1ICBQdHHhkMAg0dSQUIUBYADgoOR0U/MTczJUBJUV8RTF0UVzQCSkEdAxcMFRsRFRsOChpHGRgABkEJCAkUUAgcBQEZAgMUBBwVRB0IAhwSUgoBDBdNFggcBQ0HAE0RExdBEgwVFFAJExMASRMCUA4EBBYdEh8eT1IjER1HGhgABkEHBhIDBBJSABdJBgNQDhASARsRDAQIHQ9ISQYDFEETEkQMEQQUBBwCAUVHCgIOBRJEHg4ZGEEcBBNJEwIfDQFBBQcDTR4EBUECGwYAFRYdEw8aSVFfEUxdSw0OG05dXQUNH1k=", "cause": "TAUbF0QKCwwDEk9DEB4IT05dFggSSQQBERIBXEYEDgMZQR0DF0tZURQIBEEHBQYeA1xQDAhLWS4fFB4FRAoGGAMEUgBECg8MHgYXXUsNDhtOIFIPAR5HAgJBHw4WDEceFQ8BCBAAEQhQFR0OCEkIHRUPAUEFSQAMAEFaLAEbBBgCGJDh/RpHWUOD8tJISSskNy5bT0QoRwMVFlIVDAwIHwlBFxkUBQYEHhJSAAgFRxkYBFIOBhoCHwYABggLBxRBUA4eBUQICQlQDxcWREEiBB4SBgQNB05DUDIdDAEGCQhQExcCCw4JBAMEAUEXBgoIBAkbDwNJBh5QBAQIAAwJDhVBWhUMDEcOHwABFQgACQgDTVIOCgoCTRQTGwcQSQ8MFEETQQkMBAURDxsSCUBJTTkPFgQUDAkJFQ8GQQcBAg4bElICBR0EBVAAUgwNGhMMGwRSSSs5Ij8xSFxdSw0OG05dFggSSQQBERIBXEYEDgMZQQYJRldbCRkXUgIICBQeTUMfDUZXJAIFDRZBFBsCGxUPBkEFSQQFEQ8VBFhGAwQGXzwORB0IAhxBEQAKSRUIEQIaQQ0dR0UECRdBBwwJGQIEUg4CSQZNEg0TAg9JDwIcBFtPRD0PCFAHAAAJDBACAgpSBQsMFAOS4esVRBsCDh8GHAgXDEcEBEETEkQMEQQUBBwCAUlPCxkZFwVECggDBAgcBAodFEReQTcZFAUGBB4IHAZEABNNERYTGERBMRgcAhMPSEkXBQIEHA4IBgAUWU9SLwtJFQQGAB5BEAECAgIYUhULSRQaGRURCUQdCE1YLRdBMgwVHxkEAEEMCANNHg4GCQ0HAE0EDlITARkLDBMEUi8BHhMCHkEFCBABTkNMThYIEldbQhQIBF8=", "check": "Pyo="};
 var unlockedKey=null;
 function dec(b64,key){ try{ var bin=atob(b64), kb=new TextEncoder().encode(key), out=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++){ out[i]=bin.charCodeAt(i)^kb[i%kb.length]; } return new TextDecoder("utf-8",{fatal:true}).decode(out); }catch(e){ return null; } }
 function fillLocked(root){ if(!unlockedKey) return; $$("[data-locked]",root||document).forEach(function(el){ if(el.dataset.filled) return; var v=dec(LOCKED[el.dataset.locked],unlockedKey); if(v!==null){ el.innerHTML=v; el.dataset.filled="1"; } }); }
@@ -496,8 +497,8 @@ addStage("Newton, then Einstein", function(el){
     P.map(function(p){return '<div class="pos" data-pos="'+p.id+'"><div class="ph">'+p.h+'</div><div class="ps"><b>Sees</b>'+p.sees+'</div><div class="ps"><b>Has to admit</b>'+p.admit+'</div></div>';}).join("")+
     notebook(4,"Was Newton wrong?","<ul><li>Give your answer and your reason.</li><li>Say what your answer has to admit.</li></ul><div class=\"use\">Use: truth or scope.</div>")+
   '</div></div>'+
-  navHTML("To the labs");
-  wireNav(el);
+  navSkip("To the labs");
+  wireNav(el); wireSkip(el);
   buildCannon($("#cannonBox",el)); buildMercury($("#mercBox",el)); buildWell($("#wellBox",el));
   $$("#nwOpts .opt",el).forEach(function(b){ b.onclick=function(){ $$("#nwOpts .opt",el).forEach(function(x){x.classList.remove("picked");}); b.classList.add("picked");
     $$(".pos",el).forEach(function(x){ x.classList.toggle("mine", x.dataset.pos===b.dataset.p); }); show($("#nwAll",el)); }; });
@@ -517,33 +518,28 @@ function logHTML(){
     : '<tr class="empty"><td colspan="5">Lab '+(LABS.indexOf(k)+1)+': '+LABNAMES[k]+' — not checked yet</td></tr>';}).join("")+'</table>';
 }
 function refreshLogs(){ $$("[data-log]").forEach(function(t){ t.innerHTML=logHTML(); }); }
-var STEPS=["Prediction","Your guess","Run it","Record","Check"];
 function setStep(panel,n){ $$(".steps div",panel).forEach(function(d,i){ d.className= i<n?"past":(i===n?"now":""); }); }
+function skipLabs(){ for(var i=0;i<stages.length;i++){ if(stages[i].name==="Independent convergence"){ go(i); return; } } }
+function navSkip(next){ return '<div class="nav"><button class="btn ghost" data-back>← Back</button><span class="navr"><button class="btn ghost" data-skiplabs>Skip the labs →</button>'+(next?'<button class="btn" data-next>'+next+' →</button>':'')+'</span></div>'; }
+function wireSkip(el){ var b=$("[data-skiplabs]",el); if(b) b.onclick=skipLabs; }
 function labStage(k, num, o){
   addStage("Lab "+num+": "+LABNAMES[k], function(el){
     el.innerHTML=
-    '<div class="micro">Part 3 · Lab '+num+' of 4 · Predict, then check</div><h2>Lab '+num+': '+LABNAMES[k]+'</h2>'+
+    '<div class="micro">Part 3 · Lab '+num+' of 4 · Test it, then see reality</div><h2>Lab '+num+': '+LABNAMES[k]+'</h2>'+
     '<div class="lens">Methods &amp; tools · '+o.tool+'</div>'+(o.intro||'')+
-    '<div class="steps">'+STEPS.map(function(s,i){return '<div>'+(i+1)+' · '+s+'</div>';}).join("")+'</div>'+
+    '<div class="steps"><div>1 · The prediction</div><div>2 · Test it</div><div>3 · Reality</div></div>'+
     '<div class="pred"><b>Step 1 · Einstein’s theory predicts</b>'+o.prediction+'</div>'+
     '<div class="falsify"><b>Falsifiable · if it isn’t found</b>'+o.falsifier+'</div>'+
-    '<div class="prompt">Step 2 · Your guess</div><div class="qline">'+o.q+'</div>'+
-    '<div class="opts" data-guess>'+o.opts.map(function(x,i){return '<button class="opt small" data-i="'+i+'">'+x+'</button>';}).join("")+'</div>'+
-    '<div class="block" data-run><div class="fb">'+o.after+'</div><div class="prompt" style="margin-top:14px">Step 3 · Run it</div>'+o.body+
-      '<button class="btn sm" data-ran style="margin-top:8px">I’ve run it — time to record →</button></div>'+
-    '<div class="block" data-rec>'+notebook(2,"Step 4 · Record what you saw.","<ul>"+o.record.map(function(r){return "<li>"+r+"</li>";}).join("")+"</ul>")+
-      '<div class="prompt">Step 5</div><button class="btn go" data-check>Check against the world</button></div>'+
+    '<div class="prompt">Step 2 · Test it</div><div class="qline">'+o.q+'</div><p class="body" style="color:var(--ink-soft)">'+o.after+'</p>'+o.body+
+    '<div class="prompt" style="margin-top:18px">Step 3 · Reality</div><button class="btn go" data-check>See what was actually measured</button>'+
     '<div class="block" data-world><div class="confirmed">✓ THE OBSERVATION CONFIRMED THE PREDICTION<small>It could have come out the other way. It didn’t.</small></div><div class="world"><div class="wl">What was measured</div>'+o.world+'</div>'+
       '<div class="box amber"><b class="l">Could it have said no?</b>'+o.couldno+'</div></div>'+
     '<h3 style="font-size:19px;margin:22px 0 4px">Lab log</h3><div data-log></div>'+
-    navHTML(num<4?"Next lab":"Next");
-    wireNav(el); setStep(el,1);
-    $$("[data-guess] .opt",el).forEach(function(b){ b.onclick=function(){ $$("[data-guess] .opt",el).forEach(function(x){x.classList.remove("picked");x.classList.add("dim");}); b.classList.remove("dim"); b.classList.add("picked");
-      show($("[data-run]",el)); setStep(el,2); if(o.start) o.start(); }; });
-    $("[data-ran]",el).onclick=function(){ show($("[data-rec]",el)); setStep(el,3); this.style.display="none"; };
-    $("[data-check]",el).onclick=function(){ show($("[data-world]",el)); setStep(el,5); LOG[k].done=true; refreshLogs(); updateGates(); this.disabled=true; };
+    navSkip(num<4?"Next lab":"Next");
+    wireNav(el); wireSkip(el); setStep(el,1);
+    $("[data-check]",el).onclick=function(){ show($("[data-world]",el)); setStep(el,3); LOG[k].done=true; refreshLogs(); this.style.display="none"; };
     o.build(el); refreshLogs();
-  }, function(){ return LOG[k].done; });
+  });
   if(o.onShow) stages[stages.length-1].onShow=o.onShow;
 }
 
@@ -558,20 +554,17 @@ labStage("clock",1,{
   intro:'<div class="box red"><b class="l">Remember falsifiability (Lessons 1 and 2)</b>A scientific claim sticks its neck out: some observation could prove it wrong. Mercury can’t really test Einstein, because the theory was built knowing about Mercury. A real test is a <b>prediction nobody has checked yet</b>. If the predicted observation isn’t found, Einstein’s theory is wrong. Four labs: four chances for the theory to fail.</div>',
   prediction:"Time runs slower closer to a heavy mass. So a clock higher above the Earth should run <strong>faster</strong> than an identical clock on the ground. Einstein worked this out between 1907 and 1915, long before any clock could check it.",
   falsifier:"If a raised clock ticks at exactly the same rate as one on the ground, Einstein’s theory is wrong. Newton’s theory predicts no difference at all.",
-  q:"A clock 1 metre above you: how much faster does the theory say it runs in a day?",
-  opts:["About a second","About a millionth of a second","Too small for any clock to measure"],
-  after:"About 9 trillionths of a second a day. Far too small for your watch, but not for an atomic clock. That is the tool. Now raise the clock and watch the two second hands.",
+  q:"Before you start: a clock 1 metre above you. How much faster would it run in a day?",
+  after:"Raise the clock and watch the two second hands (slowed down and exaggerated so you can see it). Then jump to the three real tests and read the numbers.",
   body:'<div class="stagebox"><svg id="clkSvg" viewBox="0 0 720 300"></svg></div>'+
     '<div class="ctrls"><span>Height</span><input type="range" id="clkH" min="0" max="1000" value="0"><span class="val" id="clkHv"></span></div>'+
     '<div class="row"><span class="chk" style="color:var(--ink-soft)">Jump to a real test:</span><button class="opt small" data-h="0.33">Lab bench · 33 cm</button><button class="opt small" data-h="450">Tokyo Skytree · 450 m</button><button class="opt small" data-h="20200000">GPS satellite · 20,200 km</button></div>'+
     '<div class="row"><label class="chk"><input type="checkbox" id="clkSpeed"> Put the clock on a satellite, moving at orbit speed</label></div><div class="note-sm" id="clkNote"></div>'+
     '<div class="readout"><div class="ro"><div class="rl">Einstein’s theory predicts</div><div class="rv" id="clkE"></div><div class="rs" id="clkE2"></div></div>'+
     '<div class="ro newton"><div class="rl">Newton’s theory predicts</div><div class="rv">0 — no difference</div><div class="rs">For Newton, gravity is a pull. It doesn’t touch time.</div></div></div>',
-  record:["How much faster is the raised clock at 33 cm? At 450 m? At GPS height?","Tick the satellite-speed box at GPS height. What happens to the total?","What does Newton predict? So could this measurement have said no to Einstein?"],
   world:'<p><b>Lab bench, 33 cm (NIST, USA, 2010):</b> the higher of two atomic clocks ran faster by the predicted amount, about 90 billionths of a second over an 80-year life.</p><p><b>Tokyo Skytree, 450 m (Japan, 2020):</b> a portable clock on the observation deck ran faster than one at the base, by the predicted amount.</p><p><b>GPS, every day:</b> height makes satellite clocks gain about 45 millionths of a second a day; their speed makes them lose about 7. Net: about 38. Engineers set the clocks to tick slightly slow before launch. Without that, your phone’s map would drift about 10 km a day.</p>',
   couldno:"Yes. Newton’s theory said the clocks would agree. They didn’t, and the difference was the size Einstein’s theory gave.",
-  start:function(){ if(anims.clock) anims.clock.start(); },
-  onShow:function(el){ if($("[data-run].shown",el) && anims.clock) anims.clock.start(); },
+  onShow:function(){ if(anims.clock) anims.clock.start(); },
   build:function(p){
     var svg=$("#clkSvg",p), sl=$("#clkH",p), sp=$("#clkSpeed",p), fixedH=null, angG=0, angR=0, raf=null, last=null;
     function hFrom(v){ return fixedH!==null?fixedH:Math.pow(10,-1+v/1000*8.6); }
@@ -617,15 +610,13 @@ labStage("light",2,{
   tool:"telescopes",
   prediction:"Mass bends space, so light passing a heavy object should bend by a set amount: <strong>twice</strong> what you get by treating light as tiny particles pulled by Newton’s gravity. A heavy enough galaxy should bend the light of a galaxy behind it into arcs, or a full ring.",
   falsifier:"If starlight grazing the Sun bends by the Newton-style amount (half), or not at all, Einstein’s theory is wrong.",
-  q:"Line a far galaxy up exactly behind a heavy one. What will you see from Earth?",
-  opts:["Nothing — it’s hidden behind","The same galaxy, just dimmer","Something with a different shape"],
-  after:"Try it. Start with no mass, then turn the mass up, then slide the far galaxy into line.",
+  q:"Before you start: line a far galaxy up exactly behind a heavy one. What will you see from Earth?",
+  after:"Turn the mass up, then slide the far galaxy into line. Then tick the Newton box and compare.",
   body:'<div class="stagebox"><canvas id="lensCv" width="560" height="320"></canvas></div>'+
     '<div class="ctrls"><span>Mass of the near galaxy</span><input type="range" id="lensM" min="0" max="100" value="0"><span class="val" id="lensMv"></span>'+
     '<span>Line-up</span><input type="range" id="lensB" min="0" max="100" value="70"><span class="val" id="lensBv"></span></div>'+
     '<div class="row"><label class="chk"><input type="checkbox" id="lensTrue" checked> Show where the far galaxy really is</label><label class="chk"><input type="checkbox" id="lensNewton"> Newton-style bending (half of Einstein’s)</label></div>'+
     '<p class="body" style="font-size:15.5px;color:var(--ink-soft)">Orange glow: a heavy galaxy fairly close to us. Blue: a galaxy much farther away, behind it. You are looking from Earth.</p>',
-  record:["With zero mass, where does the far galaxy appear? Turn the mass up. What happens to its image?","Slide it into a perfect line-up. Describe the shape.","Tick the Newton box. What changes? Why does that make this a test that could fail?"],
   world:'<p><b>1919 eclipse:</b> during a total eclipse, stars near the Sun can be photographed. The theory predicted starlight grazing the Sun would shift by 1.75 arcseconds; the Newton-style figure was half that. Two British expeditions (Sobral in Brazil, Príncipe off Africa) measured shifts closer to Einstein’s number. Their data were rough, and critics said so at the time.</p><p><b>Since then:</b> radio telescopes have measured the Sun bending light many times, agreeing with Einstein to better than one part in a thousand. Hubble and JWST have photographed far galaxies stretched into arcs and full rings: the shapes in this lab.</p>',
   couldno:"Yes. Two theories gave two different numbers. Half the bending, or none, would have sunk Einstein’s theory.",
   build:function(p){
@@ -651,13 +642,11 @@ labStage("waves",3,{
   tool:"laser detectors",
   prediction:"When huge masses move, they should send ripples through space itself, at the speed of light, with a set shape: a rising “chirp” as two black holes spiral together, then a quick ring-down. Einstein predicted these waves in 1916, and thought they would be far too small ever to detect.",
   falsifier:"If detectors sensitive enough to catch these ripples found nothing, or found signals with the wrong shape, the theory would be in serious trouble.",
-  q:"If a real ripple from space passes the Earth, what should the two detectors show?",
-  opts:["The same signal in both","A signal in only one","Two completely different signals"],
-  after:"Run the merger. Then run the local shaking. Compare the two detectors each time.",
+  q:"Before you start: if a real ripple from space passes the Earth, what should the two detectors show?",
+  after:"Run the merger, then the local shaking. Compare the two detectors each time.",
   body:'<div class="stagebox"><canvas id="gwCv" width="720" height="360"></canvas></div>'+
     '<div class="row"><button class="btn sm" id="gwGo">▶ Two black holes merge</button><button class="btn sm ghost" id="gwLocal">▶ Local shaking near Hanford</button><button class="btn sm ghost" id="gwClear">Clear</button></div>'+
     '<p class="body" style="font-size:15.5px;color:var(--ink-soft)">LIGO has two detectors about 3,000 km apart: Hanford, Washington, and Livingston, Louisiana. Each uses lasers to measure a change in length far smaller than a proton. Ordinary things near one detector, like traffic or a small earthquake, can also shake it.</p>',
-  record:["Describe the black-hole signal. What happens just before the merger?","What is different about the local shaking?","Why does having two detectors far apart make the evidence stronger?"],
   world:'<p><b>14 September 2015:</b> both LIGO detectors recorded the same rising chirp, Livingston about 7 thousandths of a second before Hanford, the right gap for a ripple crossing the USA at light speed. Its shape matched what the theory predicts for two black holes, each about 30 times the mass of the Sun, merging about 1.3 billion light-years away. Predicted 1916, detected 2015.</p><p>Since then, LIGO and partner detectors have recorded many more mergers.</p>',
   couldno:"Yes. Nothing, or a signal with a different shape, would have counted against the theory. And a signal in only one detector gets thrown out as local shaking.",
   build:function(p){
@@ -694,15 +683,13 @@ labStage("shadow",4,{
   tool:"radio telescopes linked across Earth",
   prediction:"Einstein’s equations allow black holes: so much mass in so small a space that nothing gets out. They also give the size of the shadow a black hole should cast, from its mass and distance. (Einstein himself doubted black holes could really exist.)",
   falsifier:"If the shadow were a very different size from the one the theory gives for the measured mass, Einstein’s theory is wrong.",
-  q:"A heavier black hole: will its shadow look bigger or smaller?",
-  opts:["Bigger","Smaller","Same size"],
-  after:"Find out. Then set the mass to <b>6.5 billion Suns</b>: the value astronomers measured from how fast the stars near M87’s centre move. Use the slider or the button.",
+  q:"Before you start: a heavier black hole. Will its shadow look bigger or smaller?",
+  after:"Move the mass slider. Then press the button to set the mass astronomers measured from M87’s stars (6.5 billion Suns), and overlay the 2019 photo.",
   body:'<div class="stagebox"><canvas id="bhCv" width="560" height="340"></canvas></div>'+
     '<div class="ctrls"><span>Mass (billions of Suns)</span><input type="range" id="bhM" min="10" max="120" value="20"><span class="val" id="bhMv"></span></div>'+
     '<div class="row"><button class="opt small" id="bhSet">Set to M87’s measured mass · 6.5 billion Suns</button><label class="chk"><input type="checkbox" id="bhPhoto"> Overlay the size measured in the 2019 photo</label></div>'+
     '<div class="readout"><div class="ro"><div class="rl">The theory predicts a ring about</div><div class="rv" id="bhP"></div><div class="rs">millionths of an arcsecond across, seen from Earth</div></div>'+
     '<div class="ro"><div class="rl">The mass, measured separately</div><div class="rv">≈ 6.5 billion Suns</div><div class="rs">from how fast stars near the centre of galaxy M87 move</div></div></div>',
-  record:["What happens to the shadow as the mass goes up?","Set the mass to 6.5 billion Suns. What size does the theory predict? Now overlay the photo.","The mass came from watching stars; the ring came from radio telescopes. Why does it matter that these are different tools?"],
   world:'<p><b>April 2019, the Event Horizon Telescope:</b> radio telescopes across the planet, linked into one Earth-sized telescope, photographed the black hole at the centre of galaxy M87, 55 million light-years away. Four teams turned the data into images separately, without comparing notes. The ring measured about 42 millionths of an arcsecond, the size the theory gives for the mass measured from the stars. That is about the size of an orange on the Moon, seen from Earth.</p><p>In 2022 the same team photographed the black hole at the centre of our own galaxy.</p>',
   couldno:"Yes. The mass came from one tool and the ring from another. If the ring had been, say, half the size, the theory would have failed the test.",
   build:function(p){
@@ -759,32 +746,25 @@ function radialSVG(center, nodes, state, src){
 addStage("Independent convergence", function(el){
   el.innerHTML=
   '<div class="micro">Part 4 · Try to break it</div><h2>Be the sceptic</h2>'+
-  '<div class="lens">Perspective · the doubter’s</div>'+
-  '<div class="sec"><h3><span class="n">1</span>Explain the labs away</h3>'+
-  '<p>Some of you said Einstein might be wrong. Here’s your chance. For each result, find an ordinary <span class="cc">explanation</span> that doesn’t need Einstein’s theory: a faulty tool, a mistake, a coincidence. Work in pairs. Be a good sceptic.</p>'+
-  '<div class="cards4">'+EIN.map(function(n,i){return '<div class="scard"><div class="st">'+n.label+'</div><div class="sm">'+n.sub+'</div><textarea data-x="'+i+'" placeholder="Our ordinary explanation (no Einstein)…"></textarea></div>';}).join("")+'</div></div>'+
-  '<div class="sec"><h3><span class="n">2</span>Now knock the lines out</h3>'+
-  '<p>Each line of <span class="cc">evidence</span> holds up the theory. Click a line to explain it away with your explanation. Watch the centre.</p>'+
+  '<div class="lens">Methods &amp; tools · independent convergence</div>'+
+  '<div class="sec"><h3><span class="n">1</span>Knock out Einstein</h3>'+
+  '<p>Some of you said Einstein might be wrong. For each lab, think of an ordinary <span class="cc">explanation</span>: a faulty tool, a mistake, a coincidence. Say it out loud, then click that line to knock it out.</p>'+
   '<div class="radial" id="einR"></div>'+
-  '<div class="talk"><div class="tl">Talk · be honest</div><div class="tb">Does your explanation for the clocks also explain the black hole photo? Does any single explanation knock out more than one line? If someone says “the scientists are all faking it”: who would have to be in on it, in how many countries, and how does your phone’s GPS still work?</div></div></div>'+
-  '<div class="sec"><h3><span class="n">3</span>Compare: bixonimania (Lesson 4)</h3>'+
-  '<p>Bixonimania also had four lines holding it up. Now look underneath them.</p>'+
+  '<div class="talk"><div class="tl">Talk</div><div class="tb">Does your explanation for the clocks also explain the black hole photo? How many separate mistakes do you need?</div></div></div>'+
+  '<div class="sec"><h3><span class="n">2</span>Knock out bixonimania</h3>'+
+  '<p>Bixonimania (Lesson 4) also had four lines holding it up. Look underneath them.</p>'+
   '<div class="radial" id="bixR"></div>'+
   '<div class="row"><button class="btn sm" id="bixGo">Remove the source</button><button class="btn sm ghost" id="bixBack">Put it back</button></div>'+
-  '<div class="talk"><div class="tl">Talk</div><div class="tb">Both pictures have four lines. Why does one collapse when you pull out one thing, and the other doesn’t?</div></div>'+
-  '<button class="btn sm ghost" id="convName">Open after you’ve talked</button></div>'+
+  '<div class="talk"><div class="tl">Talk</div><div class="tb">Both have four lines. Why does one collapse when you pull out one thing, and the other doesn’t?</div></div>'+
+  '<button class="btn sm ghost" id="convName">Open after you’ve talked</button>'+
   '<div class="block" id="convNameBlk"><div class="nameit"><div class="nl">Name it — independent convergence</div><div class="nb">'+
-    '<p>Many lines of evidence make a claim strong only when three things are true:</p>'+
-    '<ol><li><b>Independent:</b> different <span class="cc">tools</span>, different teams, different decades, not all traced back to one source.</li>'+
-    '<li><b>Falsifiable:</b> each line could have come out the other way.</li>'+
-    '<li><b>Agreeing:</b> they all point to the same answer.</li></ol>'+
-    '<p>To reject Einstein’s theory, you need a separate mistake for every line, all happening to point where Einstein said. That is the Vulcan move again, explaining away one result at a time, except now the sceptic is doing it.</p>'+
+    '<p>Many lines of <span class="cc">evidence</span> make a claim strong only when they are <b>independent</b> (different tools, teams and decades, not one source), <b>falsifiable</b> (each could have come out the other way), and <b>agreeing</b>.</p>'+
     '<p><span class="cc">Certainty</span>: still not 100%. But every independent line that agrees makes doubting the theory more expensive. Bixonimania had four lines and one source: pull the source, and it all goes.</p></div></div>'+
-    notebook(4,"Many lines of evidence point to Einstein’s theory. Many “sources” pointed to bixonimania. Why is one strong and the other not?","<div class=\"use\">Use: independent · falsifiable · certainty. Name one lab.</div>")+'</div>'+
+    notebook(3,"Why is Einstein’s theory strong and bixonimania not?","<div class=\"use\">Use: independent · falsifiable · certainty. Name one lab.</div>")+'</div></div>'+
   navHTML("Next");
   wireNav(el);
-  var stE={off:{},why:{}}, stB={sourceGone:false};
-  function drawE(){ $("#einR",el).innerHTML=radialSVG("Einstein’s general relativity",EIN,stE,false); $$("#einR [data-i]",el).forEach(function(g){ g.onclick=function(){ var i=+g.dataset.i; stE.off[i]=!stE.off[i]; stE.why[i]=($('[data-x="'+i+'"]',el).value||"").trim(); drawE(); }; }); }
+  var stE={off:{}}, stB={sourceGone:false};
+  function drawE(){ $("#einR",el).innerHTML=radialSVG("Einstein’s general relativity",EIN,stE,false); $$("#einR [data-i]",el).forEach(function(g){ g.onclick=function(){ var i=+g.dataset.i; stE.off[i]=!stE.off[i]; drawE(); }; }); }
   function drawB(){ $("#bixR",el).innerHTML=radialSVG("Bixonimania is a real eye condition",BIX,stB,true); }
   drawE(); drawB();
   $("#bixGo",el).onclick=function(){ stB.sourceGone=true; drawB(); }; $("#bixBack",el).onclick=function(){ stB.sourceGone=false; drawB(); };
@@ -803,17 +783,15 @@ addStage("Where shifts happen", function(el){
   '<div class="block" id="kindsTalk"><div class="talk"><div class="tl">Talk</div><div class="tb">Science has <i>already</i> changed its mind about one of these. Which one? Look at the ones you marked “could change.” What kind are they? When Newton was replaced, did any of the observations on this list change?</div></div></div></div>'+
   '<div class="sec"><h3><span class="n">2</span>The big question</h3>'+
   '<div class="qline" style="font-size:19px">When can a paradigm shift happen, and what does a new theory have to do before it can replace the old one?</div>'+
-  '<p>Use the hints only if you’re stuck. Open them one at a time.</p>'+
-  '<div class="row"><button class="btn sm ghost" data-hint="1">Hint 1</button><button class="btn sm ghost" data-hint="2">Hint 2</button><button class="btn sm ghost" data-hint="3">Hint 3</button><button class="btn sm ghost" data-hint="4">Hint 4</button></div>'+
+  '<p>Use the hints only if you’re stuck.</p>'+
+  '<div class="row"><button class="btn sm ghost" data-hint="1">Hint 1</button><button class="btn sm ghost" data-hint="2">Hint 2</button></div>'+
   '<div class="hint" id="h1"><b>Mercury, 1859.</b> What didn’t fit: the theory or the observation? Where exactly was the gap?</div>'+
   '<div class="hint" id="h2"><b>Einstein, 1915.</b> Did his theory only explain Mercury? What else did it have to get right? (Falling apples. The Moon. Neptune.)</div>'+
-  '<div class="hint" id="h3"><b>Today.</b> Stars at the edges of galaxies orbit too fast for the matter we can see. Most physicists say there is unseen matter, dark matter (the Neptune move). A minority say gravity works differently at that size (the Mercury move). Where is the gap now?</div>'+
-  '<div class="hint" id="h4"><b>The black hole.</b> The photo and its size are observations. “Nothing gets out” and “everything is crushed to a point” come from the theory, and physicists expect the theory to break at the centre. If a new theory comes, which of these could change?</div>'+
-  notebook(5,"When can a paradigm shift happen, and what does a new theory have to do before it can replace the old one?","<div class=\"use\">Use: evidence · explanation · scope. Back it with Mercury and one other case.</div>")+
+  notebook(4,"When can a paradigm shift happen, and what does a new theory have to do before it can replace the old one?","<div class=\"use\">Use: evidence · explanation · scope. Back it with Mercury.</div>")+
   '<button class="btn sm ghost" id="shiftName">🔒 Open after you’ve written (teacher)</button>'+
   '<div class="block" id="shiftNameBlk" data-locked="shift"></div>'+
   '</div>'+
-  navHTML("Make it, break it");
+  navHTML("Do observations change?");
   wireNav(el);
   $$("[data-hint]",el).forEach(function(b){ b.onclick=function(){ show($("#h"+b.dataset.hint,el)); }; });
   $("#kinds",el).onclick=function(){ $("#sort2",el).classList.add("reveal-kinds"); show($("#kindsTalk",el)); this.style.display="none"; };
@@ -821,53 +799,37 @@ addStage("Where shifts happen", function(el){
 });
 stages[stages.length-1].onShow=function(el){ var s=$("#sort2",el); if(s) s.innerHTML=sortHTML(true); };
 
-/* ======================= Make it, break it ======================= */
-var SUBS=[
-  {q:"When is it reasonable to explain away evidence that doesn’t fit?",
-   cases:"Neptune · Vulcan · phrenology’s kindness bump · the land bridges",
-   cut:""},
-  {q:"Is a theory that has been shown to be wrong still knowledge?",
-   cases:"Newton · phrenology · Newton’s cannon and Mercury",
-   cut:""},
-  {q:"Why do many sources agreeing sometimes make a claim strong, and sometimes not?",
-   cases:"The four labs · bixonimania",
-   cut:""},
-  {q:"Is the centre of a black hole a “never”?",
-   cases:"The shadow lab · observation vs theory · Newton to Einstein",
-   cut:""}];
-addStage("Make it, break it", function(el){
+/* ======================= Do observations change? ======================= */
+addStage("Do observations change?", function(el){
   el.innerHTML=
-  '<div class="micro">Part 6 · Claims and cuts</div><h2>Make it. Back it. Break it. Cut it.</h2>'+
-  '<div class="lens">Knowledge claims about knowledge</div>'+
-  '<div class="stepsbig"><div><b>1 · Make it</b>Answer the question in one sentence. That is your knowledge claim.</div><div><b>2 · Back it</b>Support it with a case from today. Name the case.</div><div><b>3 · Break it</b>Find a case where your claim stops working.</div><div><b>4 · Cut it</b>Rewrite the claim so it holds. Say where it holds and where it stops.</div></div>'+
-  '<p class="body"><b>Pairs: choose two of these four questions.</b></p>'+
-  SUBS.map(function(s,i){ return '<div class="kqcard"><div class="kh">'+(i+1)+'. '+s.q+'</div><div class="kc"><b>Cases to try</b>'+s.cases+'</div><button class="btn sm ghost" data-cut="'+i+'">🔒 Show a cut (teacher)</button><div class="cut" id="cut'+i+'" data-locked="cut'+i+'"></div></div>'; }).join("")+
-  notebook(10,"Your two questions: make it, back it, break it, cut it.","<div class=\"use\">One short paragraph each. The break is the important part.</div>")+
-  '<div class="sec"><h3><span class="n">★</span>Everyone: do observations ever change?</h3>'+
-  '<p>At the end of Part 5 we said: <b>“The observations stay. Only the theory changes.”</b> Test it.</p>'+
-  '<div class="talk"><div class="tl">Make it</div><div class="tb">Agree or disagree, in one sentence. Then test your sentence against these four cases.</div></div>'+
+  '<div class="micro">Part 6 · Make it, break it, cut it</div><h2>Do observations ever change?</h2>'+
+  '<div class="lens">Scope · observation and theory · perspectives</div>'+
+  '<div class="sec"><h3><span class="n">1</span>Make it · back it</h3>'+
+  '<p>Last slide we said: <b>“The observations stay. Only the theory changes.”</b></p>'+
+  '<div class="talk"><div class="tl">Make it</div><div class="tb">Agree or disagree, in one sentence. Back it with the six statements: when Newton was replaced, which ones changed?</div></div></div>'+
+  '<div class="sec"><h3><span class="n">2</span>Break it</h3>'+
+  '<p>Test your sentence against these four cases.</p>'+
   '<div class="two">'+
     '<div class="mini"><div class="ml">The equipment</div>Ripples from colliding black holes were passing through the Earth long before 2015. Why was there no observation of them until then?</div>'+
     '<div class="mini"><div class="ml">How sensitive it is</div>A clock 33 cm higher ran faster in Newton’s time too. Instruments sensitive enough to see effects like this didn’t exist until the late 1950s. Was it an observation before then?</div>'+
     '<div class="mini"><div class="ml">What the knower is looking for</div>The matching coastlines and fossils of Africa and South America were seen for a long time. When did they become <span class="cc">evidence</span>, and what changed: the rocks, or the knowers?</div>'+
     '<div class="mini"><div class="ml">A mistake</div>In 2011 the OPERA experiment measured particles called neutrinos travelling faster than light. Months later the cause was found: a loose fibre-optic cable. What caught the mistake?</div>'+
   '</div>'+
-  '<div class="talk"><div class="tl">Break it</div><div class="tb">So what changes: the world, or the observation? Where does your sentence stop working?</div></div>'+
+  '<div class="talk"><div class="tl">Break it</div><div class="tb">So what changes: the world, or the observation? Where does your sentence stop working?</div></div></div>'+
+  '<div class="sec"><h3><span class="n">3</span>Cut it</h3>'+
+  '<div class="talk"><div class="tl">Cut it</div><div class="tb">Rewrite your sentence so it holds. Say where it holds and where it stops.</div></div>'+
   '<button class="btn sm ghost" id="obsCut">🔒 Show a cut (teacher, after you’ve talked)</button>'+
   '<div class="block" id="obsCutBlk" data-locked="obs"></div>'+
   '<div class="talk"><div class="tl">Bridge to the Knowledge Question</div><div class="tb">So what could <b>cause</b> science to change its mind, and what could <b>prevent</b> it? Name a case for each.</div></div>'+
   '<button class="btn sm ghost" id="causeCut">🔒 Show some answers (teacher)</button>'+
-  '<div class="block" id="causeBlk" data-locked="cause"></div>'+
-  '</div>'+
-  '<div class="sec"><h3><span class="n">★</span>Everyone: the Knowledge Question</h3></div>'+
+  '<div class="block" id="causeBlk" data-locked="cause"></div></div>'+
+  '<div class="sec"><h3><span class="n">★</span>The Knowledge Question</h3></div>'+
   notebook(8,"How does science change its mind — and how settled is “settled science”?",
-    "<ul><li>Give your answer. Back it with cases from today.</li><li>Break it with what you found in your two questions and in the observations question.</li><li>Say what could cause science to change its mind, and what could prevent it.</li><li>Finish by saying how much of your answer is still standing.</li><li>Your answer has to hold two things at once: settled science is <b>not permanent</b>, but it is <b>not just opinion</b> either.</li></ul>"+
-    "<div class=\"use\">Use at least two: evidence · certainty · explanation · truth · perspective · scope. A clear cut, well supported, can earn a B. A second cut, or a “but” that limits the first, can earn an A.</div>")+
-  '<div class="talk"><div class="tl">Look back</div><div class="tb">Compare this answer with your one-sentence answer from the start. What changed?</div></div>'+
-  '<div class="done-card"><div class="dl">Next lesson</div><div class="db"><b>To which knowers is science settled?</b> The scientists who can see the lines? You, after today? Someone watching a 50/50 debate on TV? You’ll pick a claim people argue about and check how much independent convergence it really has.</div></div>'+
+    "<ul><li>Make it: answer in one sentence. Back it with a case from today.</li><li>Break it and cut it, using what you found about observations.</li><li>Compare with your one-sentence answer from the start. What changed?</li></ul>"+
+    "<div class=\"use\">Settled science is <b>not permanent</b>, but it is <b>not just opinion</b> either. Use at least two: evidence · certainty · explanation · truth · perspective · scope.</div>")+
+  '<div class="done-card"><div class="dl">Next lesson</div><div class="db"><b>To which knowers is science settled?</b> The scientists who can see the lines? You, after today? Someone watching a 50/50 debate on TV?</div></div>'+
   navHTML(null);
   wireNav(el);
-  $$("[data-cut]",el).forEach(function(b){ b.onclick=function(){ needCode(function(){ $("#cut"+b.dataset.cut,el).classList.toggle("shown"); }); }; });
   $("#obsCut",el).onclick=function(){ var b=this; needCode(function(){ show($("#obsCutBlk",el)); b.style.display="none"; }); };
   $("#causeCut",el).onclick=function(){ var b=this; needCode(function(){ show($("#causeBlk",el)); b.style.display="none"; }); };
 });
