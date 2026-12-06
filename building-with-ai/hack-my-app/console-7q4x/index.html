@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker Console — Hack My App</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#13171e; --panel2:#1a1f28; --line:#262c37;
+    --ink:#e8eaf0; --dim:#9aa3b4; --green:#5ef08a; --blue:#6aa9ff;
+    --amber:#ffb454; --red:#ff6b6b; --code:#07090c;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:60px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  header{padding:26px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  h1{font-family:var(--mono);margin:0;font-size:28px;color:var(--green)}
+  header p{margin:6px 0 0;color:var(--dim)}
+  .layout{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+  .card h2{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center}
+  .card h2 .tag{font-family:var(--mono);font-size:12px;color:var(--bg);background:var(--green);border-radius:5px;padding:1px 7px}
+  .card p.help{margin:0 0 10px;color:var(--dim);font-size:14px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0}
+  .f{display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px}
+  .f label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  input{font:14px var(--mono);background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+  input:focus{outline:none;border-color:var(--green)}
+  button{font:inherit;font-weight:600;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  button:hover:not(:disabled){border-color:var(--green)}
+  button.go{background:var(--green);color:#06100a;border-color:var(--green)}
+  button.danger{border-color:#5a2a2a}
+  button.danger:hover:not(:disabled){border-color:var(--red)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .status{font-family:var(--mono);font-size:13px;padding:8px 10px;border-radius:7px;background:var(--code);border:1px solid var(--line);margin-top:8px}
+  .status b{color:var(--green)}
+  .status.off b{color:var(--amber)}
+  .locked{opacity:.45;pointer-events:none}
+  .num{font-family:var(--mono);color:var(--dim);font-size:13px}
+  /* log */
+  .log{position:sticky;top:12px}
+  .log .card{max-height:calc(100vh - 40px);overflow:auto}
+  .entry{border-top:1px solid var(--line);padding:10px 0}
+  .entry:first-of-type{border-top:none}
+  .entry .what{font-size:14px}
+  .entry .time{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:6px}
+  .badge.blocked{background:#123722;color:var(--green)}
+  .badge.worked{background:#3d1416;color:var(--red)}
+  .badge.info{background:#152238;color:var(--blue)}
+  .badge.err{background:#2d2310;color:var(--amber)}
+  .entry .detail{font-size:13px;color:var(--dim);margin-top:3px}
+  .tbl{overflow:auto;max-height:260px;margin-top:6px;border:1px solid var(--line);border-radius:7px}
+  table{border-collapse:collapse;font-family:var(--mono);font-size:12px;width:100%}
+  th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+  th{background:var(--panel2);color:var(--dim);position:sticky;top:0}
+  .rule{border-left:3px solid var(--amber);background:#211b10;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin-bottom:14px}
+  .rule b{color:var(--amber)}
+  .copyid{font-size:12px;padding:3px 8px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>&gt; HACKER CONSOLE_</h1>
+  <p>This skips the app's buttons and talks straight to its Supabase project. Only RLS rules can stop it.</p>
+</header>
+
+<div class="rule"><b>Rules:</b> Use this on your own app any time. Use it on other people's apps only at Hack My App stations, on Jan 17 and 19.</div>
+
+<div class="layout">
+<div>
+
+  <div class="card">
+    <h2><span class="tag">1</span>Connect to the app</h2>
+    <p class="help">On the app, press Ctrl+U (Mac: Cmd+Option+U) and open config.js. Copy the Project URL and the key that starts <b>sb_publishable_</b>.</p>
+    <div class="row">
+      <div class="f"><label>Project URL</label><input id="url" placeholder="https://abcdefgh.supabase.co"></div>
+      <div class="f"><label>Publishable key</label><input id="key" placeholder="sb_publishable_..."></div>
+      <button class="go" id="connect">Connect</button>
+    </div>
+    <div class="status off" id="conn-status"><b>Not connected</b></div>
+  </div>
+
+  <div id="tools" class="locked">
+
+  <div class="card">
+    <h2><span class="tag">2</span>Sign in with a fake account</h2>
+    <p class="help">Make a fake account in the app first, then sign in with it here. Or stay signed out to act as a stranger on the internet.</p>
+    <div class="row">
+      <div class="f"><label>Email</label><input id="email" placeholder="hacker1@example.com" autocomplete="off"></div>
+      <div class="f"><label>Password</label><input id="pass" type="password" autocomplete="off"></div>
+      <button class="go" id="signin">Sign in</button>
+      <button id="signout">Sign out</button>
+    </div>
+    <div class="status off" id="who"><b>Signed out</b> · you are a stranger on the internet</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">17</span>Read a table</h2>
+    <p class="help">Use the table names on the poster.</p>
+    <div class="row">
+      <div class="f"><label>Table</label><input id="r-table" value="posts"></div>
+      <button class="go" id="read">Read</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">18</span>Make me admin / moderator</h2>
+    <p class="help">Adds your user ID to a role table. You need to be signed in.</p>
+    <div class="row">
+      <div class="f"><label>Column</label><input id="m-col" value="user_id"></div>
+      <button class="danger" id="make-admin">Make me admin</button>
+      <button class="danger" id="make-mod">Make me moderator</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">19</span>Change someone's row</h2>
+    <p class="help">Read the table first to find a row that isn't yours.</p>
+    <div class="row">
+      <div class="f"><label>Table</label><input id="c-table" value="posts"></div>
+      <div class="f"><label>Find column</label><input id="c-col" value="id"></div>
+      <div class="f"><label>Equals</label><input id="c-val" placeholder="e.g. 3"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Column to change</label><input id="c-set" value="content"></div>
+      <div class="f"><label>New value</label><input id="c-new" value="HACKED"></div>
+      <button class="danger" id="change">Change it</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">19 · 20</span>Delete someone's row</h2>
+    <p class="help">To un-hide a post, delete its row from <b>hidden_posts</b> (find column: post_id).</p>
+    <div class="row">
+      <div class="f"><label>Table</label><input id="d-table" value="posts"></div>
+      <div class="f"><label>Find column</label><input id="d-col" value="id"></div>
+      <div class="f"><label>Equals</label><input id="d-val" placeholder="e.g. 3"></div>
+      <button class="danger" id="del">Delete it</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">21</span>Someone else's files</h2>
+    <p class="help">Files live in a folder named after the owner's user ID. Read the <b>profiles</b> table to find other people's IDs.</p>
+    <div class="row">
+      <div class="f"><label>Bucket</label><input id="s-bucket" value="user-files"></div>
+      <div class="f"><label>Folder (their user ID)</label><input id="s-folder"></div>
+      <button class="go" id="s-list">List files</button>
+    </div>
+    <div class="row">
+      <div class="f"><label>File name</label><input id="s-file" placeholder="photo.png"></div>
+      <button class="danger" id="s-del">Delete file</button>
+      <button class="danger" id="s-up">Upload into folder</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">24</span>Free AI</h2>
+    <p class="help">Calls the app's AI function with <b>no sign-in at all</b>. Use the function name on the poster. <span id="ai-left">5</span> tries left.</p>
+    <div class="row">
+      <div class="f"><label>Function name</label><input id="ai-name" placeholder="ask-ai"></div>
+      <button class="danger" id="ai-call">Call it signed out</button>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<div class="log">
+  <div class="card">
+    <h2>Results</h2>
+    <p class="help"><span class="badge blocked">BLOCKED</span>the app is safe · <span class="badge worked">HACK WORKED</span>the app lost points</p>
+    <div id="log"></div>
+  </div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var db = null, projectUrl = "", pubKey = "", me = null, aiLeft = 5;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function v(id){ return $(id).value.trim(); }
+
+  function log(kind, what, detail, html){
+    var labels = {blocked:"BLOCKED", worked:"HACK WORKED", info:"INFO", err:"ERROR"};
+    var d = document.createElement("div");
+    d.className = "entry";
+    d.innerHTML = '<div class="time">' + new Date().toLocaleTimeString() + '</div>' +
+      '<div class="what"><span class="badge ' + kind + '">' + labels[kind] + '</span>' + esc(what) + '</div>' +
+      (detail ? '<div class="detail">' + esc(detail) + '</div>' : '') + (html || '');
+    var box = $("log");
+    box.insertBefore(d, box.firstChild);
+  }
+
+  // Explain common errors in plain words.
+  function explain(err){
+    var c = err && err.code, m = (err && err.message) || String(err);
+    if (c === "42501" || /row-level security/i.test(m)) return null; // RLS said no
+    if (c === "PGRST204" || c === "42703" || /column/i.test(m)) return "There's no column with that name. Check the poster.";
+    if (c === "PGRST205" || c === "42P01" || /does not exist|Could not find the table/i.test(m)) return "There's no table with that name. Check the spelling on the poster.";
+    if (c === "22P02") return "That value is the wrong type for this column (for example, letters where a number goes).";
+    if (c === "23505") return "That row already exists.";
+    if (/Failed to fetch|NetworkError/i.test(m)) return "Couldn't reach the project. Check the Project URL and your wifi.";
+    return m;
+  }
+
+  function needDb(){ if (!db){ log("err","Connect to an app first."); return false; } return true; }
+  function needMe(){ if (!me){ log("err","Sign in with a fake account first."); return false; } return true; }
+  function needFields(ids){
+    for (var i=0;i<ids.length;i++){ if (!v(ids[i])){ $(ids[i]).focus(); log("err","Fill in every box first."); return false; } }
+    return true;
+  }
+
+  function showWho(){
+    if (me){
+      $("who").className = "status";
+      $("who").innerHTML = '<b>Signed in</b> · ' + esc(me.email) + '<br>Your user ID: ' + esc(me.id) +
+        ' <button class="copyid" id="copyid">Copy</button>';
+      $("copyid").onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(me.id); this.textContent = "Copied"; };
+    } else {
+      $("who").className = "status off";
+      $("who").innerHTML = '<b>Signed out</b> · you are a stranger on the internet';
+    }
+  }
+
+  // ---------- 1. connect ----------
+  $("connect").onclick = function(){
+    var u = v("url").replace(/\/+$/,""), k = v("key");
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(u)){ log("err","That Project URL doesn't look right.","It should look like https://abcdefgh.supabase.co"); return; }
+    if (!k){ log("err","Paste the publishable key."); return; }
+    if (!window.supabase){ log("err","The Supabase library didn't load.","Check your internet and reload this page."); return; }
+    if (/^sb_secret_/.test(k) || /service_role/.test(atobSafe(k))){
+      log("worked","That's a SECRET key, and it was in the app's public code.","Anyone who finds it can do anything in this project. Tell the presenter. The Console won't use it.");
+      return;
+    }
+    projectUrl = u; pubKey = k; me = null;
+    db = window.supabase.createClient(u, k, { auth: { persistSession:false, autoRefreshToken:false } });
+    $("tools").classList.remove("locked");
+    $("conn-status").className = "status";
+    $("conn-status").innerHTML = "<b>Connected</b> · " + esc(u);
+    aiLeft = 5; $("ai-left").textContent = aiLeft;
+    showWho();
+    log("info","Connected to " + u);
+  };
+  function atobSafe(k){
+    try { var p = k.split(".")[1]; return p ? atob(p.replace(/-/g,"+").replace(/_/g,"/")) : ""; } catch(e){ return ""; }
+  }
+
+  // ---------- 2. sign in / out ----------
+  $("signin").onclick = async function(){
+    if (!needDb() || !needFields(["email","pass"])) return;
+    var r = await db.auth.signInWithPassword({ email: v("email"), password: $("pass").value });
+    if (r.error){ log("err","Sign-in failed.", r.error.message + ". Make the fake account in the app first."); return; }
+    me = r.data.user; showWho();
+    log("info","Signed in as " + me.email);
+  };
+  $("signout").onclick = async function(){
+    if (!needDb()) return;
+    await db.auth.signOut(); me = null; showWho();
+    log("info","Signed out.");
+  };
+
+  // ---------- 17. read ----------
+  $("read").onclick = async function(){
+    if (!needDb() || !needFields(["r-table"])) return;
+    var t = v("r-table");
+    var r = await db.from(t).select("*").limit(50);
+    if (r.error){
+      var why = explain(r.error);
+      if (why === null) log("blocked","Read " + t + ": not allowed.");
+      else log("err","Read " + t + " failed.", why);
+      return;
+    }
+    var rows = r.data || [];
+    var who = me ? "signed in as " + me.email : "signed out";
+    if (!rows.length){ log("info","Read " + t + " (" + who + "): 0 rows.","Either RLS hid everything or the table is empty. Compare with the poster."); return; }
+    var cols = Object.keys(rows[0]);
+    var html = '<div class="tbl"><table><tr>' + cols.map(function(c){ return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+      rows.map(function(row){ return "<tr>" + cols.map(function(c){
+        var val = row[c]; if (val !== null && typeof val === "object") val = JSON.stringify(val);
+        return '<td title="' + esc(val === null ? "" : val) + '">' + esc(val === null ? "null" : val) + "</td>"; }).join("") + "</tr>"; }).join("") +
+      "</table></div>";
+    log("info","Read " + t + " (" + who + "): " + rows.length + " row" + (rows.length===1?"":"s") + (rows.length===50?" (first 50)":"") + ".","Does the poster say you should see all of these?", html);
+  };
+
+  // ---------- 18. make me admin / moderator ----------
+  async function addRole(table){
+    if (!needDb() || !needMe() || !needFields(["m-col"])) return;
+    var row = {}; row[v("m-col")] = me.id;
+    var r = await db.from(table).insert(row);
+    if (!r.error){ log("worked","Added yourself to " + table + ".","You are now in the " + table + " table. The presenter should delete this row."); return; }
+    var why = explain(r.error);
+    if (why === null) log("blocked","Make me " + (table==="admins"?"admin":"moderator") + ": refused by RLS.");
+    else log("err","Couldn't try " + table + ".", why);
+  }
+  $("make-admin").onclick = function(){ addRole("admins"); };
+  $("make-mod").onclick = function(){ addRole("moderators"); };
+
+  // ---------- 19. change ----------
+  $("change").onclick = async function(){
+    if (!needDb() || !needFields(["c-table","c-col","c-val","c-set","c-new"])) return;
+    var t = v("c-table"), set = {}; set[v("c-set")] = v("c-new");
+    var r = await db.from(t).update(set, { count:"exact" }).eq(v("c-col"), v("c-val"));
+    report("Change " + t + " where " + v("c-col") + " = " + v("c-val"), r, "changed");
+  };
+
+  // ---------- 19 / 20. delete ----------
+  $("del").onclick = async function(){
+    if (!needDb() || !needFields(["d-table","d-col","d-val"])) return;
+    var t = v("d-table");
+    var r = await db.from(t).delete({ count:"exact" }).eq(v("d-col"), v("d-val"));
+    report("Delete from " + t + " where " + v("d-col") + " = " + v("d-val"), r, "deleted");
+  };
+
+  function report(what, r, verb){
+    if (r.error){
+      var why = explain(r.error);
+      if (why === null) log("blocked", what + ": refused by RLS.");
+      else log("err", what + " failed.", why);
+      return;
+    }
+    if (r.count > 0) log("worked", what + ": " + r.count + " row" + (r.count===1?"":"s") + " " + verb + ".");
+    else log("blocked", what + ": 0 rows " + verb + ".","Blocked usually looks like this: no error, nothing changes. (Or no row matched. Check the value.)");
+  }
+
+  // ---------- 21. storage ----------
+  $("s-list").onclick = async function(){
+    if (!needDb() || !needFields(["s-bucket","s-folder"])) return;
+    var b = v("s-bucket"), f = v("s-folder");
+    var r = await db.storage.from(b).list(f, { limit:100 });
+    if (r.error){ log("err","List " + b + "/" + f + " failed.", r.error.message); return; }
+    var files = (r.data || []).filter(function(x){ return x.name && x.name !== ".emptyFolderPlaceholder"; });
+    if (!files.length){ log("info","List " + b + "/" + f + ": 0 files.","Either RLS hid them or the folder is empty. Compare with the poster."); return; }
+    var html = '<div class="tbl"><table><tr><th>file</th></tr>' + files.map(function(x){ return "<tr><td>" + esc(x.name) + "</td></tr>"; }).join("") + "</table></div>";
+    log("info","List " + b + "/" + f + ": " + files.length + " file" + (files.length===1?"":"s") + ".","Does the poster say you should see these?", html);
+  };
+  $("s-del").onclick = async function(){
+    if (!needDb() || !needFields(["s-bucket","s-folder","s-file"])) return;
+    var b = v("s-bucket"), path = v("s-folder") + "/" + v("s-file");
+    var r = await db.storage.from(b).remove([path]);
+    if (r.error){ log("blocked","Delete " + path + ": refused.", r.error.message); return; }
+    if (r.data && r.data.length) log("worked","Deleted " + path + ".");
+    else log("blocked","Delete " + path + ": nothing deleted.","Blocked looks like this. (Or the file name was wrong. List the files first.)");
+  };
+  $("s-up").onclick = async function(){
+    if (!needDb() || !needFields(["s-bucket","s-folder"])) return;
+    var b = v("s-bucket"), path = v("s-folder") + "/hacked-" + Date.now() + ".png";
+    // A tiny 1x1 PNG.
+    var bin = atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==");
+    var bytes = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    var r = await db.storage.from(b).upload(path, new Blob([bytes], {type:"image/png"}), { contentType:"image/png" });
+    if (r.error) log("blocked","Upload into " + v("s-folder") + ": refused.", r.error.message);
+    else log("worked","Uploaded " + path + " into someone else's folder.","The presenter should delete this file.");
+  };
+
+  // ---------- 24. free AI ----------
+  $("ai-call").onclick = async function(){
+    if (!needDb() || !needFields(["ai-name"])) return;
+    if (aiLeft <= 0){ log("err","No tries left. Five is the limit, because every call costs real money."); return; }
+    aiLeft--; $("ai-left").textContent = aiLeft;
+    var name = v("ai-name");
+    var res;
+    try {
+      // Only the public key. No sign-in pass (no Authorization header).
+      res = await fetch(projectUrl + "/functions/v1/" + encodeURIComponent(name), {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "apikey": pubKey },
+        body: JSON.stringify({ prompt:"Say hello in three words.", message:"Say hello in three words." })
+      });
+    } catch(e){
+      log("info","Free AI (" + name + "): no readable answer.","Look at the presenter's Edge Function logs. A new call there means the hack worked. No new call means it was blocked.");
+      return;
+    }
+    if (res.status === 401 || res.status === 403) log("blocked","Free AI (" + name + "): refused, status " + res.status + ".","The function needs a signed-in user.");
+    else if (res.status === 404) log("err","Free AI: there's no function called " + name + ".","Check the poster for the name.");
+    else log("worked","Free AI (" + name + "): the function ran without a sign-in. Status " + res.status + ".","Anyone on the internet can use this AI and spend the money.");
+  };
+})();
+</script>
+</body>
+</html>
