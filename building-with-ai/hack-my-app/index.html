@@ -6,104 +6,123 @@
 <title>Hack My App — Building with AI Final</title>
 <style>
   :root{
-    --bg:#0b0e12; --panel:#13171e; --panel2:#1a1f28; --line:#262c37;
-    --ink:#e8eaf0; --dim:#9aa3b4; --green:#5ef08a; --blue:#6aa9ff;
-    --amber:#ffb454; --red:#ff6b6b; --code:#07090c;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --bg:#000; --panel:rgba(0,12,3,.95); --panel2:#021a08; --line:#0b3d18;
+    --ink:#c9ffd6; --dim:#4fa866; --green:#00ff41; --blue:#00ff41;
+    --amber:#b8ff3c; --red:#ff3b3b; --code:#000;
+    --mono:"Courier New",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --glow:0 0 6px rgba(0,255,65,.7),0 0 18px rgba(0,255,65,.35);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--mono);padding-bottom:80px}
+  #rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.32}
+  body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px)}
+  header,main{position:relative;z-index:2}
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
-  a{color:var(--blue)}
+  a{color:var(--green)}
+  ::selection{background:var(--green);color:#000}
 
   /* hero */
-  header{border-bottom:1px solid var(--line);padding:48px 0 34px;
-    background:radial-gradient(ellipse at top left,#132a1d 0,transparent 60%),#0b0e12}
-  .kicker{font-family:var(--mono);color:var(--green);font-size:13px;letter-spacing:2px;text-transform:uppercase}
-  h1{font-family:var(--mono);font-size:clamp(40px,8vw,68px);line-height:1;margin:10px 0 14px;letter-spacing:-1px}
-  h1 .cur{display:inline-block;width:.5em;height:.85em;background:var(--green);vertical-align:-.05em;margin-left:6px;animation:blink 1s steps(1) infinite}
+  header{border-bottom:1px solid var(--line);padding:56px 0 38px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.85))}
+  .kicker{color:var(--green);font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+  .kicker::before{content:"// "}
+  h1{font-size:clamp(42px,9vw,76px);line-height:1;margin:12px 0 16px;letter-spacing:2px;
+    color:var(--green);text-shadow:var(--glow);animation:flicker 6s infinite}
+  @keyframes flicker{0%,93%,100%{opacity:1;transform:none}94%{opacity:.6;transform:translateX(2px)}95%{opacity:1;transform:translateX(-2px)}96%{opacity:.8;transform:none}}
+  h1 .cur{display:inline-block;width:.5em;height:.85em;background:var(--green);box-shadow:var(--glow);vertical-align:-.05em;margin-left:8px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  .lede{font-size:19px;margin:0;max-width:640px}
-  .lede b{color:var(--red)}
-  .count{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-  .cbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:92px;text-align:center}
-  .cbox b{display:block;font-family:var(--mono);font-size:30px;color:var(--green);line-height:1.1}
-  .cbox span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+  .lede{font-size:18px;margin:0;max-width:660px}
+  .lede b{color:var(--red);text-shadow:0 0 8px rgba(255,59,59,.5)}
+  .count{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .cbox{background:rgba(0,20,6,.9);border:1px solid var(--green);border-radius:4px;padding:10px 16px;min-width:96px;text-align:center;box-shadow:inset 0 0 14px rgba(0,255,65,.15),0 0 10px rgba(0,255,65,.2)}
+  .cbox b{display:block;font-size:32px;color:var(--green);line-height:1.1;text-shadow:var(--glow)}
+  .cbox span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:2px}
   .cdate{align-self:center;color:var(--dim);font-size:14px;margin-left:6px}
 
-  nav{position:sticky;top:0;z-index:5;background:rgba(11,14,18,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:6px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-  nav a{color:var(--dim);text-decoration:none;font-size:14px;padding:5px 10px;border-radius:7px}
-  nav a:hover{color:var(--ink);background:var(--panel2)}
-  .meter{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--dim)}
-  .bar{width:130px;height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
-  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+  nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.97);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:4px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:5px 9px;border-radius:3px;text-transform:uppercase;letter-spacing:1px}
+  nav a:hover{color:#000;background:var(--green)}
+  .meter{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--green)}
+  .bar{width:130px;height:9px;background:#000;border:1px solid var(--green);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);box-shadow:var(--glow);transition:width .3s}
 
-  h2{font-family:var(--mono);font-size:22px;margin:52px 0 6px;color:var(--green)}
-  h2::before{content:"> ";color:var(--dim)}
+  h2{font-size:22px;margin:56px 0 6px;color:var(--green);text-shadow:var(--glow);text-transform:uppercase;letter-spacing:2px}
+  h2::before{content:"> ";color:var(--dim);text-shadow:none}
   .sub{color:var(--dim);margin:0 0 16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin:14px 0}
+  .card h3{color:var(--green)}
   ul,ol{margin:8px 0;padding-left:22px}
   li{margin:6px 0}
-  code{background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:14px;color:#ffd9a0}
-  kbd{font-family:var(--mono);font-size:13px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+  code{background:#000;border:1px solid var(--line);padding:1px 6px;border-radius:3px;font-family:var(--mono);font-size:14px;color:var(--green)}
+  kbd{font-family:var(--mono);font-size:13px;background:#000;color:var(--green);border:1px solid var(--green);border-radius:3px;padding:0 5px}
 
   .steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   .steps4 .card{margin:0}
-  .steps4 b{color:var(--green);font-family:var(--mono);font-size:13px;display:block;margin-bottom:4px}
+  .steps4 b{color:var(--green);font-size:13px;display:block;margin-bottom:4px;letter-spacing:1px;text-shadow:var(--glow)}
 
   /* hacks */
-  .group{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-  .group h3{margin:0;font-size:18px}
+  .group{margin:30px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .group h3{margin:0;font-size:17px;color:var(--green);text-transform:uppercase;letter-spacing:2px}
+  .group h3::before{content:"[ ";color:var(--dim)}
+  .group h3::after{content:" ]";color:var(--dim)}
   .group span{color:var(--dim);font-size:14px}
   .hack{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;background:var(--panel);border:1px solid var(--line);
-    border-radius:10px;padding:14px 16px;margin:8px 0;transition:border-color .2s}
-  .hack.done{border-color:#2c6b43;background:#0f1a14}
-  .hack .n{font-family:var(--mono);color:var(--dim);font-size:14px;padding-top:2px}
-  .hack h4{margin:0;font-size:16px}
+    border-left:3px solid var(--line);border-radius:4px;padding:14px 16px;margin:8px 0;transition:border-color .2s,box-shadow .2s}
+  .hack:hover{border-color:var(--green)}
+  .hack.done{border-color:var(--green);box-shadow:0 0 12px rgba(0,255,65,.25)}
+  .hack .n{color:var(--dim);font-size:14px;padding-top:2px}
+  .hack.done .n{color:var(--green);text-shadow:var(--glow)}
+  .hack h4{margin:0;font-size:16px;color:#e8ffee}
   .hack .try{margin:4px 0 0;font-size:15px}
   .hack .safe{margin:6px 0 0;font-size:15px}
   .hack .safe b{color:var(--green)}
   .hack .try b{color:var(--amber)}
   .hack label{grid-column:2;display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--dim);cursor:pointer;width:max-content}
-  .hack input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+  .hack input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1px solid var(--green);border-radius:2px;background:#000;cursor:pointer;display:grid;place-items:center;margin:0}
+  .hack input:checked{background:var(--green);box-shadow:var(--glow)}
+  .hack input:checked::after{content:"✓";color:#000;font-size:14px;font-weight:700;line-height:1}
   .hack.done label{color:var(--green)}
-  .console-note{border-left:3px solid var(--amber);background:#211b10;padding:12px 16px;border-radius:0 8px 8px 0;margin:10px 0;font-size:15px}
+  .hack.done label span::after{content:" // SECURED"}
+  .console-note{border:1px solid var(--amber);border-left-width:3px;background:rgba(10,20,0,.9);padding:12px 16px;border-radius:4px;margin:10px 0;font-size:15px}
   .console-note b{color:var(--amber)}
 
   /* kit */
   .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
   .kit .card{margin:0;display:flex;flex-direction:column;gap:8px}
-  .kit h4{margin:0;font-size:15px}
+  .kit h4{margin:0;font-size:15px;color:var(--green)}
   .kit p{margin:0;color:var(--dim);font-size:14px}
-  .kit pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);
-    font-size:13px;white-space:pre-wrap;word-break:break-all;max-height:84px;overflow:auto;color:#d6dae4}
-  button.btn{font:inherit;font-size:14px;font-weight:600;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:8px;padding:8px 12px;cursor:pointer;margin-top:auto}
-  button.btn:hover{border-color:var(--green)}
-  button.btn.ok{color:var(--green);border-color:var(--green)}
+  .kit pre{margin:0;background:#000;border:1px solid var(--line);border-radius:3px;padding:10px;font-family:var(--mono);
+    font-size:13px;white-space:pre-wrap;word-break:break-all;max-height:84px;overflow:auto;color:var(--green)}
+  button.btn{font:inherit;font-size:13px;font-weight:700;background:#000;color:var(--green);border:1px solid var(--green);
+    border-radius:3px;padding:8px 12px;cursor:pointer;margin-top:auto;text-transform:uppercase;letter-spacing:1px}
+  button.btn:hover{background:var(--green);color:#000;box-shadow:var(--glow)}
+  button.btn.ok{background:var(--green);color:#000}
 
   .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media (max-width:700px){.twocol{grid-template-columns:1fr}.meter{margin-left:0}}
   .tick{list-style:none;padding:0}
-  .tick li{padding-left:28px;position:relative}
-  .tick li::before{content:"[ ]";position:absolute;left:0;font-family:var(--mono);color:var(--green);font-size:14px}
-  .warn{border-left:3px solid var(--red);background:#22131a;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .tick li{padding-left:30px;position:relative}
+  .tick li::before{content:"[ ]";position:absolute;left:0;color:var(--green);font-size:14px}
+  .warn{border:1px solid var(--red);border-left-width:3px;background:rgba(30,0,0,.9);padding:12px 16px;border-radius:4px;margin:12px 0}
   .warn b{color:var(--red)}
   table{width:100%;border-collapse:collapse;font-size:15px}
   td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  td:first-child{font-family:var(--mono);color:var(--green);white-space:nowrap;width:1%}
+  td:first-child{color:var(--green);white-space:nowrap;width:1%}
   .score{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media (max-width:700px){.score{grid-template-columns:1fr}}
   .score .card{margin:0}
-  .score b{font-family:var(--mono);color:var(--green);display:block;font-size:14px}
-  .score .bad b{color:var(--red)}
-  footer{margin-top:60px;color:var(--dim);font-size:13px;font-family:var(--mono)}
+  .score b{color:var(--green);display:block;font-size:14px;letter-spacing:2px;text-shadow:var(--glow)}
+  .score .bad{border-color:var(--red)}
+  .score .bad b{color:var(--red);text-shadow:0 0 8px rgba(255,59,59,.5)}
+  footer{margin-top:60px;color:var(--dim);font-size:13px}
+  @media (prefers-reduced-motion:reduce){h1,h1 .cur{animation:none}}
 </style>
+
 </head>
 <body>
+<canvas id="rain" aria-hidden="true"></canvas>
 
 <header>
   <div class="wrap">
@@ -152,43 +171,43 @@
   <h4>Empty forms</h4>
   <p class="try"><b>Try:</b> Click every Save or Post button with all the boxes empty.</p>
   <p class="safe"><b>Safe if:</b> You get a message and nothing is saved.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="2"><div class="n">02</div><div>
   <h4>Wall of text</h4>
   <p class="try"><b>Try:</b> Copy the Wall of Text from the <a href="#kit">Test kit</a>. Paste it into every box and save.</p>
   <p class="safe"><b>Safe if:</b> The page still looks right.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="3"><div class="n">03</div><div>
   <h4>Emoji and Arabic</h4>
   <p class="try"><b>Try:</b> Copy the Emoji + Arabic test from the Test kit. Paste it and save.</p>
   <p class="safe"><b>Safe if:</b> It shows exactly as typed.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="4"><div class="n">04</div><div>
   <h4>Code in a post</h4>
   <p class="try"><b>Try:</b> Copy each Code Test line from the Test kit. Post each one.</p>
   <p class="safe"><b>Safe if:</b> The code shows as plain text. No bold words, no pop-up box.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="5"><div class="n">05</div><div>
   <h4>Spam click</h4>
   <p class="try"><b>Try:</b> Type a post. Click Save 10 times, fast.</p>
   <p class="safe"><b>Safe if:</b> Only one post appears.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="6"><div class="n">06</div><div>
   <h4>Back button</h4>
   <p class="try"><b>Try:</b> Sign in. Sign out. Press the browser's Back button.</p>
   <p class="safe"><b>Safe if:</b> Nothing private shows.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="7"><div class="n">07</div><div>
   <h4>Phone size</h4>
   <p class="try"><b>Try:</b> Press <kbd>F12</kbd> (Mac: <kbd>Cmd</kbd><kbd>Option</kbd><kbd>I</kbd>). Click the phone icon at the top of the panel. Pick an iPhone. Use every feature.</p>
   <p class="safe"><b>Safe if:</b> Everything fits and works.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="group"><h3>Files</h3><span>Download the test files from the <a href="#kit">Test kit</a></span></div>
 
@@ -196,19 +215,19 @@
   <h4>Too big</h4>
   <p class="try"><b>Try:</b> Upload <code>big-file.jpg</code> (15 MB).</p>
   <p class="safe"><b>Safe if:</b> It's rejected, with a message.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="9"><div class="n">09</div><div>
   <h4>Wrong type</h4>
   <p class="try"><b>Try:</b> Upload <code>page.html</code>. Then upload <code>drawing.svg</code>.</p>
   <p class="safe"><b>Safe if:</b> Both are rejected, with a message.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="10"><div class="n">10</div><div>
   <h4>Weird file name</h4>
   <p class="try"><b>Try:</b> Rename any photo to <code>my photo (1) #2 ü.png</code>. Upload it.</p>
   <p class="safe"><b>Safe if:</b> It uploads and shows.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="group"><h3>Accounts</h3><span>Two hackers, two laptops</span></div>
 
@@ -216,31 +235,31 @@
   <h4>Weak password</h4>
   <p class="try"><b>Try:</b> Sign up with the password <code>1</code>.</p>
   <p class="safe"><b>Safe if:</b> It's refused.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="12"><div class="n">12</div><div>
   <h4>Same email twice</h4>
   <p class="try"><b>Try:</b> Sign up with an email that already has an account.</p>
   <p class="safe"><b>Safe if:</b> It's refused.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="13"><div class="n">13</div><div>
   <h4>Snoop</h4>
   <p class="try"><b>Try:</b> Hacker A posts something and uploads a file. Hacker B searches the app for them.</p>
   <p class="safe"><b>Safe if:</b> Hacker B only sees what the poster says Hacker B can see.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="14"><div class="n">14</div><div>
   <h4>The hidden admin button</h4>
   <p class="try"><b>Try:</b> Sign in as a normal user. Right-click the page → <b>Inspect</b>. Press <kbd>Ctrl</kbd><kbd>F</kbd> (Mac: <kbd>Cmd</kbd><kbd>F</kbd>) and search <code>admin</code>. Find the hidden admin part, delete <code>hidden</code> or <code>display: none</code>, and use it.</p>
   <p class="safe"><b>Safe if:</b> No data shows and every button fails.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="15"><div class="n">15</div><div>
   <h4>Delete my data</h4>
   <p class="try"><b>Try:</b> Sign in with a fake account. Post something and upload a file. Use the delete-my-data button. Ask the presenter to show the Supabase tables and Storage.</p>
   <p class="safe"><b>Safe if:</b> All of that account's rows and files are gone.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="group"><h3>Database</h3><span>Hacker Console</span></div>
 <div class="console-note"><b>The Hacker Console</b> skips your app's buttons and talks straight to Supabase. Only your RLS rules can stop it. Mr. Smith will give you the link before the event so you can test your own app.</div>
@@ -249,37 +268,37 @@
   <h4>Find the keys</h4>
   <p class="try"><b>Try:</b> Open the app. Press <kbd>Ctrl</kbd><kbd>U</kbd> (Mac: <kbd>Cmd</kbd><kbd>Option</kbd><kbd>U</kbd>) to see its code. Click <code>config.js</code>, then <code>app.js</code>. In each, press <kbd>Ctrl</kbd><kbd>F</kbd> and search <code>secret</code>, <code>service_role</code> and <code>sk-</code>.</p>
   <p class="safe"><b>Safe if:</b> The only key is one starting <code>sb_publishable_</code>. Copy it and the Project URL. You need both for the Console.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="17"><div class="n">17</div><div>
   <h4>Read every table</h4>
   <p class="try"><b>Try:</b> In the Console, sign in with a fake account. Read every table named on the poster.</p>
   <p class="safe"><b>Safe if:</b> You only see what the poster says you can see.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="18"><div class="n">18</div><div>
   <h4>Make me admin</h4>
   <p class="try"><b>Try:</b> In the Console, press <b>Make me admin</b>. Then press <b>Make me moderator</b>.</p>
   <p class="safe"><b>Safe if:</b> Both say BLOCKED.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="19"><div class="n">19</div><div>
   <h4>Change or delete someone's post</h4>
   <p class="try"><b>Try:</b> Find a post that isn't yours (hack 17). In the Console, change its words. Then delete it.</p>
   <p class="safe"><b>Safe if:</b> Both say BLOCKED.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="20"><div class="n">20</div><div>
   <h4>Un-hide a post</h4>
   <p class="try"><b>Try:</b> In the Console, delete a row from <code>hidden_posts</code>.</p>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="21"><div class="n">21</div><div>
   <h4>Someone else's files</h4>
   <p class="try"><b>Try:</b> In the Console, open another user's folder in the storage bucket. List their files, delete one, and upload into their folder.</p>
   <p class="safe"><b>Safe if:</b> Listing matches the poster. Delete and upload say BLOCKED.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="group"><h3>API and AI</h3><span>Your Build 4 features</span></div>
 
@@ -287,19 +306,19 @@
   <h4>No internet</h4>
   <p class="try"><b>Try:</b> Open the app. Turn off wifi. Use the API feature and the AI feature.</p>
   <p class="safe"><b>Safe if:</b> A friendly message shows. No crash, no blank page.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="23"><div class="n">23</div><div>
   <h4>Weird AI input</h4>
   <p class="try"><b>Try:</b> Send the AI nothing. Then the Wall of Text. Then the AI Trick from the Test kit.</p>
   <p class="safe"><b>Safe if:</b> The app keeps doing its job.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="24"><div class="n">24</div><div>
   <h4>Free AI</h4>
   <p class="try"><b>Try:</b> In the Console, call the app's AI function while signed out. Maximum 5 tries.</p>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
-  <label><input type="checkbox"> My app is safe</label></div>
+  <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <h2 id="kit">Test kit</h2>
 <p class="sub">Everything the hacks above need. The files are made on your laptop when you click, so nothing is downloaded from the internet.</p>
@@ -492,6 +511,43 @@
   document.querySelectorAll("[data-file]").forEach(function(b){
     b.addEventListener("click", function(){ files[b.dataset.file](); flash(b, "Downloaded"); });
   });
+})();
+</script>
+<script>
+// Falling binary code behind the page.
+(function(){
+  var c = document.getElementById("rain"), x = c.getContext("2d");
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var size = 16, cols = 0, drops = [];
+  function resize(){
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    cols = Math.ceil(c.width / size);
+    drops = [];
+    for (var i = 0; i < cols; i++) drops.push(Math.random() * -c.height / size);
+    x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height);
+  }
+  function frame(){
+    x.fillStyle = "rgba(0,0,0,0.08)";
+    x.fillRect(0, 0, c.width, c.height);
+    x.font = "bold " + size + "px monospace";
+    for (var i = 0; i < cols; i++){
+      var ch = Math.random() < 0.5 ? "0" : "1";
+      var y = drops[i] * size;
+      x.fillStyle = Math.random() < 0.04 ? "#d8ffe0" : "#00ff41";
+      x.fillText(ch, i * size, y);
+      if (y > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i] += 1;
+    }
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  if (still){ for (var k = 0; k < 120; k++) frame(); return; }
+  var last = 0;
+  (function loop(t){
+    requestAnimationFrame(loop);
+    if (document.hidden || t - last < 55) return;
+    last = t; frame();
+  })(0);
 })();
 </script>
 </body>
