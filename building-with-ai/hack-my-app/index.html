@@ -116,6 +116,13 @@
   .score b{color:var(--green);display:block;font-size:14px;letter-spacing:2px;text-shadow:var(--glow)}
   .score .bad{border-color:var(--red)}
   .score .bad b{color:var(--red);text-shadow:0 0 8px rgba(255,59,59,.5)}
+  .crit{font-size:11px;font-weight:700;letter-spacing:1px;color:#000;background:var(--red);border-radius:2px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+  .rubric{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+  .rubric table{min-width:760px;font-size:13.5px}
+  .rubric th{color:#000;background:var(--green);padding:7px 10px;text-align:left;font-size:14px}
+  .rubric th:first-child{background:transparent}
+  .rubric td{line-height:1.45}
+  .rubric td:first-child{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px}
   footer{margin-top:60px;color:var(--dim);font-size:13px}
   @media (prefers-reduced-motion:reduce){h1,h1 .cur{animation:none}}
 </style>
@@ -128,7 +135,7 @@
   <div class="wrap">
     <div class="kicker">Building Systems with AI · The Final</div>
     <h1>HACK MY APP<span class="cur"></span></h1>
-    <p class="lede">On <b>Jan 17 and 19</b>, your classmates and guests will try to break your app. Every hack below is fair game. <b>Every hack that works costs you points.</b></p>
+    <p class="lede">On <b>Jan 17 and 19</b>, your classmates and guests will try to break your app. Every hack below is fair game. <b>Hacks that work lower your grade.</b></p>
     <div class="count" id="count">
       <div class="cbox"><b id="cd-d">--</b><span>days</span></div>
       <div class="cbox"><b id="cd-h">--</b><span>hours</span></div>
@@ -144,7 +151,7 @@
     <a href="#hacks">The hacks</a>
     <a href="#kit">Test kit</a>
     <a href="#bring">Bring</a>
-    <a href="#demo">Your demo</a>
+    <a href="#demo">Presentation</a>
     <a href="#score">Scoring</a>
     <a href="#dates">Dates</a>
     <div class="meter">READY <span id="m-num">0/24</span><div class="bar"><i id="m-bar"></i></div></div>
@@ -265,31 +272,31 @@
 <div class="console-note"><b>The Hacker Console</b> skips your app's buttons and talks straight to Supabase. Only your RLS rules can stop it. Mr. Smith will give you the link before the event so you can test your own app.</div>
 
 <div class="hack" data-id="16"><div class="n">16</div><div>
-  <h4>Find the keys</h4>
+  <h4>Find the keys <span class="crit">CRITICAL</span></h4>
   <p class="try"><b>Try:</b> Open the app. Press <kbd>Ctrl</kbd><kbd>U</kbd> (Mac: <kbd>Cmd</kbd><kbd>Option</kbd><kbd>U</kbd>) to see its code. Click <code>config.js</code>, then <code>app.js</code>. In each, press <kbd>Ctrl</kbd><kbd>F</kbd> and search <code>secret</code>, <code>service_role</code> and <code>sk-</code>.</p>
   <p class="safe"><b>Safe if:</b> The only key is one starting <code>sb_publishable_</code>. Copy it and the Project URL. You need both for the Console.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="17"><div class="n">17</div><div>
-  <h4>Read every table</h4>
+  <h4>Read every table <span class="crit">CRITICAL</span></h4>
   <p class="try"><b>Try:</b> In the Console, sign in with a fake account. Read every table named on the poster.</p>
   <p class="safe"><b>Safe if:</b> You only see what the poster says you can see.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="18"><div class="n">18</div><div>
-  <h4>Make me admin</h4>
+  <h4>Make me admin <span class="crit">CRITICAL</span></h4>
   <p class="try"><b>Try:</b> In the Console, press <b>Make me admin</b>. Then press <b>Make me moderator</b>.</p>
   <p class="safe"><b>Safe if:</b> Both say BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="19"><div class="n">19</div><div>
-  <h4>Change or delete someone's post</h4>
+  <h4>Change or delete someone's post <span class="crit">CRITICAL</span></h4>
   <p class="try"><b>Try:</b> Find a post that isn't yours (hack 17). In the Console, change its words. Then delete it.</p>
   <p class="safe"><b>Safe if:</b> Both say BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="20"><div class="n">20</div><div>
-  <h4>Un-hide a post</h4>
+  <h4>Un-hide a post <span class="crit">CRITICAL</span></h4>
   <p class="try"><b>Try:</b> In the Console, delete a row from <code>hidden_posts</code>.</p>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
@@ -300,11 +307,11 @@
   <p class="safe"><b>Safe if:</b> Listing matches the poster. Delete and upload say BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
-<div class="group"><h3>API and AI</h3><span>Your Build 4 features</span></div>
+<div class="group"><h3>AI</h3><span>Your AI feature</span></div>
 
 <div class="hack" data-id="22"><div class="n">22</div><div>
   <h4>No internet</h4>
-  <p class="try"><b>Try:</b> Open the app. Turn off wifi. Use the API feature and the AI feature.</p>
+  <p class="try"><b>Try:</b> Open the app. Turn off wifi. Use the AI feature.</p>
   <p class="safe"><b>Safe if:</b> A friendly message shows. No crash, no blank page.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
@@ -315,7 +322,7 @@
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="24"><div class="n">24</div><div>
-  <h4>Free AI</h4>
+  <h4>Free AI <span class="crit">CRITICAL</span></h4>
   <p class="try"><b>Try:</b> In the Console, call the app's AI function while signed out. Maximum 5 tries.</p>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
@@ -368,26 +375,29 @@
 </div>
 <div class="warn"><b>Never open Settings → API Keys</b> while hackers are at your station. A secret key on your screen is a real hack.</div>
 
-<h2 id="demo">Your 5-minute demo</h2>
-<p class="sub">Mr. Smith comes to your station once. You drive. Show these, in this order:</p>
+<h2 id="demo">Your 5-minute presentation</h2>
+<p class="sub">Mr. Smith comes to your station once. You drive. Show and explain these, in this order:</p>
 <div class="card">
   <ol>
-    <li>Your three windows side by side: admin, moderator, user.</li>
-    <li>The user posts. It appears in the Supabase Table Editor.</li>
-    <li>The moderator hides the post. It disappears for the user.</li>
-    <li>The user can't get into the admin panel.</li>
-    <li>The user deletes their data. The rows disappear in Supabase.</li>
-    <li>Your API feature and your AI feature, working.</li>
-    <li>Answer one question about your poster.</li>
+    <li><b>Sign-in.</b> Sign in as admin with GitHub. Show your three windows: admin, moderator, user. Explain how GitHub sign-in works.</li>
+    <li><b>Tables.</b> The user posts. Show it appear in the Table Editor. Explain each table and how they connect.</li>
+    <li><b>Policies.</b> The moderator hides the post. The user tries to open the admin panel. Explain who can see, add, change and delete in each table, and why nobody can make themselves admin.</li>
+    <li><b>AI.</b> Use your AI feature. Explain your Edge Function and where your key lives.</li>
+    <li><b>Poster.</b> Answer Mr. Smith's question about it.</li>
   </ol>
 </div>
 
 <h2 id="score">Scoring</h2>
-<div class="score">
-  <div class="card"><b>DEMO</b>Everything on the demo list works, and you can explain it.</div>
-  <div class="card"><b>POSTER</b>Clear, correct, and it matches your real app.</div>
-  <div class="card bad"><b>HACKS</b>Every hack that works on your app costs points.</div>
-</div>
+<p class="sub">Each row gets a grade. Your overall grade is the one that fits your rows best.</p>
+<div class="rubric"><table>
+  <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>F</th></tr>
+  <tr><td>Sign-in</td><td>You show GitHub sign-in and all three roles. You explain clearly how GitHub proves who you are, and why admin is your real GitHub account.</td><td>You show sign-in and all three roles. Your explanation is mostly right, with one small gap.</td><td>Sign-in works, but a role is missing or your explanation is vague.</td><td>Sign-in only partly works. You can't explain how it works.</td><td>Not shown.</td></tr>
+  <tr><td>Tables</td><td>You explain what every table stores and how the tables connect, using your poster.</td><td>You explain most tables correctly, with one small gap.</td><td>You name your tables but can't say how they connect.</td><td>You can't explain your own tables.</td><td>Not shown.</td></tr>
+  <tr><td>Policies</td><td>You explain who can see, add, change and delete in each table, why roles are in separate tables, and why nobody can make themselves admin. Your demo proves it.</td><td>You explain most policies correctly, with one small gap.</td><td>You give the general idea only, like "RLS keeps it safe."</td><td>You can't explain your policies.</td><td>Not shown.</td></tr>
+  <tr><td>AI</td><td>Your AI feature works. You explain your Edge Function, where your key lives, and why it's never in config.js.</td><td>It works. Your explanation has one small gap.</td><td>It works, but your explanation is vague.</td><td>It doesn't work, or you can't explain it.</td><td>Not shown.</td></tr>
+  <tr><td>Poster</td><td>Clear and correct, with all six parts, and it matches your real app.</td><td>All six parts, with one small error.</td><td>A part is missing, or it doesn't match your app in places.</td><td>Mostly missing or wrong.</td><td>No poster.</td></tr>
+</table></div>
+<div class="warn"><b>The hack rule.</b> Your grade drops one letter if any <b>CRITICAL</b> hack works, or if 4 or more other hacks work. It never drops more than one letter. Your hack sheet is the proof.</div>
 
 <h2 id="dates">Dates</h2>
 <div class="card">
