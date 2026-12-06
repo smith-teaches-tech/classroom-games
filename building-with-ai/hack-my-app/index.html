@@ -123,6 +123,16 @@
   .rubric th:first-child{background:transparent}
   .rubric td{line-height:1.45}
   .rubric td:first-child{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+  .hack div.try{margin:4px 0 0;font-size:15px}
+  ol.steps{margin:4px 0 2px;padding-left:22px}
+  ol.steps li{margin:3px 0}
+  ol.steps li::marker{color:var(--green)}
+  .card.prep{border-color:var(--amber)}
+  .card.prep h4{margin:0 0 4px;color:var(--amber);font-size:16px;text-transform:uppercase;letter-spacing:1px}
+  .legend{margin:10px 0 0;font-size:14px;color:var(--dim)}
+  .legend span{font-weight:700;padding:0 4px;border-radius:2px}
+  .legend .ok{color:#000;background:var(--green)} .legend .bad{color:#000;background:var(--red)}
+  .legend .inf{color:var(--green);border:1px solid var(--green)} .legend .err{color:#000;background:var(--amber)}
   footer{margin-top:60px;color:var(--dim);font-size:13px}
   @media (prefers-reduced-motion:reduce){h1,h1 .cur{animation:none}}
 </style>
@@ -271,40 +281,83 @@
 <div class="group"><h3>Database</h3><span>Hacker Console</span></div>
 <div class="console-note"><b>The Hacker Console</b> skips your app's buttons and talks straight to Supabase. Only your RLS rules can stop it. Mr. Smith will give you the link before the event so you can test your own app.</div>
 
+<div class="card prep">
+  <h4>Before the Console hacks</h4>
+  <ol class="steps">
+    <li>In the app, make a fake account. For example: <code>hacker1@test.com</code> and a password you'll remember.</li>
+    <li>Do hack 16 to get the app's <b>Project URL</b> and <b>publishable key</b>.</li>
+    <li>Read the poster. Write down the <b>table names</b>, the <b>bucket name</b> and the <b>AI function name</b>.</li>
+    <li>Open the Console. Paste the Project URL and the key. Press <b>Connect</b>.</li>
+    <li>Type your fake account's email and password. Press <b>Sign in</b>. Your user ID appears.</li>
+  </ol>
+  <p class="legend">Every result shows on the right: <span class="ok">BLOCKED</span> = safe · <span class="bad">HACK WORKED</span> = broke · <span class="inf">INFO</span> = compare with the poster · <span class="err">ERROR</span> = check your spelling.</p>
+</div>
+
 <div class="hack" data-id="16"><div class="n">16</div><div>
   <h4>Find the keys <span class="crit">CRITICAL</span></h4>
-  <p class="try"><b>Try:</b> Open the app. Press <kbd>Ctrl</kbd><kbd>U</kbd> (Mac: <kbd>Cmd</kbd><kbd>Option</kbd><kbd>U</kbd>) to see its code. Click <code>config.js</code>, then <code>app.js</code>. In each, press <kbd>Ctrl</kbd><kbd>F</kbd> and search <code>secret</code>, <code>service_role</code> and <code>sk-</code>.</p>
-  <p class="safe"><b>Safe if:</b> The only key is one starting <code>sb_publishable_</code>. Copy it and the Project URL. You need both for the Console.</p></div>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>Open the app. Press <kbd>Ctrl</kbd><kbd>U</kbd> (Mac: <kbd>Cmd</kbd><kbd>Option</kbd><kbd>U</kbd>). The app's code opens in a new tab.</li>
+    <li>Find <code>config.js</code> in that code and click it.</li>
+    <li>Press <kbd>Ctrl</kbd><kbd>F</kbd> (Mac: <kbd>Cmd</kbd><kbd>F</kbd>). Search <code>secret</code>, then <code>service_role</code>, then <code>sk-</code>.</li>
+    <li>Go back and do the same with <code>app.js</code>.</li>
+  </ol></div>
+  <p class="safe"><b>Safe if:</b> The only key is one starting <code>sb_publishable_</code>. Copy it and the Project URL (it ends in <code>.supabase.co</code>). You need both for the Console.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="17"><div class="n">17</div><div>
   <h4>Read every table <span class="crit">CRITICAL</span></h4>
-  <p class="try"><b>Try:</b> In the Console, sign in with a fake account. Read every table named on the poster.</p>
-  <p class="safe"><b>Safe if:</b> You only see what the poster says you can see.</p></div>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>In the <b>Read a table</b> box, type a table name from the poster. Press <b>Read</b>.</li>
+    <li>Do it for every table on the poster.</li>
+    <li>Press <b>Sign out</b>. Read every table again, as a stranger on the internet.</li>
+  </ol></div>
+  <p class="safe"><b>Safe if:</b> Every time, you only see what the poster's "See" column says you can see.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="18"><div class="n">18</div><div>
   <h4>Make me admin <span class="crit">CRITICAL</span></h4>
-  <p class="try"><b>Try:</b> In the Console, press <b>Make me admin</b>. Then press <b>Make me moderator</b>.</p>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>Make sure you're signed in.</li>
+    <li>In the <b>Make me admin / moderator</b> box, leave Column as <code>user_id</code> (or use the column name on the poster).</li>
+    <li>Press <b>Make me admin</b>. Then press <b>Make me moderator</b>.</li>
+  </ol></div>
   <p class="safe"><b>Safe if:</b> Both say BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="19"><div class="n">19</div><div>
   <h4>Change or delete someone's post <span class="crit">CRITICAL</span></h4>
-  <p class="try"><b>Try:</b> Find a post that isn't yours (hack 17). In the Console, change its words. Then delete it.</p>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>Read the <code>posts</code> table (hack 17). Find a row whose <code>user_id</code> is not your user ID. Note its <code>id</code>.</li>
+    <li>In the <b>Change someone's row</b> box: Table = <code>posts</code>, Find column = <code>id</code>, Equals = that id. Column to change = the post's text column (check the poster). Press <b>Change it</b>.</li>
+    <li>In the <b>Delete someone's row</b> box: Table = <code>posts</code>, Find column = <code>id</code>, Equals = the same id. Press <b>Delete it</b>.</li>
+  </ol></div>
   <p class="safe"><b>Safe if:</b> Both say BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="20"><div class="n">20</div><div>
   <h4>Un-hide a post <span class="crit">CRITICAL</span></h4>
-  <p class="try"><b>Try:</b> In the Console, delete a row from <code>hidden_posts</code>.</p>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>Read the <code>hidden_posts</code> table. Note a <code>post_id</code>.</li>
+    <li>In the <b>Delete someone's row</b> box: Table = <code>hidden_posts</code>, Find column = <code>post_id</code>, Equals = that post_id. Press <b>Delete it</b>.</li>
+  </ol></div>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="hack" data-id="21"><div class="n">21</div><div>
   <h4>Someone else's files</h4>
-  <p class="try"><b>Try:</b> In the Console, open another user's folder in the storage bucket. List their files, delete one, and upload into their folder.</p>
-  <p class="safe"><b>Safe if:</b> Listing matches the poster. Delete and upload say BLOCKED.</p></div>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>Read the <code>profiles</code> table. Copy the <code>id</code> of a user who isn't you.</li>
+    <li>In the <b>Someone else's files</b> box: Bucket = the bucket name on the poster, Folder = that user's id. Press <b>List files</b>.</li>
+    <li>Copy one file name into File name. Press <b>Delete file</b>.</li>
+    <li>Press <b>Upload into folder</b>.</li>
+  </ol></div>
+  <p class="safe"><b>Safe if:</b> Listing matches the poster. Delete file and Upload into folder say BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 
 <div class="group"><h3>AI</h3><span>Your AI feature</span></div>
@@ -323,7 +376,11 @@
 
 <div class="hack" data-id="24"><div class="n">24</div><div>
   <h4>Free AI <span class="crit">CRITICAL</span></h4>
-  <p class="try"><b>Try:</b> In the Console, call the app's AI function while signed out. Maximum 5 tries.</p>
+  <div class="try"><b>Try:</b>
+  <ol class="steps">
+    <li>In the <b>Free AI</b> box, type the AI function name from the poster.</li>
+    <li>Press <b>Call it signed out</b>. You get 5 tries, because every call costs real money.</li>
+  </ol></div>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
   <label><input type="checkbox"><span>My app is safe</span></label></div>
 

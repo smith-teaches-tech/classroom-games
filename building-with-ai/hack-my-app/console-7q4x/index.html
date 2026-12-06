@@ -60,6 +60,10 @@
   .rule{border-left:3px solid var(--amber);background:#211b10;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin-bottom:14px}
   .rule b{color:var(--amber)}
   .copyid{font-size:12px;padding:3px 8px;margin-left:6px}
+  .guide{background:var(--panel);border:1px solid var(--green);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+  .guide summary{cursor:pointer;font-weight:700;color:var(--green);font-family:var(--mono)}
+  .guide ol{margin:10px 0 2px;padding-left:22px} .guide li{margin:4px 0}
+  .guide code{font-family:var(--mono);background:var(--code);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
 </style>
 </head>
 <body>
@@ -68,6 +72,19 @@
   <h1>&gt; HACKER CONSOLE_</h1>
   <p>This skips the app's buttons and talks straight to its Supabase project. Only RLS rules can stop it.</p>
 </header>
+
+<details class="guide" open>
+  <summary>How to use this Console</summary>
+  <ol>
+    <li><b>In the app:</b> make a fake account, like <code>hacker1@test.com</code>.</li>
+    <li><b>Get the keys:</b> on the app press Ctrl+U (Mac: Cmd+Option+U), click <code>config.js</code>, and copy the Project URL and the <code>sb_publishable_</code> key.</li>
+    <li><b>Read the poster:</b> write down the table names, the bucket name and the AI function name.</li>
+    <li><b>Box 1:</b> paste the URL and key. Press <b>Connect</b>.</li>
+    <li><b>Box 2:</b> sign in with your fake account. Your user ID appears.</li>
+    <li><b>Always read before you attack.</b> Read a table to find the <code>id</code> you need, then use it in the Change, Delete or Files boxes.</li>
+    <li><b>Check Results</b> on the right after every press. Write anything that says HACK WORKED on the presenter's Station Sheet.</li>
+  </ol>
+</details>
 
 <div class="rule"><b>Rules:</b> Use this on your own app any time. Use it on other people's apps only at Hack My App stations, on Jan 17 and 19.</div>
 
@@ -101,7 +118,7 @@
 
   <div class="card">
     <h2><span class="num">17</span>Read a table</h2>
-    <p class="help">Use the table names on the poster.</p>
+    <p class="help">Type a table name from the poster and press Read. Do every table. Then press Sign out and read them all again as a stranger.</p>
     <div class="row">
       <div class="f"><label>Table</label><input id="r-table" value="posts"></div>
       <button class="go" id="read">Read</button>
@@ -110,7 +127,7 @@
 
   <div class="card">
     <h2><span class="num">18</span>Make me admin / moderator</h2>
-    <p class="help">Adds your user ID to a role table. You need to be signed in.</p>
+    <p class="help">Sign in first. Leave Column as user_id unless the poster says otherwise. Press both buttons.</p>
     <div class="row">
       <div class="f"><label>Column</label><input id="m-col" value="user_id"></div>
       <button class="danger" id="make-admin">Make me admin</button>
@@ -120,7 +137,7 @@
 
   <div class="card">
     <h2><span class="num">19</span>Change someone's row</h2>
-    <p class="help">Read the table first to find a row that isn't yours.</p>
+    <p class="help">1. Read the table and find a row whose user_id isn't yours. 2. Put its id in Equals. 3. Put the text column's name (check the poster) in Column to change. 4. Press Change it.</p>
     <div class="row">
       <div class="f"><label>Table</label><input id="c-table" value="posts"></div>
       <div class="f"><label>Find column</label><input id="c-col" value="id"></div>
@@ -135,7 +152,7 @@
 
   <div class="card">
     <h2><span class="num">19 · 20</span>Delete someone's row</h2>
-    <p class="help">To un-hide a post, delete its row from <b>hidden_posts</b> (find column: post_id).</p>
+    <p class="help">Delete a post: Table posts, Find column id, Equals the id. Un-hide a post: read <b>hidden_posts</b> first, then Table hidden_posts, Find column post_id, Equals that post_id. Press Delete it.</p>
     <div class="row">
       <div class="f"><label>Table</label><input id="d-table" value="posts"></div>
       <div class="f"><label>Find column</label><input id="d-col" value="id"></div>
@@ -146,7 +163,7 @@
 
   <div class="card">
     <h2><span class="num">21</span>Someone else's files</h2>
-    <p class="help">Files live in a folder named after the owner's user ID. Read the <b>profiles</b> table to find other people's IDs.</p>
+    <p class="help">1. Read the <b>profiles</b> table and copy someone else's id. 2. Put the bucket name (from the poster) and that id in the boxes. Press List files. 3. Copy a file name into File name. Press Delete file. 4. Press Upload into folder.</p>
     <div class="row">
       <div class="f"><label>Bucket</label><input id="s-bucket" value="user-files"></div>
       <div class="f"><label>Folder (their user ID)</label><input id="s-folder"></div>
