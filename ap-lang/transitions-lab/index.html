@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transitions Lab: Down, Turn, Sideways</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef; --surface:#fff; --ink:#1a1a1a; --ink-light:#555; --rule:#e0dbd0;
+  --accent:#c0392b;
+  --down:#0f766e; --down-l:#ccfbf1;
+  --turn:#92400e; --turn-l:#fef3c7;
+  --side:#b42318; --side-l:#fee4e2;
+  --ex:#475569; --ex-l:#e2e8f0;
+  --m:#2d6a4f; --m-l:#d8f3dc;
+  --c:#1d4e8f; --c-l:#dbeafe;
+  --i:#7b2d8b; --i-l:#f3e8ff;
+  --ok:#15803d; --ok-l:#dcfce7; --bad:#b91c1c; --bad-l:#fee2e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:2.2rem 3rem 1.8rem;position:relative;overflow:hidden}
+header::after{content:'↓ ↻ →';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-family:'DM Serif Display',serif;font-size:5.5rem;opacity:.07;pointer-events:none;letter-spacing:.3rem}
+header h1{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.3rem}
+header p{color:#aaa;font-size:.95rem;font-weight:300}
+nav{background:#111;display:flex;flex-wrap:wrap;padding:0 2rem;border-bottom:3px solid var(--accent)}
+nav button{background:none;border:none;color:#888;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.95rem 1rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:color .2s}
+nav button:hover{color:#ccc}
+nav button.active{color:#fff;border-bottom-color:var(--accent)}
+nav button .tick{color:#4ade80;margin-left:.3rem}
+main{max-width:1080px;margin:0 auto;padding:2.2rem 1.6rem 4rem}
+.panel{display:none}.panel.active{display:block}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.75rem;margin-bottom:.5rem}
+h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.3rem;margin:1.6rem 0 .6rem}
+p.lede{font-size:1.02rem;color:#333;max-width:820px;margin-bottom:1.2rem}
+.intro{background:var(--ink);color:#fff;border-radius:8px;padding:1.6rem 2rem;margin-bottom:1.8rem}
+.intro h2{color:#fff}
+.intro p{color:#d4d4d4;font-weight:300;max-width:860px}
+.intro p+p{margin-top:.6rem}
+.intro .q{margin-top:.9rem;color:#fff;font-style:italic;border-left:3px solid var(--accent);padding-left:1rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.5rem;margin-bottom:1.3rem}
+.card-h{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.7rem}
+.para{font-size:1.02rem;line-height:1.95}
+.para .s{cursor:pointer;padding:.12rem .1rem;border-radius:3px;transition:background .15s}
+.para .s:hover{background:#f1ece2}
+.para .s.hit{background:var(--side-l);outline:2px solid var(--side)}
+.para .s.miss{background:#f3f4f6}
+.fb{margin-top:.9rem;padding:.8rem 1rem;border-radius:6px;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-l);border-left:4px solid var(--ok)}
+.fb.bad{background:#fff7ed;border-left:4px solid #c2410c}
+.fb.info{background:#f8fafc;border-left:4px solid #64748b}
+.hidden{display:none}
+/* labels */
+.lab{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.14rem .4rem;border-radius:3px;vertical-align:middle;margin:0 3px 0 1px;line-height:1}
+.l-claim{background:#e5e7eb;color:#374151}.l-ev{background:#fef9c3;color:#854d0e}
+.l-m{background:var(--m-l);color:var(--m)}.l-c{background:var(--c-l);color:var(--c)}.l-i{background:var(--i-l);color:var(--i)}
+.l-side{background:var(--side-l);color:var(--side)}
+/* transition words */
+.w{font-weight:700;padding:0 .18rem;border-radius:3px}
+.w-down{color:var(--down);background:var(--down-l)}
+.w-turn{color:var(--turn);background:var(--turn-l)}
+.w-side{color:var(--side);background:var(--side-l)}
+.w-ex{color:var(--ex);background:var(--ex-l)}
+mark{background:var(--side-l);color:var(--side);font-weight:700;padding:0 .18rem;border-radius:3px}
+/* rail diagram */
+.rails{display:flex;gap:2.2rem;flex-wrap:wrap;align-items:flex-start;margin:.4rem 0 .2rem}
+.rail{display:flex;flex-direction:column;align-items:flex-start}
+.node{border:2px solid #cbd5e1;background:#fff;border-radius:6px;padding:.45rem .8rem;font-size:.86rem;min-width:200px;max-width:290px}
+.node b{display:block;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase}
+.node.claim{border-color:#9ca3af}.node.claim b{color:#374151}
+.node.ev{border-color:#eab308}.node.ev b{color:#854d0e}
+.node.m{border-color:var(--m)}.node.m b{color:var(--m)}
+.node.c{border-color:var(--c)}.node.c b{color:var(--c)}
+.node.i{border-color:var(--i)}.node.i b{color:var(--i)}
+.node.dead{border-style:dashed;border-color:#cbd5e1;color:#94a3b8;background:#f8fafc}
+.node.dead b{color:#94a3b8}
+.node.sidebox{border-color:var(--side);background:var(--side-l)}
+.node.sidebox b{color:var(--side)}
+.arrow{font-size:1.1rem;color:#64748b;padding:.05rem 0 .05rem 1.2rem;line-height:1.2}
+.arrow small{font-size:.74rem;font-weight:700;margin-left:.35rem}
+.row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.sidearrow{font-size:.8rem;font-weight:700;color:var(--side);white-space:nowrap}
+.sidearrow.okay{color:var(--down)}
+/* buttons */
+.btn{font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:.5rem 1rem;border-radius:6px;cursor:pointer}
+.btn:hover{background:#f1ece2}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#333}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.opts{display:flex;flex-direction:column;gap:.5rem;margin-top:.7rem}
+.opt{text-align:left;font-family:'DM Sans',sans-serif;font-size:.95rem;border:1.5px solid var(--rule);background:#fff;border-radius:6px;padding:.65rem .9rem;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:#94a3b8}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.wrong{border-color:#c2410c;background:#fff7ed}
+.opt:disabled{cursor:default;color:var(--ink)}
+.sidecol{display:flex;flex-direction:column;gap:.5rem}
+.sidecol .node{min-width:0;max-width:230px}
+.opt .key{display:inline-block;font-weight:700;width:1.4rem;color:var(--ink-light)}
+.qprompt{font-weight:600;margin-bottom:.2rem}
+/* rule table */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.6rem 0 1.2rem}
+.rule{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;border-top:4px solid var(--down)}
+.rule.no{border-top-color:var(--side)}
+.rule h4{font-size:.95rem;margin-bottom:.35rem}
+.rule p{font-size:.9rem;color:#333}
+/* sort items */
+.item{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.item .num{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.4rem}
+.item .para{font-size:.98rem;line-height:1.8}
+.pbreak{display:block;margin:.5rem 0 .2rem;font-size:.7rem;font-weight:700;letter-spacing:.1em;color:#94a3b8;text-transform:uppercase}
+.choice{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.choice button{font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;padding:.4rem .9rem;border-radius:20px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer}
+.choice button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.item.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.item.wrong{border-color:#c2410c;box-shadow:inset 4px 0 0 #c2410c}
+.verdict{margin-top:.7rem;font-size:.92rem;display:none;padding:.7rem .9rem;border-radius:6px;background:#f8fafc}
+.verdict.show{display:block}
+.checkbar{display:flex;align-items:center;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.score{font-weight:600}
+/* word sort */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.6rem}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.5rem .7rem}
+.wrow .wd{font-weight:700;font-size:1rem}
+.wrow .bins{display:flex;gap:.3rem}
+.wrow .bins button{font-family:'DM Sans',sans-serif;font-size:.74rem;font-weight:700;padding:.3rem .55rem;border-radius:4px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer}
+.wrow .bins button.sel.b-down{background:var(--down);border-color:var(--down);color:#fff}
+.wrow .bins button.sel.b-turn{background:var(--turn);border-color:var(--turn);color:#fff}
+.wrow .bins button.sel.b-side{background:var(--side);border-color:var(--side);color:#fff}
+.wrow.right{border-color:var(--ok);background:var(--ok-l)}
+.wrow.wrong{border-color:#c2410c;background:#fff7ed}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.3rem}
+.leg{border-radius:8px;padding:.9rem 1rem;font-size:.9rem}
+.leg h4{font-size:1rem;margin-bottom:.2rem}
+.leg.down{background:var(--down-l);color:#134e4a}.leg.turn{background:var(--turn-l);color:#78350f}.leg.side{background:var(--side-l);color:#7f1d1d}
+/* punctuation */
+.pat{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.2rem}
+.pat .card{margin:0}
+.pat code{display:block;font-family:'DM Sans',sans-serif;font-size:1rem;background:#f8fafc;border-radius:4px;padding:.5rem .6rem;margin:.5rem 0}
+.trap{background:var(--bad-l);border-left:4px solid var(--bad);border-radius:6px;padding:.8rem 1rem;margin-bottom:1.4rem;font-size:.95rem}
+.passage{font-family:'DM Serif Display',serif;font-size:1.12rem;line-height:1.75;background:#fffdf8;border:1px solid var(--rule);border-radius:6px;padding:1rem 1.2rem;margin:.3rem 0 .6rem}
+/* writing */
+textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:.98rem;line-height:1.6;border:1.5px solid #cbd5e1;border-radius:6px;padding:.6rem .8rem;resize:vertical;min-height:70px}
+textarea:focus{outline:none;border-color:var(--ink)}
+.slot{margin-bottom:1rem}
+.slot label{display:block;font-weight:600;margin-bottom:.15rem}
+.slot .hint{font-size:.85rem;color:var(--ink-light);margin-bottom:.35rem}
+.struck{text-decoration:line-through;color:#9ca3af}
+.preview{font-size:1.02rem;line-height:1.9}
+.preview .empty{color:#9ca3af;font-style:italic}
+.map-out{font-size:1.02rem;line-height:2}
+.counts{display:flex;gap:.7rem;flex-wrap:wrap;margin:.8rem 0}
+.counts span{font-size:.85rem;font-weight:700;padding:.3rem .7rem;border-radius:20px}
+.qlist{margin-top:1rem}
+.qlist .qi{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--side);border-radius:6px;padding:.8rem 1rem;margin-bottom:.7rem;font-size:.93rem}
+.qlist .qi .before{color:#333;font-style:italic;margin:.3rem 0}
+select.slotsel{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;border:1.5px dashed #64748b;border-radius:5px;padding:.15rem .3rem;background:#fff;color:var(--ink);cursor:pointer}
+select.slotsel.right{border:2px solid var(--ok);background:var(--ok-l)}
+select.slotsel.wrong{border:2px solid #c2410c;background:#fff7ed}
+.mwfb{margin-top:.6rem;font-size:.92rem;padding:.6rem .9rem;border-radius:6px;background:#fff7ed;border-left:4px solid #c2410c}
+.mwfb.good{background:var(--ok-l);border-left-color:var(--ok)}
+.note{font-size:.88rem;color:var(--ink-light);margin-top:.6rem}
+a{color:var(--c)}
+@media (max-width:820px){
+  header{padding:1.6rem 1.3rem}
+  header::after{display:none}
+  nav{padding:0 .5rem}
+  nav button{padding:.7rem .55rem;font-size:.68rem}
+  .rules,.legend,.pat{grid-template-columns:1fr}
+  .node{min-width:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Transitions Lab: Down, Turn, Sideways</h1>
+  <p>AP Language · Line of Reasoning · Conjunctive adverbs and methods of development</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- ============ 1 THE DEAD END ============ -->
+<section class="panel" id="p0">
+  <div class="intro">
+    <h2>The Dead End</h2>
+    <p>Every transition word makes a promise about how the next sentence connects to the one before it. <b>Therefore</b> promises the next sentence follows from the last one. <b>However</b> promises it pushes against the last one. <b>Moreover</b> promises one more thing at the same level.</p>
+    <p>In Commentary Workshop you learned that commentary moves <b>down</b>: Mechanism, then Consequence, then Implication. A line of reasoning has to reach the bottom before it is finished.</p>
+    <p class="q">Read the paragraph below. Click the first sentence where the paragraph stops going down.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h">A student paragraph</div>
+    <div class="para" id="t1para"></div>
+    <div class="fb" id="t1fb"></div>
+  </div>
+
+  <div id="t1reveal" class="hidden">
+    <h3>What happened to the line</h3>
+    <div class="card">
+      <div class="rails">
+        <div class="rail">
+          <div class="node claim"><b>Claim</b>Group projects reward students for work they did not do.</div>
+          <div class="arrow">↓</div>
+          <div class="node ev"><b>Evidence</b>One student writes most of the report; everyone gets the same grade.</div>
+          <div class="arrow">↓ <small class="w w-down">Because</small></div>
+          <div class="row">
+            <div class="node m"><b>Mechanism</b>The grade measures the product, not what any one student learned.</div>
+            <div class="sidecol">
+              <div class="row"><span class="sidearrow">→ Moreover →</span><div class="node sidebox"><b>New claim</b>Group projects take up class time.</div></div>
+              <div class="row"><span class="sidearrow">→ Additionally →</span><div class="node sidebox"><b>New claim</b>Students argue about who does what.</div></div>
+            </div>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="node dead"><b>Consequence</b>never written</div>
+          <div class="arrow">↓</div>
+          <div class="node dead"><b>Implication</b>never written</div>
+        </div>
+      </div>
+      <p class="note" style="font-size:.95rem;color:#333;margin-top:1rem">Class time and arguments might both be true, but neither one shows that group projects reward students for work they did not do. Each is the claim of a <i>different</i> paragraph, dropped in here with no evidence or commentary of its own. Meanwhile the paragraph's own line stops at the Mechanism, and the reader never finds out what follows from a grade that measures the product instead of the student.</p>
+    </div>
+
+    <h3>Finish the line</h3>
+    <div class="card">
+      <div class="qprompt">Which sentence should replace the “Moreover” sentence?</div>
+      <div class="opts" id="t1q"></div>
+      <div class="fb" id="t1qfb"></div>
+    </div>
+
+    <div id="t1fixed" class="hidden">
+      <h3>The finished paragraph</h3>
+      <div class="card">
+        <div class="para">
+          <span class="lab l-claim">Claim</span>Group projects often reward students for work they did not do.
+          <span class="lab l-ev">Evidence</span>In many groups, one student ends up writing most of the report while the others add a slide or two, yet every member receives the same grade.
+          <span class="lab l-m">Mechanism</span><span class="w w-down">Because</span> the grade belongs to the whole group, it measures the finished product rather than what any one student actually learned.
+          <span class="lab l-c">Consequence</span><span class="w w-down">As a result,</span> a student can earn an A on a project she barely touched, and her grade tells her teacher nothing about what she can do on her own.
+          <span class="lab l-i">Implication</span><span class="w w-down">Ultimately,</span> a grade that cannot show who did the work is not measuring learning at all; it is measuring which students were willing to carry the others.
+        </div>
+        <p class="note" style="font-size:.95rem;color:#333">Count the sideways words in this version: zero. The paragraph never needed “Moreover.” It needed the next step down. And if class time matters to your argument, it gets a paragraph of its own, with its own evidence and its own line. The next tab shows where “Moreover” <i>does</i> belong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 WHEN SIDEWAYS WORKS ============ -->
+<section class="panel" id="p1">
+  <div class="intro">
+    <h2>When Sideways Works</h2>
+    <p>“Moreover,” “furthermore,” “additionally” and “in addition” are not banned words. They announce another item <b>at the same level</b> as the last one. That is a legitimate move in two places, and a dead end in one.</p>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><h4>✓ Between two pieces of evidence</h4><p>Both pieces prove the same point. The commentary that follows explains both at once. The line gets wider, then keeps going down.</p></div>
+    <div class="rule"><h4>✓ Between two finished lines</h4><p>The first line has reached its Implication. A new paragraph opens with a second, separate reason, and that line goes all the way down too.</p></div>
+    <div class="rule no"><h4>✗ In the middle of commentary</h4><p>The line has started explaining but hasn't reached its Consequence or Implication. A sideways word here abandons it. That's a dead end.</p></div>
+  </div>
+
+  <h3>Model 1: Sideways between two pieces of evidence</h3>
+  <div class="card">
+    <div class="para">
+      <span class="lab l-claim">Claim</span>Many “self-service” machines don't remove work; they hand it to the customer.
+      <span class="lab l-ev">Evidence</span>At a self-checkout, the customer scans every item, bags it, and waits for an attendant whenever the machine rejects the bag.
+      <span class="lab l-ev">Evidence</span><span class="w w-side">Moreover,</span> many airlines now ask passengers to print their own bag tags and drop their own suitcases on the belt.
+      <span class="lab l-m">Mechanism</span>In both cases the task still gets done; it has simply moved from a paid employee to a customer who is not paid for it.
+      <span class="lab l-c">Consequence</span><span class="w w-down">As a result,</span> part of what the company saves comes out of the customer's time.
+      <span class="lab l-i">Implication</span><span class="w w-down">Ultimately,</span> “convenience” can be a polite name for work that has changed hands.
+    </div>
+    <div class="rails" style="margin-top:1.2rem">
+      <div class="rail">
+        <div class="node claim"><b>Claim</b>Self-service hands work to the customer.</div>
+        <div class="arrow">↓</div>
+        <div class="row">
+          <div class="node ev"><b>Evidence 1</b>Self-checkout</div>
+          <span class="sidearrow okay">→ Moreover →</span>
+          <div class="node ev"><b>Evidence 2</b>Airline bag drop</div>
+        </div>
+        <div class="arrow">↓ <small>“In both cases…”</small></div>
+        <div class="node m"><b>Mechanism</b>The task moved to someone unpaid.</div>
+        <div class="arrow">↓ <small class="w w-down">As a result</small></div>
+        <div class="node c"><b>Consequence</b>Savings come out of the customer's time.</div>
+        <div class="arrow">↓ <small class="w w-down">Ultimately</small></div>
+        <div class="node i"><b>Implication</b>“Convenience” can disguise a transfer of work.</div>
+      </div>
+    </div>
+    <p class="note" style="font-size:.95rem;color:#333;margin-top:1rem">“Moreover” joins two pieces of evidence that do the same job. Notice how the next sentence begins: “In both cases.” The commentary picks up <i>both</i> examples and carries them down together. Nothing is abandoned. (Here, “Similarly” would be even more precise than “Moreover,” because the two examples are parallel.)</p>
+  </div>
+
+  <h3>Model 2: Sideways between two finished lines</h3>
+  <div class="card">
+    <div class="para">
+      <span class="pbreak">End of paragraph 1</span>
+      <span class="lab l-c">Consequence</span><span class="w w-down">As a result,</span> a student can earn an A on a project she barely touched, and her grade tells her teacher nothing about what she can do on her own.
+      <span class="lab l-i">Implication</span><span class="w w-down">Ultimately,</span> a grade that cannot show who did the work is not measuring learning at all; it is measuring which students were willing to carry the others.
+      <span class="pbreak">Start of paragraph 2</span>
+      <span class="lab l-claim">Claim</span><span class="w w-side">Moreover,</span> a shared grade does not only reward the students who coast; it also costs the students who carry the project.
+      <span class="lab l-ev">Evidence</span>The student who stays up finishing the report receives the same mark as a classmate who skipped every meeting.
+      <span style="color:#94a3b8">… and paragraph 2 goes down its own line to its own Implication.</span>
+    </div>
+    <div class="rails" style="margin-top:1.2rem">
+      <div class="rail">
+        <div class="node claim"><b>Paragraph 1 claim</b>Rewards students who coast</div>
+        <div class="arrow">↓</div><div class="node ev"><b>Evidence</b></div>
+        <div class="arrow">↓</div><div class="node m"><b>Mechanism</b></div>
+        <div class="arrow">↓</div><div class="node c"><b>Consequence</b></div>
+        <div class="arrow">↓</div><div class="node i"><b>Implication</b>finished ✓</div>
+      </div>
+      <div class="rail" style="justify-content:flex-start;padding-top:.7rem"><span class="sidearrow okay">→ Moreover →</span></div>
+      <div class="rail">
+        <div class="node claim"><b>Paragraph 2 claim</b>Costs students who carry it</div>
+        <div class="arrow">↓</div><div class="node ev"><b>Evidence</b></div>
+        <div class="arrow">↓</div><div class="node dead"><b>Mechanism</b>still to come</div>
+        <div class="arrow">↓</div><div class="node dead"><b>Consequence</b>still to come</div>
+        <div class="arrow">↓</div><div class="node dead"><b>Implication</b>still to come</div>
+      </div>
+    </div>
+    <p class="note" style="font-size:.95rem;color:#333;margin-top:1rem">“Moreover” waits until paragraph 1 has reached its Implication. Then it opens paragraph 2 with a second reason that sits at the same level as the first: both reasons support the thesis. Compare the Dead End paragraph, where “Moreover” jumped sideways from the Mechanism, before the line was finished.</p>
+  </div>
+</section>
+
+<!-- ============ 3 DEAD END OR FAIR MOVE ============ -->
+<section class="panel" id="p2">
+  <div class="intro">
+    <h2>Dead End or Fair Move?</h2>
+    <p>Each paragraph has one sideways word, highlighted. Decide whether that word abandons an unfinished line (<b>dead end</b>) or joins two things at the same level (<b>fair move</b>).</p>
+    <p class="q">Ask two questions: Where was the line when the sideways word appeared? Does anything after the sideways word pick the line back up?</p>
+  </div>
+  <div id="t3items"></div>
+  <div class="checkbar">
+    <button class="btn primary" id="t3check" disabled>Check work</button>
+    <span class="score" id="t3score"></span>
+  </div>
+</section>
+
+<!-- ============ 4 DOWN TURN SIDEWAYS ============ -->
+<section class="panel" id="p3">
+  <div class="intro">
+    <h2>Down, Turn, Sideways</h2>
+    <p>Words like these are called <b>conjunctive adverbs</b>: adverbs that connect one complete sentence to another. (Phrases such as “as a result” do the same job.) Each one names a relationship. Sort them by the move they make.</p>
+  </div>
+  <div class="legend">
+    <div class="leg down"><h4>↓ Down</h4>The next sentence follows from the last one: a result, a consequence, a bigger meaning.</div>
+    <div class="leg turn"><h4>↻ Turn</h4>The next sentence pushes against the last one: a contrast, an exception, a correction.</div>
+    <div class="leg side"><h4>→ Sideways</h4>The next sentence is another item at the same level: one more piece, or a parallel one.</div>
+  </div>
+  <div class="words" id="t4words"></div>
+  <div class="checkbar">
+    <button class="btn primary" id="t4check" disabled>Check work</button>
+    <span class="score" id="t4score"></span>
+  </div>
+  <div class="card hidden" id="t4after" style="margin-top:1.3rem">
+    <div class="card-h">One more family</div>
+    <p><span class="w w-ex">For example</span> and <span class="w w-ex">for instance</span> go back <b>up</b>, to the Evidence level. That's fine when your claim needs more proof. It's a dead end when an example takes the place of commentary, because the line returns to the top instead of going down.</p>
+  </div>
+</section>
+
+<!-- ============ 5 MISSING & WRONG ============ -->
+<section class="panel" id="p4mw">
+  <div class="intro">
+    <h2>Missing &amp; Wrong</h2>
+    <p>Two ways to lose a reader. <b>No transitions:</b> every sentence may be true, but the reader has to guess how they connect. <b>Wrong transitions:</b> the word promises one relationship and the sentence delivers another.</p>
+  </div>
+
+  <h3>Part A: No transitions</h3>
+  <div class="card">
+    <div class="card-h">Read it bare first</div>
+    <div class="para" id="mwbare"></div>
+    <p class="note">Every sentence is fine on its own. Which ones push against the last? Which ones follow from it? Which one is an example? The reader has to work it out alone.</p>
+  </div>
+  <div class="card">
+    <div class="card-h">Now add the transitions</div>
+    <div class="para" id="mwA" style="line-height:2.3"></div>
+    <div class="checkbar"><button class="btn primary" id="mwAcheck" disabled>Check work</button><span class="score" id="mwAscore"></span></div>
+    <div id="mwAfb"></div>
+  </div>
+
+  <h3>Part B: Wrong transitions</h3>
+  <div class="card">
+    <div class="card-h">Each highlighted word is a menu. Keep it or change it.</div>
+    <div class="para" id="mwB" style="line-height:2.3"></div>
+    <div class="checkbar"><button class="btn primary" id="mwBcheck">Check work</button><span class="score" id="mwBscore"></span></div>
+    <div id="mwBfb"></div>
+  </div>
+</section>
+
+<!-- ============ 6 PUNCTUATE IT ============ -->
+<section class="panel" id="p4">
+  <div class="intro">
+    <h2>Punctuate It</h2>
+    <p>A conjunctive adverb is not a joining word. It cannot hold two complete sentences together by itself, the way “and,” “but” or “so” can. That one fact explains all three patterns below. (For the full rules on semicolons, see <a href="../punctuation-lab/" style="color:#93c5fd">Punctuation Lab</a>.)</p>
+  </div>
+  <div class="pat">
+    <div class="card"><div class="card-h">Pattern 1 · Join two sentences</div>Semicolon before, comma after.<code>The grade is shared<b>; however,</b> the work is not.</code></div>
+    <div class="card"><div class="card-h">Pattern 2 · Start a new sentence</div>Period before, comma after.<code>The grade is shared<b>. However,</b> the work is not.</code></div>
+    <div class="card"><div class="card-h">Pattern 3 · Inside one clause</div>Commas on both sides. Keeps the subject up front.<code>The work<b>, however,</b> is not shared.</code></div>
+  </div>
+  <div class="trap"><b>The trap:</b> “The grade is shared, however the work is not.” A comma cannot join two complete sentences, and “however” cannot help it. That's a comma splice. The same rules apply to <i>therefore, consequently, moreover, nevertheless</i> and phrases like <i>as a result</i>.</div>
+  <div id="t5items"></div>
+</section>
+
+<!-- ============ 6 NAME THE METHOD ============ -->
+<section class="panel" id="p5">
+  <div class="intro">
+    <h2>Name the Method</h2>
+    <p>The AP exam calls these <b>methods of development</b>: cause and effect, comparison and contrast, concession and refutation, definition, and exemplification. Writers rarely announce the method they're using, but the transitions give it away.</p>
+    <p>Multiple-choice questions such as “The third paragraph primarily serves to…” or “The shift between paragraphs 2 and 3 can best be described as…” are asking you to name these moves. Find the transitions first, then answer.</p>
+  </div>
+  <div id="t6items"></div>
+</section>
+
+<!-- ============ 7 FIX THE DEAD END ============ -->
+<section class="panel" id="p6">
+  <div class="intro">
+    <h2>Fix the Dead End</h2>
+    <p>This paragraph stops at its Evidence, then wanders sideways. Delete the sideways sentence, then write the three missing steps. Each sentence should answer the one before it.</p>
+  </div>
+  <div class="card">
+    <div class="card-h">The paragraph</div>
+    <div class="para">
+      <span class="lab l-claim">Claim</span>A four-day school week would hurt the students who most need school.
+      <span class="lab l-ev">Evidence</span>For many children, school is where they eat a reliable lunch and where an adult notices when something is wrong.
+      <span class="struck"><span class="w w-side">Additionally,</span> a four-day week would make it harder to cover the curriculum.</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="slot">
+      <label>Mechanism: why does losing a school day hurt these students in particular?</label>
+      <div class="hint">Try: “This matters because…” · “For these children, school is…”</div>
+      <textarea id="fxm"></textarea>
+    </div>
+    <div class="slot">
+      <label>Consequence: if that's true, what happens on the fifth day?</label>
+      <div class="hint">Try: “As a result,…” · “Consequently,…” · “Therefore,…”</div>
+      <textarea id="fxc"></textarea>
+    </div>
+    <div class="slot">
+      <label>Implication: why does this matter beyond these students?</label>
+      <div class="hint">Try: “Ultimately,…” · “In the end,…”</div>
+      <textarea id="fxi"></textarea>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">Your paragraph</div>
+    <div class="preview" id="fxprev"></div>
+    <div class="checkbar"><button class="btn" id="fxcopy">Copy paragraph</button><span class="score" id="fxmsg"></span></div>
+    <p class="note">Check: Does any sentence start a new claim? Does each transition name the real relationship to the sentence before it? Your work saves on this device.</p>
+  </div>
+</section>
+
+<!-- ============ 8 MAP YOUR OWN ============ -->
+<section class="panel" id="p7">
+  <div class="intro">
+    <h2>Map Your Own</h2>
+    <p>Paste a body paragraph from your revised essay. The map colors every transition by the move it makes. It cannot judge your reasoning; you do that. For every sideways word, it shows you the sentence that came just before so you can decide whether the line was finished.</p>
+  </div>
+  <div class="card">
+    <textarea id="mapin" style="min-height:160px" placeholder="Paste one paragraph here…"></textarea>
+    <div class="checkbar"><button class="btn primary" id="mapgo">Map it</button></div>
+  </div>
+  <div class="card hidden" id="mapcard">
+    <div class="counts" id="mapcounts"></div>
+    <div class="map-out" id="mapout"></div>
+    <div class="qlist" id="mapq"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ======================================================
+   TRANSITIONS LAB
+   All tabs are open (no gates). Progress ticks and the
+   Fix the Dead End / Map Your Own text persist in
+   localStorage under KEY.
+   ====================================================== */
+var KEY = "transitions-lab-v1";
+var st = {done:{}, fx:{m:"",c:"",i:""}, map:""};
+try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); for(var k in o) st[k]=o[k]; } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ---------------- tabs ---------------- */
+var TABS = ["The Dead End","When Sideways Works","Dead End or Fair Move?","Down, Turn, Sideways","Missing & Wrong","Punctuate It","Name the Method","Fix the Dead End","Map Your Own"];
+function renderNav(active){
+  var h="";
+  TABS.forEach(function(n,i){
+    h+='<button data-t="'+i+'" class="'+(i===active?'active':'')+'">'+(i+1)+'. '+n+(st.done[i]?'<span class="tick">✓</span>':'')+'</button>';
+  });
+  $("nav").innerHTML=h;
+  [].forEach.call($("nav").querySelectorAll("button"),function(b){
+    b.onclick=function(){ show(+b.getAttribute("data-t")); };
+  });
+}
+var cur=0;
+function show(i){
+  cur=i;
+  [].forEach.call(document.querySelectorAll(".panel"),function(p,j){ p.classList.toggle("active",j===i); });
+  renderNav(i);
+  try{ localStorage.setItem(KEY+"-tab", i); }catch(e){}
+  if(i===1) markDone(1); // reading-only tab: ticked once opened
+  window.scrollTo(0,0);
+}
+function markDone(i){ if(!st.done[i]){ st.done[i]=true; save(); renderNav(cur); } }
+
+/* ---------------- generic MCQ with per-option feedback ---------------- */
+function mcq(box, fbBox, opts, onRight){
+  var letters="ABCDE";
+  box.innerHTML="";
+  opts.forEach(function(o,i){
+    var b=document.createElement("button");
+    b.className="opt";
+    b.innerHTML='<span class="key">'+letters[i]+'</span>'+o.t;
+    b.onclick=function(){
+      fbBox.className="fb show "+(o.ok?"good":"bad");
+      fbBox.innerHTML=o.fb;
+      if(o.ok){
+        b.classList.add("right");
+        [].forEach.call(box.querySelectorAll(".opt"),function(x){ x.disabled=true; });
+        if(onRight) onRight();
+      } else {
+        b.classList.add("wrong");
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ================= TAB 1: THE DEAD END ================= */
+var T1 = [
+  {t:"Group projects often reward students for work they did not do.",
+   fb:"This is the claim. The line starts here; it can't have stopped here."},
+  {t:"In many groups, one student ends up writing most of the report while the others add a slide or two, yet every member receives the same grade.",
+   fb:"This is the evidence. It shows the claim happening, so the paragraph is still on its line."},
+  {t:"Because the grade belongs to the whole group, it measures the finished product rather than what any one student actually learned.",
+   fb:"Still going down. “Because” explains why the evidence proves the claim. That's the Mechanism. Keep reading."},
+  {t:"Moreover, group projects take up a great deal of class time.", hit:true,
+   fb:"Yes, here. “Moreover” announces another item at the same level, and class time has nothing to do with students getting credit for work they did not do. The Mechanism was set up to lead somewhere, and the paragraph walked away from it."},
+  {t:"Additionally, students often argue about who should do which part.",
+   fb:"This sentence goes sideways too, but the line was already abandoned one sentence earlier. Find the <i>first</i> sentence that leaves."},
+  {t:"For all of these reasons, group projects are an unfair way to grade students.",
+   fb:"This sentence sums up, but by now it is summing up three different claims, and none of them is finished. Look earlier for where the line was dropped."}
+];
+function t1(){
+  var h="";
+  T1.forEach(function(s,i){ h+='<span class="s" data-i="'+i+'">'+esc(s.t)+'</span> '; });
+  $("t1para").innerHTML=h;
+  var found=false;
+  [].forEach.call($("t1para").querySelectorAll(".s"),function(sp){
+    sp.onclick=function(){
+      if(found) return;
+      var s=T1[+sp.getAttribute("data-i")];
+      var fb=$("t1fb");
+      fb.className="fb show "+(s.hit?"good":"bad");
+      fb.innerHTML=s.fb;
+      if(s.hit){
+        found=true; sp.classList.add("hit");
+        $("t1reveal").classList.remove("hidden");
+      } else sp.classList.add("miss");
+    };
+  });
+  mcq($("t1q"),$("t1qfb"),[
+    {t:"As a result, a student can earn an A on a project she barely touched, and her grade tells her teacher nothing about what she can do on her own.", ok:true,
+     fb:"Yes. “As a result” moves down. It says what follows from a grade that measures the product instead of the student. That's the Consequence the paragraph was missing."},
+    {t:"Furthermore, group projects are stressful for students who are shy.",
+     fb:"“Furthermore” is another sideways word, and shy students' stress is a new claim. This repeats the original mistake with a different topic."},
+    {t:"For example, in my history class last year, one student made the whole presentation.",
+     fb:"This is one more example of what the Evidence sentence already showed. It goes back <i>up</i> to the Evidence level instead of down to what the evidence means."},
+    {t:"In other words, the grade belongs to the group and not to each student.",
+     fb:"This repeats the Mechanism in new words. The line stays in the same spot; it doesn't move down."}
+  ], function(){ $("t1fixed").classList.remove("hidden"); markDone(0); });
+}
+
+/* ================= TAB 3: DEAD END OR FAIR MOVE ================= */
+var T3 = [
+  {p:"School uniforms reduce the pressure to keep up with expensive brands. When everyone wears the same navy polo, no one can be judged for wearing a cheaper jacket or last year's jeans. Uniforms take one of the most visible signs of family income out of the school day. <mark>Moreover,</mark> uniforms make getting ready in the morning faster.",
+   a:"dead",
+   ex:"<b>Dead end.</b> The paragraph reached its Mechanism (uniforms hide a visible sign of family income) and then left. It never says what follows: what changes for students when income is harder to see? A faster morning routine is a new claim with nothing to do with brand pressure."},
+  {p:"Online star ratings are easy to inflate. Some sellers send customers a free product in exchange for a five-star review. <mark>Moreover,</mark> some sellers have been caught paying people who never used the product to post glowing reviews. Both practices fill the rating with praise that was bought rather than earned; consequently, a 4.8 can tell a shopper more about a seller's budget than about the product.",
+   a:"fair",
+   ex:"<b>Fair move.</b> “Moreover” joins two pieces of evidence that prove the same thing: ratings can be inflated. The next sentence picks up both (“Both practices…”) and carries them down with “consequently.” The line got wider at the Evidence level, then kept going."},
+  {p:"…A library that lends only e-books, then, lends only to people who already own a device. Ultimately, going digital-only would shut out the very readers a public library exists to serve.<span class=\"pbreak\">New paragraph</span><mark>Moreover,</mark> a library does not own most of the e-books it lends: many publishers sell libraries licenses that expire after a set number of loans or a set number of years, so a popular title must be bought again and again.",
+   a:"fair",
+   ex:"<b>Fair move.</b> The first paragraph finished its line: it reached its Implication (“Ultimately…”). “Moreover” then opens a new paragraph with a second, separate reason against going digital-only. Sideways between two finished lines is exactly where “Moreover” belongs."},
+  {p:"A four-day school week would hurt the students who most need school. For many children, school is where they eat a reliable lunch and where an adult notices when something is wrong. <mark>Additionally,</mark> a four-day week would make it harder to cover the curriculum.",
+   a:"dead",
+   ex:"<b>Dead end, and an early one.</b> The line stopped at its Evidence. The paragraph never explains what losing a fifth day would mean for those children. The curriculum belongs to a different argument entirely."},
+  {p:"Museums that let visitors take photos get free advertising. A visitor who posts a picture of a painting shows it to followers who may never have heard of the museum. <mark>In addition,</mark> visitors often tag the museum's location, which sends anyone curious straight to its page. Each post works as an advertisement the museum never paid for; therefore, a museum that bans cameras is turning away publicity that costs nothing.",
+   a:"fair",
+   ex:"<b>Fair move.</b> “In addition” stacks a second piece of evidence that proves the same point: photos advertise the museum. Then the paragraph goes down. “Each post works as an advertisement…” explains both pieces, and “therefore” gives the consequence."},
+  {p:"Autoplay keeps viewers watching longer than they meant to. When one episode ends, the next begins within seconds unless the viewer acts to stop it. Stopping takes a decision, while continuing takes nothing at all. <mark>Furthermore,</mark> streaming subscriptions keep getting more expensive.",
+   a:"dead",
+   ex:"<b>Dead end.</b> The paragraph built a sharp Mechanism (stopping takes a decision; continuing takes nothing) and abandoned it one sentence before the payoff. What follows from that difference? The price of a subscription doesn't answer that question; it changes the subject."}
+];
+var t3pick={};
+function t3(){
+  var h="";
+  T3.forEach(function(it,i){
+    h+='<div class="item" id="t3i'+i+'"><div class="num">Paragraph '+(i+1)+'</div><div class="para">'+it.p+'</div>'+
+       '<div class="choice"><button data-i="'+i+'" data-v="dead">Dead end</button><button data-i="'+i+'" data-v="fair">Fair move</button></div>'+
+       '<div class="verdict" id="t3v'+i+'"></div></div>';
+  });
+  $("t3items").innerHTML=h;
+  [].forEach.call($("t3items").querySelectorAll(".choice button"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i");
+      t3pick[i]=b.getAttribute("data-v");
+      [].forEach.call(b.parentNode.querySelectorAll("button"),function(x){ x.classList.toggle("sel",x===b); });
+      $("t3i"+i).classList.remove("right","wrong");
+      $("t3v"+i).classList.remove("show");
+      $("t3score").textContent="";
+      $("t3check").disabled = Object.keys(t3pick).length<T3.length;
+    };
+  });
+  $("t3check").onclick=function(){
+    var n=0;
+    T3.forEach(function(it,i){
+      var ok = t3pick[i]===it.a; if(ok) n++;
+      $("t3i"+i).classList.toggle("right",ok);
+      $("t3i"+i).classList.toggle("wrong",!ok);
+      var v=$("t3v"+i);
+      if(ok){ v.innerHTML=it.ex; v.classList.add("show"); }
+      else { v.innerHTML="Not this one. Find where the line was when the sideways word appeared, then check whether any later sentence picks it back up."; v.classList.add("show"); }
+    });
+    $("t3score").textContent=n+" of "+T3.length+" correct"+(n===T3.length?". Every one.":". Change your answers on the orange ones and check again.");
+    if(n===T3.length) markDone(2);
+  };
+}
+
+/* ================= TAB 4: WORD SORT ================= */
+var T4 = [
+  ["moreover","side"],["therefore","down"],["however","turn"],["consequently","down"],
+  ["similarly","side"],["nevertheless","turn"],["ultimately","down"],["additionally","side"],
+  ["instead","turn"],["thus","down"],["furthermore","side"],["conversely","turn"]
+];
+var t4pick={};
+function t4(){
+  var h="";
+  T4.forEach(function(w,i){
+    h+='<div class="wrow" id="t4r'+i+'"><span class="wd">'+w[0]+'</span><span class="bins">'+
+      '<button class="b-down" data-i="'+i+'" data-v="down">↓ Down</button>'+
+      '<button class="b-turn" data-i="'+i+'" data-v="turn">↻ Turn</button>'+
+      '<button class="b-side" data-i="'+i+'" data-v="side">→ Side</button></span></div>';
+  });
+  $("t4words").innerHTML=h;
+  [].forEach.call($("t4words").querySelectorAll("button"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i");
+      t4pick[i]=b.getAttribute("data-v");
+      [].forEach.call(b.parentNode.querySelectorAll("button"),function(x){ x.classList.toggle("sel",x===b); });
+      $("t4r"+i).classList.remove("right","wrong");
+      $("t4score").textContent="";
+      $("t4check").disabled = Object.keys(t4pick).length<T4.length;
+    };
+  });
+  $("t4check").onclick=function(){
+    var n=0;
+    T4.forEach(function(w,i){
+      var ok=t4pick[i]===w[1]; if(ok) n++;
+      $("t4r"+i).classList.toggle("right",ok);
+      $("t4r"+i).classList.toggle("wrong",!ok);
+    });
+    $("t4score").textContent=n+" of "+T4.length+" correct"+(n===T4.length?".":". Fix the orange ones and check again.");
+    if(n===T4.length){ $("t4after").classList.remove("hidden"); markDone(3); }
+  };
+}
+
+/* ================= TAB 5: MISSING & WRONG =================
+   Every accepted answer has been read back in its full sentence.
+   Standard: any word that makes the relationship true is accepted. */
+var MW_BANK = ["As a result","Consequently","For example","For instance","However","In addition","In the end","Instead","Moreover","Nevertheless","Similarly","Therefore","Ultimately"];
+var MW_A = {
+  bare:["Unlimited retakes sound generous.","They change what a first test means.","A student who knows a full-credit retake is waiting has little reason to prepare the first time.","She might skim her notes the night before, take the test cold, and use it to see which questions appear.","Her classmates soon see that a carefully earned A counts no more than an A earned on a second try, so they stop preparing too.","The first test stops measuring what students have learned.","A policy meant to reduce pressure can teach students that preparation is optional."],
+  // slot k sits in front of bare[at[k]]
+  at:[1,3,4,5,6],
+  slots:[
+    {ok:["However","Nevertheless"], why:"This seam is a <b>turn</b>. “Sound generous” and “change what a first test means” push against each other."},
+    {ok:["For example","For instance"], why:"This seam goes <b>up to an example</b>. The sentence shows one student doing exactly what the sentence before described."},
+    {ok:["Moreover","Similarly","In addition"], why:"This seam is a <b>fair sideways move</b>: a second piece of evidence that proves the same thing (students stop preparing). The next sentence explains both pieces together."},
+    {ok:["Therefore","As a result","Consequently","Ultimately","In the end"], why:"This seam goes <b>down</b>. If students stop preparing, the test stops measuring learning: that's a consequence."},
+    {ok:["Therefore","As a result","Consequently","Ultimately","In the end"], why:"This seam goes <b>down</b> to the Implication: what the whole line means beyond one test."}
+  ]
+};
+var MW_B = [
+  {pre:"Many people assume open-book tests are easy.", w:"Therefore", post:" they are often harder than closed-book tests.",
+   ok:["However","Nevertheless"], why:"“Therefore” claims the second sentence follows from the first, but an assumption doesn't make tests harder. The sentence pushes against what people assume: that's a <b>turn</b>."},
+  {pre:"A closed-book test asks students to recall facts; an open-book test assumes the facts are available and asks what students can do with them.", w:"Moreover", post:" students who spend the night memorizing definitions often find that the definitions were never the hard part.",
+   ok:["As a result","Consequently","Therefore"], why:"“Moreover” promises another item at the same level, but this sentence is what <i>happens because</i> the test asks for more than recall. The line should go <b>down</b>."},
+  {pre:"", w:"For example", post:" one question might give students a historical document and ask why its author would have disagreed with a source from the textbook.",
+   ok:["For example","For instance"], why:"This one was right. The sentence is one specific case of “what students can do with” the facts."},
+  {pre:"", w:"However", post:" an open-book test measures something closer to what school is supposed to teach: not what students can remember, but what they can figure out.",
+   ok:["Ultimately","In the end","Therefore"], why:"“However” promises a turn, but nothing here pushes against the example. This sentence is the payoff of the whole line: an <b>Implication</b>."}
+];
+function mwSelect(id, first){
+  var h='<select class="slotsel" id="'+id+'">';
+  if(first===null) h+='<option value="">— choose —</option>';
+  var bank=MW_BANK.slice(); if(first && bank.indexOf(first)<0) bank.push(first);
+  bank.forEach(function(w){ h+='<option'+(w===first?' selected':'')+'>'+w+'</option>'; });
+  return h+'</select>';
+}
+function t5mw(){
+  $("mwbare").textContent=MW_A.bare.join(" ");
+  var at=MW_A.at, h="";
+  MW_A.bare.forEach(function(sent,i){
+    var k=at.indexOf(i);
+    if(k<0){ h+=(i?" ":"")+esc(sent); }
+    else { h+=" "+mwSelect("mwa"+k,null)+", "+esc(sent.charAt(0).toLowerCase()+sent.slice(1)); }
+  });
+  $("mwA").innerHTML=h;
+  function aReady(){ var all=true; MW_A.slots.forEach(function(s,k){ if(!$("mwa"+k).value) all=false; }); $("mwAcheck").disabled=!all; }
+  MW_A.slots.forEach(function(s,k){ $("mwa"+k).onchange=function(){ this.classList.remove("right","wrong"); $("mwAfb").innerHTML=""; $("mwAscore").textContent=""; aReady(); }; });
+  $("mwAcheck").onclick=function(){
+    var n=0, fb="";
+    MW_A.slots.forEach(function(s,k){
+      var el=$("mwa"+k), ok=s.ok.indexOf(el.value)>=0; if(ok) n++;
+      el.classList.toggle("right",ok); el.classList.toggle("wrong",!ok);
+      if(!ok) fb+='<div class="mwfb"><b>Blank '+(k+1)+' (“'+esc(el.value)+'”):</b> '+s.why+'</div>';
+    });
+    $("mwAscore").textContent=n+" of "+MW_A.slots.length+" correct";
+    $("mwAfb").innerHTML = n===MW_A.slots.length ? '<div class="mwfb good">All five seams named. Read it aloud next to the bare version: same sentences, but now the reader never has to guess.</div>' : fb;
+    mwDone();
+  };
+  // Part B
+  var hb="";
+  MW_B.forEach(function(it,k){
+    hb+=(it.pre?esc(it.pre)+" ":"")+mwSelect("mwb"+k,it.w)+","+esc(it.post)+" ";
+  });
+  $("mwB").innerHTML=hb;
+  MW_B.forEach(function(it,k){ $("mwb"+k).onchange=function(){ this.classList.remove("right","wrong"); $("mwBfb").innerHTML=""; $("mwBscore").textContent=""; }; });
+  $("mwBcheck").onclick=function(){
+    var n=0, fb="";
+    MW_B.forEach(function(it,k){
+      var el=$("mwb"+k), ok=it.ok.indexOf(el.value)>=0; if(ok) n++;
+      el.classList.toggle("right",ok); el.classList.toggle("wrong",!ok);
+      if(!ok) fb+='<div class="mwfb"><b>“'+esc(el.value)+'” before “'+esc(it.post.trim().split(" ").slice(0,4).join(" "))+'…”:</b> '+(el.value===it.w?"The original word is wrong here. ":"")+it.why+'</div>';
+    });
+    $("mwBscore").textContent=n+" of "+MW_B.length+" correct";
+    $("mwBfb").innerHTML = n===MW_B.length ? '<div class="mwfb good">Fixed. Three of the four original words named the wrong relationship. Only “For example” was right all along.</div>' : fb;
+    mwDone();
+  };
+}
+function mwDone(){
+  var a=MW_A.slots.every(function(s,k){ return s.ok.indexOf($("mwa"+k).value)>=0; });
+  var b=MW_B.every(function(it,k){ return it.ok.indexOf($("mwb"+k).value)>=0; });
+  if(a&&b) markDone(4);
+}
+
+/* ================= TAB 6: PUNCTUATION ================= */
+var T5 = [
+  {q:"Which sentence is punctuated correctly?",
+   o:[
+    {t:"Autoplay saves viewers a click, however, it also costs them an hour.", fb:"Comma splice. Both sides are complete sentences, and a comma can't join them. “However” is not a joining word."},
+    {t:"Autoplay saves viewers a click; however, it also costs them an hour.", ok:true, fb:"Correct. Pattern 1: the semicolon joins the two sentences, and the comma after “however” sets it off."},
+    {t:"Autoplay saves viewers a click however, it also costs them an hour.", fb:"Run-on. Nothing marks where the first sentence ends, so “however” seems to belong to the first sentence."}
+   ]},
+  {q:"Which sentence is punctuated correctly?",
+   o:[
+    {t:"The museum however, refused to change its policy.", fb:"When “however” interrupts a single clause, it needs a comma on <i>both</i> sides. One comma is missing."},
+    {t:"The museum; however, refused to change its policy.", fb:"A semicolon needs a complete sentence on both sides. “The museum” is not a sentence."},
+    {t:"The museum, however, refused to change its policy.", ok:true, fb:"Correct. Pattern 3: “however” sits inside one clause, with commas on both sides. The subject stays up front."}
+   ]},
+  {q:"Which sentence is punctuated correctly?",
+   o:[
+    {t:"No one stopped the next episode; therefore, the evening disappeared.", ok:true, fb:"Correct. Pattern 1 works for every conjunctive adverb, not just “however.”"},
+    {t:"No one stopped the next episode, therefore, the evening disappeared.", fb:"Comma splice. “Therefore” follows the same rule as “however”: it can't join two sentences with only a comma."},
+    {t:"No one stopped the next episode; therefore the evening, disappeared.", fb:"The semicolon is right, but the comma has drifted. It belongs right after “therefore,” not between the subject and its verb."}
+   ]},
+  {q:"Which word fits the blank?  “_____ the uniform policy saves families money, it does not stop students from comparing phones.”",
+   o:[
+    {t:"However,", fb:"“However” can't make one clause depend on another, so you'd have two sentences glued with a comma. You need a subordinating word here."},
+    {t:"Although", ok:true, fb:"Correct. “Although” makes the first clause depend on the second, so one comma is enough. Students often reach for “however” when they mean “although.”"},
+    {t:"Moreover,", fb:"Wrong relationship and wrong grammar. The two halves push against each other, so this calls for a turn, not a sideways move, and “moreover” can't join clauses with a comma either."}
+   ]},
+  {q:"Which version is punctuated correctly?",
+   o:[
+    {t:"Every member receives the same grade, consequently the grade cannot show who did the work.", fb:"Comma splice. Two complete sentences, joined only by a comma."},
+    {t:"Every member receives the same grade. Consequently the grade, cannot show who did the work.", fb:"The period is right, but the comma belongs after “Consequently,” not between “the grade” and its verb."},
+    {t:"Every member receives the same grade. Consequently, the grade cannot show who did the work.", ok:true, fb:"Correct. Pattern 2: a new sentence, with a comma after the opening transition."}
+   ]},
+  {q:"Which version makes the meaning clear?",
+   o:[
+    {t:"Publishers limit e-book loans as a result, libraries must buy popular titles again.", fb:"With no mark before “as a result,” a reader first takes the phrase as part of the first sentence (“limit loans as a result”) and then has to backtrack."},
+    {t:"Publishers limit e-book loans; as a result, libraries must buy popular titles again.", ok:true, fb:"Correct. The semicolon marks exactly where the first sentence ends, so “as a result” clearly points forward. Transitional phrases follow the same rules as single words."},
+    {t:"Publishers limit e-book loans, as a result, libraries must buy popular titles again.", fb:"Comma splice. A phrase like “as a result” follows the same rule as “however.”"}
+   ]}
+];
+function t5(){
+  var h="", done=0;
+  T5.forEach(function(it,i){
+    h+='<div class="card"><div class="card-h">Item '+(i+1)+'</div><div class="qprompt">'+it.q+'</div><div class="opts" id="t5o'+i+'"></div><div class="fb" id="t5f'+i+'"></div></div>';
+  });
+  $("t5items").innerHTML=h;
+  T5.forEach(function(it,i){
+    mcq($("t5o"+i),$("t5f"+i),it.o,function(){ done++; if(done===T5.length) markDone(5); });
+  });
+}
+
+/* ================= TAB 6: METHODS ================= */
+var M_OPTS = [
+  "tracing a chain of causes and their results",
+  "contrasting two things to show how they differ",
+  "granting an opposing point before answering it",
+  "clarifying what a key term means and does not mean",
+  "piling up specific instances of a general pattern"
+];
+var T6 = [
+  {p:"When a city widens a highway to fix traffic, the relief rarely lasts. For a few months the new lanes make driving faster; consequently, people who used to take the train, travel at other hours, or stay home begin to drive. Within a few years the road carries as many cars as it can hold, and traffic is as slow as it was before, only now with more cars stuck in it.",
+   a:0, fb:[
+    "Yes. “Consequently” and “Within a few years” mark a chain: wider road, faster driving, more drivers, slow traffic again. Each step causes the next.",
+    "The paragraph does compare the road before and after, but its point is how one change produces the next. Look at what “consequently” connects.",
+    "No opposing view is granted here. There's no “admittedly” or “granted” anywhere in the paragraph.",
+    "No term is being defined. Ask what “consequently” connects.",
+    "There is only one case here, a single highway followed over time. Exemplification would give several different cases."]},
+  {p:"A paper map and a navigation app will both get a driver to the same address, but they teach different things. The map makes the driver build a picture of the whole city: which roads run north, which neighborhoods sit beside the river. The app, conversely, shows only the next turn. A driver who reads the map arrives knowing the city; a driver who follows the app arrives knowing only that she has arrived.",
+   a:1, fb:[
+    "Using the app does cause something, but the paragraph is built on “The map… The app, conversely…” It sets two things side by side.",
+    "Yes. “Both… but” sets up the pair, and “conversely” turns from one to the other. The last sentence puts the two drivers side by side.",
+    "Neither side is an opponent's argument being answered. They are two tools being compared.",
+    "The paragraph describes what each tool does, but it isn't explaining what a word means.",
+    "There are only two items, and the point comes from the difference between them, not from a pattern across many cases."]},
+  {p:"Admittedly, a school that bans phones will hear from parents who want to reach their children during the day, and that worry deserves a serious answer. Nevertheless, school offices reached students in emergencies for decades before phones fit in pockets, and they can still do so with a single call. What a ban removes is not a lifeline but a distraction that interrupts every lesson.",
+   a:2, fb:[
+    "There's some cause-and-effect logic in the last sentence, but the paragraph's shape is: grant the worry, then answer it. “Admittedly” and “nevertheless” are the signals.",
+    "The paragraph does set two views against each other, but one of them belongs to an opponent and is answered. That makes it a concession, not a neutral comparison.",
+    "Yes. “Admittedly” grants the parents' point, and “nevertheless” turns to answer it. Concede, then refute.",
+    "“Lifeline” and “distraction” are labels, but the paragraph isn't defining them. It's answering an objection.",
+    "There's one example (the school office), and it's used to answer the objection, not as one of a series."]},
+  {p:"A free app is not an app that costs nothing. It is an app that charges in a currency other than money: the user's attention, data, and time. In other words, the price has not disappeared; it has moved somewhere the user is less likely to look.",
+   a:3, fb:[
+    "The paragraph does say where the price went, but it's built around “is not… It is…”. It pins down what “free” really means.",
+    "There is a contrast between money and attention, but it serves a bigger job: redefining one word.",
+    "No opponent's point is granted here.",
+    "Yes. “A free app is not… It is…” sets the boundaries of the term, and “In other words” restates the new meaning.",
+    "Attention, data and time are listed, but they are parts of one definition, not separate cases."]},
+  {p:"Small design choices steer what people do, often without their noticing. A cafeteria that puts fruit beside the register sells more fruit than one that hides it at the back. A sign-up form that comes with the marketing box already checked collects subscribers who never chose to subscribe. Even the order of dishes on a menu shapes what diners order.",
+   a:4, fb:[
+    "Each example shows a cause and a result, but the paragraph's shape is a list of different cases that all fit one pattern.",
+    "The cases aren't set against each other. They all point the same way.",
+    "No opposing view appears.",
+    "“Design choices” isn't being defined. It's being illustrated.",
+    "Yes. A cafeteria, a sign-up form, a menu: three separate cases, all supporting the opening generalization."]}
+];
+function t6(){
+  var h="", done=0;
+  T6.forEach(function(it,i){
+    h+='<div class="card"><div class="card-h">Passage '+(i+1)+'</div><div class="passage">'+it.p+'</div>'+
+       '<div class="qprompt">The paragraph primarily develops its point by…</div><div class="opts" id="t6o'+i+'"></div><div class="fb" id="t6f'+i+'"></div></div>';
+  });
+  $("t6items").innerHTML=h;
+  T6.forEach(function(it,i){
+    var opts=M_OPTS.map(function(t,j){ return {t:t, ok:j===it.a, fb:it.fb[j]}; });
+    mcq($("t6o"+i),$("t6f"+i),opts,function(){ done++; if(done===T6.length) markDone(6); });
+  });
+}
+
+/* ================= TAB 7: FIX IT ================= */
+var FX_CLAIM="A four-day school week would hurt the students who most need school.";
+var FX_EV="For many children, school is where they eat a reliable lunch and where an adult notices when something is wrong.";
+function fxRender(){
+  var parts=[FX_CLAIM, FX_EV], empty=0;
+  ["m","c","i"].forEach(function(k){
+    var v=(st.fx[k]||"").trim();
+    if(v) parts.push(esc(v)); else { parts.push('<span class="empty">['+({m:"Mechanism",c:"Consequence",i:"Implication"})[k]+']</span>'); empty++; }
+  });
+  $("fxprev").innerHTML=parts.join(" ");
+  if(empty===0) markDone(7);
+}
+function t7(){
+  ["m","c","i"].forEach(function(k){
+    var ta=$("fx"+k); ta.value=st.fx[k]||"";
+    ta.oninput=function(){ st.fx[k]=ta.value; save(); fxRender(); };
+  });
+  $("fxcopy").onclick=function(){
+    var txt=[FX_CLAIM,FX_EV,st.fx.m,st.fx.c,st.fx.i].map(function(s){return (s||"").trim();}).filter(Boolean).join(" ");
+    var done=function(){ $("fxmsg").textContent="Copied."; setTimeout(function(){ $("fxmsg").textContent=""; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt); done(); }); }
+    else { fallbackCopy(txt); done(); }
+  };
+  fxRender();
+}
+function fallbackCopy(t){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(a); }
+
+/* ================= TAB 8: MAP YOUR OWN ================= */
+var FAM = {
+  down:["as a result","in the end","therefore","consequently","ultimately","accordingly","thus","hence"],
+  turn:["on the other hand","in contrast","nevertheless","nonetheless","conversely","however","instead","admittedly"],
+  side:["in addition","furthermore","additionally","moreover","similarly","likewise","also"],
+  ex:["for example","for instance"]
+};
+var FAMNAME={down:"↓ Down",turn:"↻ Turn",side:"→ Sideways",ex:"↑ Example"};
+function t8(){
+  $("mapin").value=st.map||"";
+  $("mapin").oninput=function(){ st.map=$("mapin").value; save(); };
+  $("mapgo").onclick=runMap;
+  if(st.map) runMap();
+}
+function runMap(){
+  var text=($("mapin").value||"").trim();
+  if(!text){ $("mapcard").classList.add("hidden"); return; }
+  var all=[];
+  Object.keys(FAM).forEach(function(f){ FAM[f].forEach(function(w){ all.push({w:w,f:f}); }); });
+  all.sort(function(a,b){ return b.w.length-a.w.length; });
+  var re=new RegExp("\\b("+all.map(function(x){return x.w.replace(/ /g,"\\s+");}).join("|")+")\\b","gi");
+  function famOf(m){ var low=m.toLowerCase().replace(/\s+/g," "); for(var i=0;i<all.length;i++) if(all[i].w===low) return all[i].f; return null; }
+  // split into sentences
+  var sents=text.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g)||[text];
+  var counts={down:0,turn:0,side:0,ex:0}, out="", qs=[];
+  sents.forEach(function(s,si){
+    var html="", last=0, m;
+    re.lastIndex=0;
+    while((m=re.exec(s))){
+      var f=famOf(m[0]); if(!f) continue;
+      counts[f]++;
+      html+=esc(s.slice(last,m.index))+'<span class="w w-'+f+'" title="'+FAMNAME[f]+'">'+esc(m[0])+'</span>';
+      last=m.index+m[0].length;
+      if(f==="side"){
+        qs.push({word:m[0], n:si+1, before: si>0 ? sents[si-1].trim() : null});
+      }
+    }
+    html+=esc(s.slice(last));
+    out+=html;
+  });
+  $("mapout").innerHTML=out;
+  $("mapcounts").innerHTML=
+    '<span class="w-down">↓ Down: '+counts.down+'</span>'+
+    '<span class="w-turn">↻ Turn: '+counts.turn+'</span>'+
+    '<span class="w-side">→ Sideways: '+counts.side+'</span>'+
+    '<span class="w-ex">↑ Example: '+counts.ex+'</span>';
+  var qh="";
+  if(qs.length){
+    qh+='<div class="card-h" style="margin-top:.6rem">Check each sideways word</div>';
+    qs.forEach(function(q){
+      qh+='<div class="qi"><b>“'+esc(q.word)+'” in sentence '+q.n+'.</b> '+
+        (q.before ? 'The sentence just before it:<div class="before">'+esc(q.before)+'</div>Had your line reached its Consequence or Implication by this point? Or is this sideways word joining two pieces of evidence that the next sentence explains together? If neither, it’s a dead end.'
+                  : 'It opens the paragraph. If the paragraph before it finished its line, this is a fair move.')+
+        '</div>';
+    });
+  } else if(counts.down===0){
+    qh='<div class="note">No sideways words, but no down words either. Read your commentary sentences: does each one say what follows from the sentence before it?</div>';
+  } else {
+    qh='<div class="note">No sideways words. Check that each down word names a real result of the sentence before it, not just a restatement.</div>';
+  }
+  $("mapq").innerHTML=qh;
+  $("mapcard").classList.remove("hidden");
+}
+
+/* ---------------- boot ---------------- */
+t1(); t3(); t4(); t5mw(); t5(); t6(); t7(); t8();
+var startTab=0; try{ var s=+localStorage.getItem(KEY+"-tab"); if(s>=0&&s<TABS.length) startTab=s; }catch(e){}
+show(startTab);
+</script>
+</body>
+</html>
