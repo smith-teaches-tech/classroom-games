@@ -103,6 +103,7 @@ mark{background:var(--side-l);color:var(--side);font-weight:700;padding:0 .18rem
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.6rem 0 1.2rem}
 .rule{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem;border-top:4px solid var(--down)}
 .rule.no{border-top-color:var(--side)}
+.rules.five{grid-template-columns:repeat(5,1fr)}
 .rule h4{font-size:.95rem;margin-bottom:.35rem}
 .rule p{font-size:.9rem;color:#333}
 /* sort items */
@@ -155,9 +156,9 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .qlist{margin-top:1rem}
 .qlist .qi{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--side);border-radius:6px;padding:.8rem 1rem;margin-bottom:.7rem;font-size:.93rem}
 .qlist .qi .before{color:#333;font-style:italic;margin:.3rem 0}
-select.slotsel{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;border:1.5px dashed #64748b;border-radius:5px;padding:.15rem .3rem;background:#fff;color:var(--ink);cursor:pointer}
-select.slotsel.right{border:2px solid var(--ok);background:var(--ok-l)}
-select.slotsel.wrong{border:2px solid #c2410c;background:#fff7ed}
+input.slotsel,select.slotsel{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;border:1.5px dashed #64748b;border-radius:5px;padding:.15rem .3rem;background:#fff;color:var(--ink);cursor:pointer}
+input.slotsel.right,select.slotsel.right{border:2px solid var(--ok);background:var(--ok-l)}
+input.slotsel.wrong,select.slotsel.wrong{border:2px solid #c2410c;background:#fff7ed}
 .mwfb{margin-top:.6rem;font-size:.92rem;padding:.6rem .9rem;border-radius:6px;background:#fff7ed;border-left:4px solid #c2410c}
 .mwfb.good{background:var(--ok-l);border-left-color:var(--ok)}
 .note{font-size:.88rem;color:var(--ink-light);margin-top:.6rem}
@@ -167,7 +168,7 @@ a{color:var(--c)}
   header::after{display:none}
   nav{padding:0 .5rem}
   nav button{padding:.7rem .55rem;font-size:.68rem}
-  .rules,.legend,.pat{grid-template-columns:1fr}
+  .rules,.rules.five,.legend,.pat{grid-template-columns:1fr}
   .node{min-width:0}
 }
 </style>
@@ -180,12 +181,81 @@ a{color:var(--c)}
 <nav id="nav"></nav>
 <main>
 
+<!-- ============ 0 THE GOAL ============ -->
+<section class="panel" id="p-goal">
+  <div class="intro">
+    <h2>The Goal: A Line That Goes Deep</h2>
+    <p>This is where your body paragraphs are headed. You won't write one like this today. For now, notice its <b>shape</b>: one claim, pushed down one level at a time until it reaches something that matters.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h">A paragraph that goes down</div>
+    <div class="para">
+      <span class="lab l-claim">Claim</span>Every high school student should learn to cook before graduating.
+      <span class="lab l-ev">Evidence</span>Many students leave home within a year or two of graduation, and some have never made a full meal without a parent's help.
+      <span class="lab l-m">Mechanism</span>This matters <span class="w w-down">because</span> a person who cannot cook has only two choices when hungry: pay someone else to cook, or eat whatever comes ready-made.
+      <span class="lab l-c">Consequence</span><span class="w w-down">As a result,</span> the first habits young adults form on their own are often expensive and unhealthy, and habits formed early are hard to break.
+      <span class="lab l-i">Implication</span><span class="w w-down">Ultimately,</span> a school that teaches students to solve equations but not to feed themselves has prepared them for its exams more carefully than for the life that begins after graduation.
+    </div>
+  </div>
+
+  <div class="rules five">
+    <div class="rule" style="border-top-color:#9ca3af"><h4>Claim</h4><p>What you are arguing.</p></div>
+    <div class="rule" style="border-top-color:#eab308"><h4>Evidence</h4><p>What shows it is true.</p></div>
+    <div class="rule" style="border-top-color:var(--m)"><h4>Mechanism</h4><p>Why the evidence proves the claim. In the Volupides case you called this the warrant.</p></div>
+    <div class="rule" style="border-top-color:var(--c)"><h4>Consequence</h4><p>If that's true, what follows?</p></div>
+    <div class="rule" style="border-top-color:var(--i)"><h4>Implication</h4><p>Why it matters beyond this one case.</p></div>
+  </div>
+
+  <h3>Same claim, different shape</h3>
+  <div class="card">
+    <div class="card-h">A paragraph that goes sideways</div>
+    <div class="para">
+      Every high school student should learn to cook before graduating. Cooking is a useful life skill. <span class="w w-side">Moreover,</span> it saves money. <span class="w w-side">Additionally,</span> home-cooked food is healthier. <span class="w w-side">Furthermore,</span> cooking with friends is fun. For all these reasons, schools should teach cooking.
+    </div>
+  </div>
+  <div class="card">
+    <div class="rails">
+      <div class="rail">
+        <div class="card-h">Sideways: a list</div>
+        <div class="row" style="flex-wrap:wrap">
+          <div class="node sidebox" style="min-width:0"><b>Reason</b>life skill</div><span class="sidearrow">→</span>
+          <div class="node sidebox" style="min-width:0"><b>Reason</b>saves money</div><span class="sidearrow">→</span>
+          <div class="node sidebox" style="min-width:0"><b>Reason</b>healthier</div><span class="sidearrow">→</span>
+          <div class="node sidebox" style="min-width:0"><b>Reason</b>fun</div>
+        </div>
+        <p class="note">Four reasons. None of them explained.</p>
+      </div>
+      <div class="rail">
+        <div class="card-h">Down: a line</div>
+        <div class="node claim"><b>Claim</b>learn to cook</div>
+        <div class="arrow">↓</div><div class="node ev"><b>Evidence</b>leave home unable to cook</div>
+        <div class="arrow">↓ <small class="w w-down">because</small></div><div class="node m"><b>Mechanism</b>pay someone or eat ready-made</div>
+        <div class="arrow">↓ <small class="w w-down">As a result</small></div><div class="node c"><b>Consequence</b>costly habits that stick</div>
+        <div class="arrow">↓ <small class="w w-down">Ultimately</small></div><div class="node i"><b>Implication</b>school prepares for exams, not life</div>
+        <p class="note">One reason, followed all the way down.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <div class="card-h">Discuss</div>
+    <p>The sideways paragraph gives four reasons. The deep paragraph gives one. Which is more convincing, and why? Look at the transition words in each: what does every word in the sideways paragraph announce?</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h">You've already done both</div>
+    <p>In the Volupides case, your paragraphs listed their clues with words like <span class="w w-side">First</span>, <span class="w w-side">Additionally</span>, <span class="w w-side">Moreover</span>, <span class="w w-side">Furthermore</span> and <span class="w w-side">Finally</span>. That was sideways, and it was the right choice, because every clue proved the same thing. Across the whole warrant, though, every paragraph after the first started from the previous paragraph's finding (“If Arthur did not fall…”). That was a line going down.</p>
+    <p style="margin-top:.6rem">So sideways words are not wrong. They have a specific job. The rest of this lab is about the moment a sideways word lands in the middle of a line that was going down, and how the right transition keeps pushing instead.</p>
+  </div>
+</section>
+
 <!-- ============ 1 THE DEAD END ============ -->
-<section class="panel" id="p0">
+<section class="panel" id="p-dead">
   <div class="intro">
     <h2>The Dead End</h2>
     <p>Every transition word makes a promise about how the next sentence connects to the one before it. <b>Therefore</b> promises the next sentence follows from the last one. <b>However</b> promises it pushes against the last one. <b>Moreover</b> promises one more thing at the same level.</p>
-    <p>In Commentary Workshop you learned that commentary moves <b>down</b>: Mechanism, then Consequence, then Implication. A line of reasoning has to reach the bottom before it is finished.</p>
+    <p>On the first tab you saw where a full line of reasoning is headed: Claim, Evidence, then Mechanism, Consequence and Implication, each one a level deeper. Transitions are the words that push a line down a level, or walk away from it.</p>
     <p class="q">Read the paragraph below. Click the first sentence where the paragraph stops going down.</p>
   </div>
 
@@ -244,7 +314,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 2 WHEN SIDEWAYS WORKS ============ -->
-<section class="panel" id="p1">
+<section class="panel" id="p-side">
   <div class="intro">
     <h2>When Sideways Works</h2>
     <p>“Moreover,” “furthermore,” “additionally” and “in addition” are not banned words. They announce another item <b>at the same level</b> as the last one. That is a legitimate move in two places, and a dead end in one.</p>
@@ -319,7 +389,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 3 DEAD END OR FAIR MOVE ============ -->
-<section class="panel" id="p2">
+<section class="panel" id="p-sort">
   <div class="intro">
     <h2>Dead End or Fair Move?</h2>
     <p>Each paragraph has one sideways word, highlighted. Decide whether that word abandons an unfinished line (<b>dead end</b>) or joins two things at the same level (<b>fair move</b>).</p>
@@ -333,7 +403,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 4 DOWN TURN SIDEWAYS ============ -->
-<section class="panel" id="p3">
+<section class="panel" id="p-words">
   <div class="intro">
     <h2>Down, Turn, Sideways</h2>
     <p>Words like these are called <b>conjunctive adverbs</b>: adverbs that connect one complete sentence to another. (Phrases such as “as a result” do the same job.) Each one names a relationship. Sort them by the move they make.</p>
@@ -355,7 +425,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 5 MISSING & WRONG ============ -->
-<section class="panel" id="p4mw">
+<section class="panel" id="p-mw">
   <div class="intro">
     <h2>Missing &amp; Wrong</h2>
     <p>Two ways to lose a reader. <b>No transitions:</b> every sentence may be true, but the reader has to guess how they connect. <b>Wrong transitions:</b> the word promises one relationship and the sentence delivers another.</p>
@@ -383,8 +453,28 @@ a{color:var(--c)}
   </div>
 </section>
 
+<!-- ============ REAL TEXT: MACHIAVELLI ============ -->
+<section class="panel" id="p-mac">
+  <div class="intro">
+    <h2>Real Text: Machiavelli</h2>
+    <p>In Sentence Chains you rebuilt Machiavelli's chapter on generosity, which ends by pointing to “one of the vices.” This is the chapter that comes next: whether it is better for a prince to be loved or feared. It's in an older public-domain translation, so some of the wording will look different from your handout.</p>
+    <p>Machiavelli's argument turns on its transitions. Six have been removed. Type a word that names the relationship. Any word that fits counts, and after you check you'll see the word Machiavelli's translator used.</p>
+  </div>
+  <div class="card">
+    <div class="card-h">The Prince, Chapter XVII (1513), translated by W. K. Marriott (1908)</div>
+    <div class="passage" id="macText" style="font-family:'DM Sans',sans-serif;font-size:1.02rem;line-height:2.2"></div>
+    <p class="note"><b>Words to know:</b> clement = merciful · Cesare Borgia = an Italian ruler · the Romagna = a region of Italy he conquered · Pistoia = a town the Florentines let tear itself apart · reproach = blame · wont to = likely to · whilst = while · dispensed with = given up · patrimony = inheritance · pretexts = excuses · wanting = lacking · lapse = run out. “[…]” marks where text was cut.</p>
+    <div class="checkbar"><button class="btn primary" id="macCheck">Check work</button><span class="score" id="macScore"></span></div>
+    <div id="macFb"></div>
+  </div>
+  <div class="card hidden" id="macAfter">
+    <div class="card-h">What the transitions show</div>
+    <p>Four of the six are <b>turns</b>. Machiavelli builds his argument by granting a point and then pushing against it: a prince should want to seem merciful, <i>nevertheless</i>… One is a <b>down</b> move: <i>therefore</i> carries the Borgia example to a conclusion about all princes. And one is <b>sideways</b>: <i>besides</i> arrives only after the first reason for leaving property alone is finished, and adds a second reason at the same level. That's a fair move, not a dead end.</p>
+  </div>
+</section>
+
 <!-- ============ 6 PUNCTUATE IT ============ -->
-<section class="panel" id="p4">
+<section class="panel" id="p-punct">
   <div class="intro">
     <h2>Punctuate It</h2>
     <p>A conjunctive adverb is not a joining word. It cannot hold two complete sentences together by itself, the way “and,” “but” or “so” can. That one fact explains all three patterns below. (For the full rules on semicolons, see <a href="../punctuation-lab/" style="color:#93c5fd">Punctuation Lab</a>.)</p>
@@ -399,7 +489,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 6 NAME THE METHOD ============ -->
-<section class="panel" id="p5">
+<section class="panel" id="p-method">
   <div class="intro">
     <h2>Name the Method</h2>
     <p>The AP exam calls these <b>methods of development</b>: cause and effect, comparison and contrast, concession and refutation, definition, and exemplification. Writers rarely announce the method they're using, but the transitions give it away.</p>
@@ -409,7 +499,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 7 FIX THE DEAD END ============ -->
-<section class="panel" id="p6">
+<section class="panel" id="p-fix">
   <div class="intro">
     <h2>Fix the Dead End</h2>
     <p>This paragraph stops at its Evidence, then wanders sideways. Delete the sideways sentence, then write the three missing steps. Each sentence should answer the one before it.</p>
@@ -424,17 +514,17 @@ a{color:var(--c)}
   </div>
   <div class="card">
     <div class="slot">
-      <label>Mechanism: why does losing a school day hurt these students in particular?</label>
+      <label>Mechanism (why it proves the claim): how does losing a school day hurt these students in particular?</label>
       <div class="hint">Try: “This matters because…” · “For these children, school is…”</div>
       <textarea id="fxm"></textarea>
     </div>
     <div class="slot">
-      <label>Consequence: if that's true, what happens on the fifth day?</label>
+      <label>Consequence (what follows): if that's true, what happens on the fifth day?</label>
       <div class="hint">Try: “As a result,…” · “Consequently,…” · “Therefore,…”</div>
       <textarea id="fxc"></textarea>
     </div>
     <div class="slot">
-      <label>Implication: why does this matter beyond these students?</label>
+      <label>Implication (why it matters): why does this matter beyond these students?</label>
       <div class="hint">Try: “Ultimately,…” · “In the end,…”</div>
       <textarea id="fxi"></textarea>
     </div>
@@ -448,7 +538,7 @@ a{color:var(--c)}
 </section>
 
 <!-- ============ 8 MAP YOUR OWN ============ -->
-<section class="panel" id="p7">
+<section class="panel" id="p-map">
   <div class="intro">
     <h2>Map Your Own</h2>
     <p>Paste a body paragraph from your revised essay. The map colors every transition by the move it makes. It cannot judge your reasoning; you do that. For every sideways word, it shows you the sentence that came just before so you can decide whether the line was finished.</p>
@@ -473,7 +563,7 @@ a{color:var(--c)}
    Fix the Dead End / Map Your Own text persist in
    localStorage under KEY.
    ====================================================== */
-var KEY = "transitions-lab-v1";
+var KEY = "transitions-lab-v2";
 var st = {done:{}, fx:{m:"",c:"",i:""}, map:""};
 try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); for(var k in o) st[k]=o[k]; } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
@@ -481,11 +571,16 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 /* ---------------- tabs ---------------- */
-var TABS = ["The Dead End","When Sideways Works","Dead End or Fair Move?","Down, Turn, Sideways","Missing & Wrong","Punctuate It","Name the Method","Fix the Dead End","Map Your Own"];
+var TABS = [
+  {k:"goal",n:"The Goal"},{k:"dead",n:"The Dead End"},{k:"side",n:"When Sideways Works"},
+  {k:"sort",n:"Dead End or Fair Move?"},{k:"words",n:"Down, Turn, Sideways"},{k:"mw",n:"Missing & Wrong"},
+  {k:"mac",n:"Real Text: Machiavelli"},{k:"punct",n:"Punctuate It"},{k:"method",n:"Name the Method"},
+  {k:"fix",n:"Fix the Dead End"},{k:"map",n:"Map Your Own"}
+];
 function renderNav(active){
   var h="";
   TABS.forEach(function(n,i){
-    h+='<button data-t="'+i+'" class="'+(i===active?'active':'')+'">'+(i+1)+'. '+n+(st.done[i]?'<span class="tick">✓</span>':'')+'</button>';
+    h+='<button data-t="'+i+'" class="'+(i===active?'active':'')+'">'+(i+1)+'. '+esc(n.n)+(st.done[n.k]?'<span class="tick">✓</span>':'')+'</button>';
   });
   $("nav").innerHTML=h;
   [].forEach.call($("nav").querySelectorAll("button"),function(b){
@@ -495,10 +590,10 @@ function renderNav(active){
 var cur=0;
 function show(i){
   cur=i;
-  [].forEach.call(document.querySelectorAll(".panel"),function(p,j){ p.classList.toggle("active",j===i); });
+  [].forEach.call(document.querySelectorAll(".panel"),function(p){ p.classList.toggle("active",p.id==="p-"+TABS[i].k); });
   renderNav(i);
   try{ localStorage.setItem(KEY+"-tab", i); }catch(e){}
-  if(i===1) markDone(1); // reading-only tab: ticked once opened
+  if(TABS[i].k==="goal"||TABS[i].k==="side") markDone(TABS[i].k); // reading tabs: ticked once opened
   window.scrollTo(0,0);
 }
 function markDone(i){ if(!st.done[i]){ st.done[i]=true; save(); renderNav(cur); } }
@@ -568,7 +663,7 @@ function t1(){
      fb:"This is one more example of what the Evidence sentence already showed. It goes back <i>up</i> to the Evidence level instead of down to what the evidence means."},
     {t:"In other words, the grade belongs to the group and not to each student.",
      fb:"This repeats the Mechanism in new words. The line stays in the same spot; it doesn't move down."}
-  ], function(){ $("t1fixed").classList.remove("hidden"); markDone(0); });
+  ], function(){ $("t1fixed").classList.remove("hidden"); markDone("dead"); });
 }
 
 /* ================= TAB 3: DEAD END OR FAIR MOVE ================= */
@@ -623,7 +718,7 @@ function t3(){
       else { v.innerHTML="Not this one. Find where the line was when the sideways word appeared, then check whether any later sentence picks it back up."; v.classList.add("show"); }
     });
     $("t3score").textContent=n+" of "+T3.length+" correct"+(n===T3.length?". Every one.":". Change your answers on the orange ones and check again.");
-    if(n===T3.length) markDone(2);
+    if(n===T3.length) markDone("sort");
   };
 }
 
@@ -661,7 +756,7 @@ function t4(){
       $("t4r"+i).classList.toggle("wrong",!ok);
     });
     $("t4score").textContent=n+" of "+T4.length+" correct"+(n===T4.length?".":". Fix the orange ones and check again.");
-    if(n===T4.length){ $("t4after").classList.remove("hidden"); markDone(3); }
+    if(n===T4.length){ $("t4after").classList.remove("hidden"); markDone("words"); }
   };
 }
 
@@ -742,7 +837,71 @@ function t5mw(){
 function mwDone(){
   var a=MW_A.slots.every(function(s,k){ return s.ok.indexOf($("mwa"+k).value)>=0; });
   var b=MW_B.every(function(it,k){ return it.ok.indexOf($("mwb"+k).value)>=0; });
-  if(a&&b) markDone(4);
+  if(a&&b) markDone("mw");
+}
+
+/* ================= REAL TEXT: MACHIAVELLI =================
+   Source: Project Gutenberg #1232, The Prince, tr. W. K. Marriott (1908),
+   Chapter XVII, copied verbatim (footnote markers removed). Each gap
+   replaces exactly one word or phrase; every accepted answer was read
+   back in its sentence. */
+var MAC = [
+  "Coming now to the other qualities mentioned above, I say that every prince ought to desire to be considered clement and not cruel. ",
+  {orig:"Nevertheless", ok:["nevertheless","however","nonetheless","still","yet","but"], fam:"turn",
+   why:"a turn. A prince should want to seem merciful, but he must not misuse mercy: the second sentence pushes against the first."},
+  " he ought to take care not to misuse this clemency. Cesare Borgia was considered cruel; ",
+  {orig:"notwithstanding", ok:["notwithstanding","nevertheless","nonetheless","however","still","yet"], fam:"turn",
+   why:"a turn. Borgia was called cruel, and <i>in spite of that</i> his cruelty brought peace."},
+  ", his cruelty reconciled the Romagna, unified it, and restored it to peace and loyalty. And if this be rightly considered, he will be seen to have been much more merciful than the Florentine people, who, to avoid a reputation for cruelty, permitted Pistoia to be destroyed. ",
+  {orig:"Therefore", ok:["therefore","thus","hence","consequently","so","accordingly"], fam:"down",
+   why:"down. The Borgia and Pistoia examples lead to a conclusion about every prince: it follows from them."},
+  " a prince, so long as he keeps his subjects united and loyal, ought not to mind the reproach of cruelty; because with a few examples he will be more merciful than those who, through too much mercy, allow disorders to arise, from which follow murders or robberies; for these are wont to injure the whole people, whilst those executions which originate with a prince offend the individual only.<br><br>[…] Upon this a question arises: whether it be better to be loved than feared or feared than loved? It may be answered that one should wish to be both, but, because it is difficult to unite them in one person, it is much safer to be feared than loved, when, of the two, either must be dispensed with. […]<br><br>",
+  {orig:"Nevertheless", ok:["nevertheless","however","nonetheless","still","yet","but"], fam:"turn",
+   why:"a turn. He has just argued that fear is safer, and now he limits that claim: fear, yes, but not hatred."},
+  " a prince ought to inspire fear in such a way that, if he does not win love, he avoids hatred; because he can endure very well being feared whilst he is not hated, which will always be as long as he abstains from the property of his citizens and subjects and from their women. But when it is necessary for him to proceed against the life of someone, he must do it on proper justification and for manifest cause, but above all things he must keep his hands off the property of others, because men more quickly forget the death of their father than the loss of their patrimony. ",
+  {orig:"Besides", ok:["besides","moreover","furthermore","additionally","also","in addition","what is more","what's more"], fam:"side",
+   why:"sideways, and a fair move. The first reason to leave property alone is finished (people forget a death sooner than a lost inheritance). This adds a <i>second</i> reason at the same level."},
+  ", pretexts for taking away the property are never wanting; for he who has once begun to live by robbery will always find pretexts for seizing what belongs to others; but reasons for taking life, ",
+  {orig:"on the contrary", ok:["on the contrary","however","by contrast","in contrast","on the other hand","conversely"], fam:"turn",
+   why:"a turn. Excuses for taking property are easy to find; excuses for taking life are the opposite."},
+  ", are more difficult to find and sooner lapse."
+];
+var FAMWORD={down:"down",turn:"turn",side:"sideways",ex:"example"};
+function famOfWord(w){
+  w=w.toLowerCase().replace(/\s+/g," ").trim();
+  var extra={notwithstanding:"turn",nonetheless:"turn",still:"turn",yet:"turn",but:"turn","by contrast":"turn","on the contrary":"turn",
+             so:"down",accordingly:"down",besides:"side","what is more":"side","what's more":"side"};
+  if(extra[w]) return extra[w];
+  for(var f in FAM) if(FAM[f].indexOf(w)>=0) return f;
+  return null;
+}
+function tMac(){
+  var h="", n=0;
+  MAC.forEach(function(seg){
+    if(typeof seg==="string") h+=seg;
+    else { h+='<input class="slotsel" id="mac'+n+'" style="width:9.5rem;font-weight:700" autocomplete="off" spellcheck="false" aria-label="Missing transition '+(n+1)+'" placeholder="('+(n+1)+')">'; n++; }
+  });
+  $("macText").innerHTML=h;
+  var gaps=MAC.filter(function(x){ return typeof x!=="string"; });
+  gaps.forEach(function(g,k){ $("mac"+k).oninput=function(){ this.classList.remove("right","wrong"); $("macFb").innerHTML=""; $("macScore").textContent=""; }; });
+  $("macCheck").onclick=function(){
+    var right=0, fb="";
+    gaps.forEach(function(g,k){
+      var el=$("mac"+k), v=el.value.toLowerCase().replace(/[,.;:]+$/,"").replace(/\s+/g," ").trim();
+      var ok=g.ok.indexOf(v)>=0; if(ok) right++;
+      el.classList.toggle("right",ok); el.classList.toggle("wrong",!ok);
+      if(ok){
+        fb+='<div class="mwfb good"><b>Gap '+(k+1)+':</b> “'+esc(el.value.trim())+'” works. Machiavelli’s translator wrote “'+g.orig+'”: '+g.why+'</div>';
+      } else {
+        var f=v?famOfWord(v):null;
+        var lead = !v ? "Empty." : (f===g.fam ? "“"+esc(el.value.trim())+"” is the right kind of word (a "+FAMWORD[f]+"), but it doesn’t fit this sentence. Try another "+FAMWORD[f]+" word." : f ? "“"+esc(el.value.trim())+"” is a "+FAMWORD[f]+" word, but this seam is something else." :"“"+esc(el.value.trim())+"” isn’t a transition this lab knows. Try one from Down, Turn, Sideways.");
+        fb+='<div class="mwfb"><b>Gap '+(k+1)+':</b> '+lead+' Read the sentence before the gap and the sentence after it. Do they push against each other, does one follow from the other, or does the second add another item at the same level?</div>';
+      }
+    });
+    $("macScore").textContent=right+" of "+gaps.length+" correct";
+    $("macFb").innerHTML=fb;
+    if(right===gaps.length){ $("macAfter").classList.remove("hidden"); markDone("mac"); }
+  };
 }
 
 /* ================= TAB 6: PUNCTUATION ================= */
@@ -791,7 +950,7 @@ function t5(){
   });
   $("t5items").innerHTML=h;
   T5.forEach(function(it,i){
-    mcq($("t5o"+i),$("t5f"+i),it.o,function(){ done++; if(done===T5.length) markDone(5); });
+    mcq($("t5o"+i),$("t5f"+i),it.o,function(){ done++; if(done===T5.length) markDone("punct"); });
   });
 }
 
@@ -849,7 +1008,7 @@ function t6(){
   $("t6items").innerHTML=h;
   T6.forEach(function(it,i){
     var opts=M_OPTS.map(function(t,j){ return {t:t, ok:j===it.a, fb:it.fb[j]}; });
-    mcq($("t6o"+i),$("t6f"+i),opts,function(){ done++; if(done===T6.length) markDone(6); });
+    mcq($("t6o"+i),$("t6f"+i),opts,function(){ done++; if(done===T6.length) markDone("method"); });
   });
 }
 
@@ -863,7 +1022,7 @@ function fxRender(){
     if(v) parts.push(esc(v)); else { parts.push('<span class="empty">['+({m:"Mechanism",c:"Consequence",i:"Implication"})[k]+']</span>'); empty++; }
   });
   $("fxprev").innerHTML=parts.join(" ");
-  if(empty===0) markDone(7);
+  if(empty===0) markDone("fix");
 }
 function t7(){
   ["m","c","i"].forEach(function(k){
@@ -945,7 +1104,7 @@ function runMap(){
 }
 
 /* ---------------- boot ---------------- */
-t1(); t3(); t4(); t5mw(); t5(); t6(); t7(); t8();
+t1(); t3(); t4(); t5mw(); tMac(); t5(); t6(); t7(); t8();
 var startTab=0; try{ var s=+localStorage.getItem(KEY+"-tab"); if(s>=0&&s<TABS.length) startTab=s; }catch(e){}
 show(startTab);
 </script>
