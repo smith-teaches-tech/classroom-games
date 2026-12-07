@@ -161,6 +161,23 @@ input.slotsel.right,select.slotsel.right{border:2px solid var(--ok);background:v
 input.slotsel.wrong,select.slotsel.wrong{border:2px solid #c2410c;background:#fff7ed}
 .mwfb{margin-top:.6rem;font-size:.92rem;padding:.6rem .9rem;border-radius:6px;background:#fff7ed;border-left:4px solid #c2410c}
 .mwfb.good{background:var(--ok-l);border-left-color:var(--ok)}
+.tchart{width:100%;border-collapse:collapse;font-size:.93rem;background:#fff}
+.tchart th{text-align:left;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--ink);padding:.55rem .7rem}
+.tchart td{border-top:1px solid var(--rule);padding:.5rem .7rem;vertical-align:top}
+.tchart td.mv{font-weight:700;white-space:nowrap}
+.tchart tr.f-down td.mv{background:var(--down-l);color:var(--down)}
+.tchart tr.f-turn td.mv{background:var(--turn-l);color:var(--turn)}
+.tchart tr.f-side td.mv{background:var(--side-l);color:var(--side)}
+.tchart tr.f-ex td.mv{background:var(--ex-l);color:var(--ex)}
+.tchart tr.f-restate td.mv{background:#f3f4f6;color:#4b5563}
+.tchart td.rel{font-weight:600;white-space:nowrap}
+.tchart td.wds{font-weight:600}
+.tchart td.use{color:#444}
+.w-restate{color:#4b5563;background:#f3f4f6}
+details.chartbox{margin-bottom:1.3rem}
+details.chartbox summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:.6rem .9rem;background:#fff;border:1px solid var(--rule);border-radius:8px}
+details.chartbox[open] summary{border-radius:8px 8px 0 0}
+@media (max-width:820px){.tchart td.use{display:none}.tchart th.use{display:none}.tchart td.rel,.tchart td.mv{white-space:normal}}
 .note{font-size:.88rem;color:var(--ink-light);margin-top:.6rem}
 a{color:var(--c)}
 @media (max-width:820px){
@@ -421,6 +438,8 @@ a{color:var(--c)}
   <div class="card hidden" id="t4after" style="margin-top:1.3rem">
     <div class="card-h">One more family</div>
     <p><span class="w w-ex">For example</span> and <span class="w w-ex">for instance</span> go back <b>up</b>, to the Evidence level. That's fine when your claim needs more proof. It's a dead end when an example takes the place of commentary, because the line returns to the top instead of going down.</p>
+    <p style="margin:.6rem 0">Here is the whole set in one chart. Keep it open when you write.</p>
+    <div class="chart-slot"></div>
   </div>
 </section>
 
@@ -458,10 +477,11 @@ a{color:var(--c)}
   <div class="intro">
     <h2>Real Text: Machiavelli</h2>
     <p>In Sentence Chains you rebuilt Machiavelli's chapter on generosity, which ends by pointing to “one of the vices.” This is the chapter that comes next: whether it is better for a prince to be loved or feared. It's in an older public-domain translation, so some of the wording will look different from your handout.</p>
-    <p>Machiavelli's argument turns on its transitions. Six have been removed. Type a word that names the relationship. Any word that fits counts, and after you check you'll see the word Machiavelli's translator used.</p>
+    <p>Machiavelli's argument turns on its transitions. Six have been removed. Choose a word from the word box for each gap. Several words can fit the same gap, because many transitions mean the same thing (<i>therefore, thus, consequently</i>). Words can be used more than once. After you check, you'll see the word Machiavelli's translator used.</p>
   </div>
   <div class="card">
     <div class="card-h">The Prince, Chapter XVII (1513), translated by W. K. Marriott (1908)</div>
+    <div class="card-h" style="margin-top:.2rem">Word box</div><div id="macBank" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem"></div>
     <div class="passage" id="macText" style="font-family:'DM Sans',sans-serif;font-size:1.02rem;line-height:2.2"></div>
     <p class="note"><b>Words to know:</b> clement = merciful · Cesare Borgia = an Italian ruler · the Romagna = a region of Italy he conquered · Pistoia = a town the Florentines let tear itself apart · reproach = blame · wont to = likely to · whilst = while · dispensed with = given up · patrimony = inheritance · pretexts = excuses · wanting = lacking · lapse = run out. “[…]” marks where text was cut.</p>
     <div class="checkbar"><button class="btn primary" id="macCheck">Check work</button><span class="score" id="macScore"></span></div>
@@ -504,6 +524,7 @@ a{color:var(--c)}
     <h2>Fix the Dead End</h2>
     <p>This paragraph stops at its Evidence, then wanders sideways. Delete the sideways sentence, then write the three missing steps. Each sentence should answer the one before it.</p>
   </div>
+  <details class="chartbox"><summary>Transition chart</summary><div class="chart-slot"></div></details>
   <div class="card">
     <div class="card-h">The paragraph</div>
     <div class="para">
@@ -537,12 +558,59 @@ a{color:var(--c)}
   </div>
 </section>
 
+<!-- ============ WRITE YOUR OWN ============ -->
+<section class="panel" id="p-write">
+  <div class="intro">
+    <h2>Write Your Own</h2>
+    <p>Pick a claim you can prove with evidence everyone already knows. You don't need research: you know what a hot dog bun looks like. All your effort goes into the reasoning.</p>
+    <p>Write one paragraph in the document your teacher gives you. When you're done, paste the paragraph into <b>Map Your Own</b> to check its shape.</p>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <div class="card-h">The task</div>
+    <ol style="padding-left:1.3rem;line-height:1.9">
+      <li>Pick a prompt and take a side.</li>
+      <li>Write <b>one claim</b> and <b>one piece of evidence</b>.</li>
+      <li>Push that one piece of evidence all the way down: Mechanism, then Consequence, then Implication.</li>
+      <li>Use at least <b>two Down</b> transitions and <b>one Turn</b> from the chart.</li>
+      <li>No sideways word unless it joins two pieces of evidence that your next sentence explains together.</li>
+      <li>Under your paragraph, name the method of development you used.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="checkbar" style="margin-top:0"><button class="btn primary" id="wrRand">Surprise me</button><span class="note" style="margin:0">or choose a prompt below</span></div>
+    <div id="wrPick" class="hidden" style="margin-top:1rem;padding:1rem 1.2rem;background:var(--ink);color:#fff;border-radius:8px">
+      <div style="font-family:'DM Serif Display',serif;font-size:1.6rem" id="wrQ"></div>
+      <div style="color:#d4d4d4;font-size:.92rem;margin-top:.3rem" id="wrHint"></div>
+    </div>
+  </div>
+  <div id="wrGroups"></div>
+
+  <details class="chartbox"><summary>Transition chart</summary><div class="chart-slot"></div></details>
+
+  <details class="chartbox"><summary>See a model: Is a hot dog a sandwich?</summary>
+    <div class="card" style="border-radius:0 0 8px 8px;margin:0">
+      <div class="para">
+        <span class="lab l-claim">Claim</span>A hot dog is a sandwich.
+        <span class="lab l-ev">Evidence</span>Like a sub, a hot dog is a filling held inside bread and eaten with your hands.
+        <span class="lab l-m">Mechanism</span>If a sandwich is any filling held by bread, then the only thing separating a hot dog from a sandwich is its hinged bun, and a sub roll is hinged too.
+        <span class="lab" style="background:var(--turn-l);color:var(--turn)">Concession</span><span class="w w-turn">Admittedly,</span> nobody walks up to a hot dog stand and orders a sandwich; <span class="w w-turn">however,</span> what we call a food out of habit doesn't change what the food is.
+        <span class="lab l-c">Consequence</span><span class="w w-down">Therefore,</span> anyone who accepts a sub as a sandwich has already accepted the hot dog.
+        <span class="lab l-i">Implication</span><span class="w w-down">Ultimately,</span> we sort food by habit rather than by definition, and the hot dog has simply kept its own name.
+      </div>
+      <p class="note">Method of development: <b>definition</b>. The paragraph defines “sandwich,” then tests the hot dog against that definition. Two Down words (therefore, ultimately), a Turn built from a concession (admittedly … however), and no sideways words.</p>
+    </div>
+  </details>
+</section>
+
 <!-- ============ 8 MAP YOUR OWN ============ -->
 <section class="panel" id="p-map">
   <div class="intro">
     <h2>Map Your Own</h2>
-    <p>Paste a body paragraph from your revised essay. The map colors every transition by the move it makes. It cannot judge your reasoning; you do that. For every sideways word, it shows you the sentence that came just before so you can decide whether the line was finished.</p>
+    <p>Paste a body paragraph from your revised essay. The map colors every transition from the chart below by the move it makes. It cannot judge your reasoning; you do that. For every sideways word, it shows you the sentence that came just before so you can decide whether the line was finished.</p>
   </div>
+  <details class="chartbox" open><summary>Transition chart</summary><div class="chart-slot"></div></details>
   <div class="card">
     <textarea id="mapin" style="min-height:160px" placeholder="Paste one paragraph here…"></textarea>
     <div class="checkbar"><button class="btn primary" id="mapgo">Map it</button></div>
@@ -575,7 +643,7 @@ var TABS = [
   {k:"goal",n:"The Goal"},{k:"dead",n:"The Dead End"},{k:"side",n:"When Sideways Works"},
   {k:"sort",n:"Dead End or Fair Move?"},{k:"words",n:"Down, Turn, Sideways"},{k:"mw",n:"Missing & Wrong"},
   {k:"mac",n:"Real Text: Machiavelli"},{k:"punct",n:"Punctuate It"},{k:"method",n:"Name the Method"},
-  {k:"fix",n:"Fix the Dead End"},{k:"map",n:"Map Your Own"}
+  {k:"fix",n:"Fix the Dead End"},{k:"write",n:"Write Your Own"},{k:"map",n:"Map Your Own"}
 ];
 function renderNav(active){
   var h="";
@@ -593,7 +661,7 @@ function show(i){
   [].forEach.call(document.querySelectorAll(".panel"),function(p){ p.classList.toggle("active",p.id==="p-"+TABS[i].k); });
   renderNav(i);
   try{ localStorage.setItem(KEY+"-tab", i); }catch(e){}
-  if(TABS[i].k==="goal"||TABS[i].k==="side") markDone(TABS[i].k); // reading tabs: ticked once opened
+  if(TABS[i].k==="goal"||TABS[i].k==="side"||TABS[i].k==="write") markDone(TABS[i].k); // reading tabs: ticked once opened
   window.scrollTo(0,0);
 }
 function markDone(i){ if(!st.done[i]){ st.done[i]=true; save(); renderNav(cur); } }
@@ -847,30 +915,31 @@ function mwDone(){
    back in its sentence. */
 var MAC = [
   "Coming now to the other qualities mentioned above, I say that every prince ought to desire to be considered clement and not cruel. ",
-  {orig:"Nevertheless", ok:["nevertheless","however","nonetheless","still","yet","but"], fam:"turn",
+  {orig:"Nevertheless", cap:true, ok:["nevertheless","however","nonetheless","notwithstanding"], fam:"turn",
    why:"a turn. A prince should want to seem merciful, but he must not misuse mercy: the second sentence pushes against the first."},
   " he ought to take care not to misuse this clemency. Cesare Borgia was considered cruel; ",
-  {orig:"notwithstanding", ok:["notwithstanding","nevertheless","nonetheless","however","still","yet"], fam:"turn",
+  {orig:"notwithstanding", cap:false, ok:["notwithstanding","nevertheless","nonetheless","however"], fam:"turn",
    why:"a turn. Borgia was called cruel, and <i>in spite of that</i> his cruelty brought peace."},
   ", his cruelty reconciled the Romagna, unified it, and restored it to peace and loyalty. And if this be rightly considered, he will be seen to have been much more merciful than the Florentine people, who, to avoid a reputation for cruelty, permitted Pistoia to be destroyed. ",
-  {orig:"Therefore", ok:["therefore","thus","hence","consequently","so","accordingly"], fam:"down",
+  {orig:"Therefore", cap:true, ok:["therefore","thus","consequently","accordingly","as a result","ultimately"], fam:"down",
    why:"down. The Borgia and Pistoia examples lead to a conclusion about every prince: it follows from them."},
   " a prince, so long as he keeps his subjects united and loyal, ought not to mind the reproach of cruelty; because with a few examples he will be more merciful than those who, through too much mercy, allow disorders to arise, from which follow murders or robberies; for these are wont to injure the whole people, whilst those executions which originate with a prince offend the individual only.<br><br>[…] Upon this a question arises: whether it be better to be loved than feared or feared than loved? It may be answered that one should wish to be both, but, because it is difficult to unite them in one person, it is much safer to be feared than loved, when, of the two, either must be dispensed with. […]<br><br>",
-  {orig:"Nevertheless", ok:["nevertheless","however","nonetheless","still","yet","but"], fam:"turn",
+  {orig:"Nevertheless", cap:true, ok:["nevertheless","however","nonetheless","notwithstanding"], fam:"turn",
    why:"a turn. He has just argued that fear is safer, and now he limits that claim: fear, yes, but not hatred."},
   " a prince ought to inspire fear in such a way that, if he does not win love, he avoids hatred; because he can endure very well being feared whilst he is not hated, which will always be as long as he abstains from the property of his citizens and subjects and from their women. But when it is necessary for him to proceed against the life of someone, he must do it on proper justification and for manifest cause, but above all things he must keep his hands off the property of others, because men more quickly forget the death of their father than the loss of their patrimony. ",
-  {orig:"Besides", ok:["besides","moreover","furthermore","additionally","also","in addition","what is more","what's more"], fam:"side",
+  {orig:"Besides", cap:true, ok:["besides","moreover","furthermore","in addition"], fam:"side",
    why:"sideways, and a fair move. The first reason to leave property alone is finished (people forget a death sooner than a lost inheritance). This adds a <i>second</i> reason at the same level."},
   ", pretexts for taking away the property are never wanting; for he who has once begun to live by robbery will always find pretexts for seizing what belongs to others; but reasons for taking life, ",
-  {orig:"on the contrary", ok:["on the contrary","however","by contrast","in contrast","on the other hand","conversely"], fam:"turn",
+  {orig:"on the contrary", cap:false, ok:["on the contrary","however","conversely"], fam:"turn",
    why:"a turn. Excuses for taking property are easy to find; excuses for taking life are the opposite."},
   ", are more difficult to find and sooner lapse."
 ];
-var FAMWORD={down:"down",turn:"turn",side:"sideways",ex:"example"};
+var FAMWORD={down:"down",turn:"turn",side:"sideways",ex:"example",restate:"restating"};
+var MAC_BANK=["accordingly","as a result","besides","consequently","conversely","for example","furthermore","however","in addition","in other words","instead","moreover","nevertheless","nonetheless","notwithstanding","on the contrary","similarly","therefore","thus","ultimately"];
 function famOfWord(w){
   w=w.toLowerCase().replace(/\s+/g," ").trim();
   var extra={notwithstanding:"turn",nonetheless:"turn",still:"turn",yet:"turn",but:"turn","by contrast":"turn","on the contrary":"turn",
-             so:"down",accordingly:"down",besides:"side","what is more":"side","what's more":"side"};
+             so:"down",accordingly:"down",besides:"side","in other words":"restate","what is more":"side","what's more":"side"};
   if(extra[w]) return extra[w];
   for(var f in FAM) if(FAM[f].indexOf(w)>=0) return f;
   return null;
@@ -879,11 +948,16 @@ function tMac(){
   var h="", n=0;
   MAC.forEach(function(seg){
     if(typeof seg==="string") h+=seg;
-    else { h+='<input class="slotsel" id="mac'+n+'" style="width:9.5rem;font-weight:700" autocomplete="off" spellcheck="false" aria-label="Missing transition '+(n+1)+'" placeholder="('+(n+1)+')">'; n++; }
+    else {
+      h+='<select class="slotsel" id="mac'+n+'" aria-label="Missing transition '+(n+1)+'"><option value="">('+(n+1)+') choose</option>';
+      MAC_BANK.forEach(function(w){ h+='<option value="'+w+'">'+(seg.cap? w.charAt(0).toUpperCase()+w.slice(1) : w)+'</option>'; });
+      h+='</select>'; n++;
+    }
   });
   $("macText").innerHTML=h;
+  $("macBank").innerHTML=MAC_BANK.map(function(w){ return '<span style="border:1.5px solid #cbd5e1;border-radius:20px;padding:.2rem .7rem;font-size:.88rem;font-weight:600;background:#fff">'+w+'</span>'; }).join("");
   var gaps=MAC.filter(function(x){ return typeof x!=="string"; });
-  gaps.forEach(function(g,k){ $("mac"+k).oninput=function(){ this.classList.remove("right","wrong"); $("macFb").innerHTML=""; $("macScore").textContent=""; }; });
+  gaps.forEach(function(g,k){ $("mac"+k).onchange=function(){ this.classList.remove("right","wrong"); $("macFb").innerHTML=""; $("macScore").textContent=""; }; });
   $("macCheck").onclick=function(){
     var right=0, fb="";
     gaps.forEach(function(g,k){
@@ -894,7 +968,7 @@ function tMac(){
         fb+='<div class="mwfb good"><b>Gap '+(k+1)+':</b> “'+esc(el.value.trim())+'” works. Machiavelli’s translator wrote “'+g.orig+'”: '+g.why+'</div>';
       } else {
         var f=v?famOfWord(v):null;
-        var lead = !v ? "Empty." : (f===g.fam ? "“"+esc(el.value.trim())+"” is the right kind of word (a "+FAMWORD[f]+"), but it doesn’t fit this sentence. Try another "+FAMWORD[f]+" word." : f ? "“"+esc(el.value.trim())+"” is a "+FAMWORD[f]+" word, but this seam is something else." :"“"+esc(el.value.trim())+"” isn’t a transition this lab knows. Try one from Down, Turn, Sideways.");
+        var lead = !v ? "No word chosen." : (f===g.fam ? "“"+esc(el.value.trim())+"” is the right kind of word (a "+FAMWORD[f]+"), but not this one." : f ? "“"+esc(el.value.trim())+"” is a "+FAMWORD[f]+" word, but this seam is something else." :"“"+esc(el.value.trim())+"” isn’t a transition this lab knows. Try one from Down, Turn, Sideways.");
         fb+='<div class="mwfb"><b>Gap '+(k+1)+':</b> '+lead+' Read the sentence before the gap and the sentence after it. Do they push against each other, does one follow from the other, or does the second add another item at the same level?</div>';
       }
     });
@@ -1039,14 +1113,63 @@ function t7(){
 }
 function fallbackCopy(t){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(a); }
 
+/* ================= WRITE YOUR OWN ================= */
+var PROMPTS = [
+  {m:"Definition", hint:"Define the category first, then test your thing against the definition. A Turn helps: “Admittedly, … ; however, …”",
+   q:["Is cereal soup?","Is a hot dog a sandwich?","Is a Pop-Tart a ravioli?","Is water wet?","Does a straw have one hole or two?","Is a thumb a finger?","Is a burrito a sandwich?"]},
+  {m:"Cause and effect", hint:"Your Down words do the heavy lifting: each sentence should be caused by the one before it.",
+   q:["Does the snooze button make mornings worse?","Do group chats make plans harder to make?","Has autocorrect made people worse spellers?"]},
+  {m:"Comparison", hint:"Keep the two things side by side, and use a Turn (however, conversely) to move from one to the other.",
+   q:["Are waffles better than pancakes?","Is the aisle seat better than the window seat?","Are stairs better than elevators?"]},
+  {m:"Concession and refutation", hint:"Grant the other side's best point with a Concession word, then turn: “Admittedly, … Nevertheless, …”",
+   q:["Does pineapple belong on pizza?","Are socks with sandals acceptable?"]}
+];
+function wrShow(g,q){
+  $("wrQ").textContent=q;
+  $("wrHint").innerHTML="<b>"+PROMPTS[g].m+".</b> "+PROMPTS[g].hint;
+  $("wrPick").classList.remove("hidden");
+  [].forEach.call(document.querySelectorAll("#wrGroups .choice button"),function(b){ b.classList.toggle("sel", b.textContent===q); });
+}
+function tWrite(){
+  var h="";
+  PROMPTS.forEach(function(g,gi){
+    h+='<div class="item"><div class="num">'+g.m+'</div><div class="choice" style="margin-top:.2rem">'+
+       g.q.map(function(q){ return '<button data-g="'+gi+'">'+esc(q)+'</button>'; }).join("")+'</div></div>';
+  });
+  $("wrGroups").innerHTML=h;
+  [].forEach.call(document.querySelectorAll("#wrGroups .choice button"),function(b){
+    b.onclick=function(){ wrShow(+b.getAttribute("data-g"), b.textContent); };
+  });
+  $("wrRand").onclick=function(){
+    var all=[]; PROMPTS.forEach(function(g,gi){ g.q.forEach(function(q){ all.push([gi,q]); }); });
+    var cur=$("wrQ").textContent, pick;
+    do { pick=all[Math.floor(Math.random()*all.length)]; } while(all.length>1 && pick[1]===cur);
+    wrShow(pick[0],pick[1]);
+  };
+}
+
 /* ================= TAB 8: MAP YOUR OWN ================= */
-var FAM = {
-  down:["as a result","in the end","therefore","consequently","ultimately","accordingly","thus","hence"],
-  turn:["on the other hand","in contrast","nevertheless","nonetheless","conversely","however","instead","admittedly"],
-  side:["in addition","furthermore","additionally","moreover","similarly","likewise","also"],
-  ex:["for example","for instance"]
-};
-var FAMNAME={down:"↓ Down",turn:"↻ Turn",side:"→ Sideways",ex:"↑ Example"};
+/* One short chart, used everywhere. The Map tool detects exactly these words. */
+var CHART = [
+  {f:"down", mv:"↓ Down", rel:"Result", w:["therefore","thus","consequently","as a result"], use:"The next sentence follows from the last one."},
+  {f:"down", mv:"↓ Down", rel:"Payoff", w:["ultimately","in the end"], use:"You reach why the whole line matters."},
+  {f:"turn", mv:"↻ Turn", rel:"Contrast", w:["however","nevertheless","conversely","instead"], use:"The next sentence pushes against the last one."},
+  {f:"turn", mv:"↻ Turn", rel:"Concession", w:["admittedly","to be sure"], use:"You admit a point before answering it."},
+  {f:"side", mv:"→ Sideways", rel:"Addition", w:["moreover","furthermore","additionally","in addition","also"], use:"One more item at the same level. Only once the line is finished, or between two pieces of evidence."},
+  {f:"side", mv:"→ Sideways", rel:"Similarity", w:["similarly","likewise"], use:"A parallel item that proves the same thing."},
+  {f:"ex", mv:"↑ Up", rel:"Example", w:["for example","for instance"], use:"Back up to evidence. Never in place of explanation."},
+  {f:"restate", mv:"= Same spot", rel:"Restatement", w:["in other words","put differently"], use:"Clarifies, but doesn't move the line."}
+];
+var FAM={}; CHART.forEach(function(r){ (FAM[r.f]=FAM[r.f]||[]).push.apply(FAM[r.f], r.w); });
+var FAMNAME={down:"↓ Down",turn:"↻ Turn",side:"→ Sideways",ex:"↑ Up",restate:"= Same spot"};
+function chartHTML(){
+  var h='<table class="tchart"><thead><tr><th>Move</th><th>Relationship</th><th>Words</th><th class="use">Use it when</th></tr></thead><tbody>';
+  CHART.forEach(function(r,i){
+    var first = i===0 || CHART[i-1].f!==r.f;
+    h+='<tr class="f-'+r.f+'"><td class="mv">'+(first?r.mv:'')+'</td><td class="rel">'+r.rel+'</td><td class="wds">'+r.w.join(' · ')+'</td><td class="use">'+r.use+'</td></tr>';
+  });
+  return h+'</tbody></table>';
+}
 function t8(){
   $("mapin").value=st.map||"";
   $("mapin").oninput=function(){ st.map=$("mapin").value; save(); };
@@ -1063,7 +1186,7 @@ function runMap(){
   function famOf(m){ var low=m.toLowerCase().replace(/\s+/g," "); for(var i=0;i<all.length;i++) if(all[i].w===low) return all[i].f; return null; }
   // split into sentences
   var sents=text.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g)||[text];
-  var counts={down:0,turn:0,side:0,ex:0}, out="", qs=[];
+  var counts={down:0,turn:0,side:0,ex:0,restate:0}, out="", qs=[];
   sents.forEach(function(s,si){
     var html="", last=0, m;
     re.lastIndex=0;
@@ -1080,11 +1203,7 @@ function runMap(){
     out+=html;
   });
   $("mapout").innerHTML=out;
-  $("mapcounts").innerHTML=
-    '<span class="w-down">↓ Down: '+counts.down+'</span>'+
-    '<span class="w-turn">↻ Turn: '+counts.turn+'</span>'+
-    '<span class="w-side">→ Sideways: '+counts.side+'</span>'+
-    '<span class="w-ex">↑ Example: '+counts.ex+'</span>';
+  $("mapcounts").innerHTML=Object.keys(FAMNAME).map(function(f){ return '<span class="w-'+f+'">'+FAMNAME[f]+': '+counts[f]+'</span>'; }).join("");
   var qh="";
   if(qs.length){
     qh+='<div class="card-h" style="margin-top:.6rem">Check each sideways word</div>';
@@ -1104,7 +1223,8 @@ function runMap(){
 }
 
 /* ---------------- boot ---------------- */
-t1(); t3(); t4(); t5mw(); tMac(); t5(); t6(); t7(); t8();
+[].forEach.call(document.querySelectorAll('.chart-slot'),function(el){ el.innerHTML=chartHTML(); });
+t1(); t3(); t4(); t5mw(); tMac(); t5(); t6(); t7(); tWrite(); t8();
 var startTab=0; try{ var s=+localStorage.getItem(KEY+"-tab"); if(s>=0&&s<TABS.length) startTab=s; }catch(e){}
 show(startTab);
 </script>
