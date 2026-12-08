@@ -18,7 +18,7 @@ window.EE_STEPS = [
   {n:4,  phase:"explore", live:true,  title:"Current sources: what is being said now",      blurb:"Find recent research and debate on your topic."},
   {n:5,  phase:"explore", live:true,  title:"Historical sources: how we got here",          blurb:"Early, important work on your topic, and how ideas about your topic have changed."},
   {n:6,  phase:"explore", live:true,  title:"Research methods in your subject",             blurb:"How researchers in your subject answer questions."},
-  {n:7,  phase:"explore", live:true,  title:"Collect your sources in PowerNotes",            blurb:"Reach the source target for your subject, sort your sources into categories, and see what your topic is really about."},
+  {n:7,  phase:"explore", live:true,  title:"Collect your sources in SourceBook",            blurb:"Reach the source target for your subject, sort your sources into themes, and see what your topic is really about."},
 
   {n:8,  phase:"narrow",  live:true, title:"Narrow your topic and write a broad question", blurb:"Go from a broad topic to a working question (a first draft of your question)."},
   {n:9,  phase:"narrow",  live:true, title:"Annotated bibliography",                       blurb:"Annotate your main sources, include different points of view, and find the gap in the research (something other researchers haven't covered yet)."},

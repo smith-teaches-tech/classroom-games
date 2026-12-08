@@ -250,7 +250,7 @@ STEPS.append(dict(
 # ───────────────────────── STEP 2 ─────────────────────────
 STEPS.append(dict(
  n=2, crumb="Step 2", title="Choose your citation style: APA or MLA",
- desc="Choose APA or MLA for your extended essay before you collect any sources, and set up PowerNotes.",
+ desc="Choose APA or MLA for your extended essay before you collect any sources, and set up SourceBook.",
  lede="Decide now how you'll cite sources, before you collect a single one. Then you'll never have to redo your records.",
  body="""
     <h2>Why this step matters</h2>
@@ -284,11 +284,13 @@ STEPS.append(dict(
       <li>Page numbers for anything you might quote</li>
     </ul>
 
-    <h2>Set up PowerNotes</h2>
+    <h2>Set up SourceBook</h2>
+    <p>You'll save your sources in SourceBook, a Chrome extension. When you find a useful passage on a web page or online PDF, select it, right-click and choose <b>Save to SourceBook</b>. SourceBook keeps the quote with its citation and a link back to where you found it.</p>
     <ol class="do">
-      <li>Log in to PowerNotes and create a project for your extended essay.</li>
-      <li>Set the project's citation style to the style you have chosen, if your account offers that setting.</li>
-      <li>Every time you save a source from step 3 onward, check the citation PowerNotes creates. Automatic citations often miss authors, dates or page numbers. Fix any mistakes straight away.</li>
+      <li>Add the <a href="https://chromewebstore.google.com/detail/papertrail-sourcebook/dkehcgadjoopjgknfcepakemkjalneca" target="_blank" rel="noopener">PaperTrail SourceBook extension</a> to Chrome. Watch the short <a href="https://www.youtube.com/watch?v=yvbWgz_-iiM" target="_blank" rel="noopener">how-to video</a> to see how it works.</li>
+      <li>Log in to SourceBook and create a project for your extended essay.</li>
+      <li>Set the citation style to the style you have chosen (APA 7 or MLA 9).</li>
+      <li>Every time you save a source from step 3 onward, check the citation SourceBook fills in. Automatic citations often miss authors, dates or page numbers. Fix any mistakes straight away.</li>
     </ol>
     <p class="src-note">Source: IB <i>Extended essay guide</i> (first assessment 2027), "Writing your extended essay" (reference list and bibliography; citation and referencing) and "The ethical researcher".</p>
 """,
@@ -303,7 +305,7 @@ STEPS.append(dict(
      {"id":"practice","type":"long","label":"Find any one source on your topic and write its full citation in your chosen style.","hint":"Check it against the Purdue OWL guide for your style before you move on.","rows":3},
      {"id":"intext","type":"text","label":"Now write the in-text citation you would use for that source:"}]},
    checklist(["I have chosen APA or MLA.",
-              "I have set up a PowerNotes project for my EE.",
+              "I have added the SourceBook extension and set up a SourceBook project for my EE.",
               "I know the difference between a works cited list and a bibliography.",
               "My answers to this thinking tool are in my RRS."])
   ])
@@ -339,11 +341,12 @@ STEPS.append(dict(
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Read 8 to 12 open sources on your broad topic. Save each one in PowerNotes with its full citation in your chosen style. Put it in a category called <b>Open / background</b>.</li>
+      <li>Read 8 to 12 open sources on your broad topic. Save each one in SourceBook with its full citation in your chosen style. Put it in a theme called <b>Open / background</b>.</li>
       <li>Make a glossary (a list of terms and their meanings) of the key terms in your topic, in your own words.</li>
       <li>Note the names that keep appearing: people, organisations, places and events.</li>
       <li>Write down the questions that start to form as you read.</li>
     </ol>
+    <p class="note">No SourceBook yet? Add the <a href="https://chromewebstore.google.com/detail/papertrail-sourcebook/dkehcgadjoopjgknfcepakemkjalneca" target="_blank" rel="noopener">PaperTrail SourceBook extension</a> to Chrome and watch the short <a href="https://www.youtube.com/watch?v=yvbWgz_-iiM" target="_blank" rel="noopener">how-to video</a>. Step 2 explains how to set up your project.</p>
     <p class="src-note">Source: IB <i>Extended essay guide</i> (first assessment 2027), "Researching the extended essay" (preliminary investigation) and "Writing your extended essay" (citation and referencing).</p>
 """,
  tool=dict(id="step-3", stepLabel="Step 3 · Open sources", title="What did the open sources tell me?",
@@ -358,7 +361,7 @@ STEPS.append(dict(
      {"id":"worst","type":"long","label":"Which source did I decide not to trust, and why?","rows":2}]},
    {"heading":"Questions forming","prompts":[
      {"id":"questions","type":"long","label":"Questions I now have about my topic. Start them with how, why or to what extent.","rows":4}]},
-   checklist(["I have saved 8 to 12 open sources in PowerNotes, in the Open / background category.",
+   checklist(["I have saved 8 to 12 open sources in SourceBook, in the Open / background theme.",
               "Each source has a full citation in my chosen style.",
               "I have a glossary of key terms.",
               "My answers to this thinking tool are in my RRS."])
@@ -393,7 +396,7 @@ STEPS.append(dict(
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Find about 10 current sources. Save each in PowerNotes with its citation, in a category called <b>Current</b>.</li>
+      <li>Find about 10 current sources. Save each in SourceBook with its citation, in a theme called <b>Current</b>.</li>
       <li>For each source, note the position it takes or the finding it reports.</li>
       <li>Map the debate: who agrees with whom, and where do they disagree?</li>
     </ol>
@@ -409,7 +412,7 @@ STEPS.append(dict(
      {"id":"new","type":"long","label":"What's new? Look for something that has only been studied or reported recently.","rows":3}]},
    {"heading":"Questions forming","prompts":[
      {"id":"questions","type":"long","label":"Which questions are still unanswered, or argued about, in the current sources?","rows":3}]},
-   checklist(["I have saved about 10 current sources in PowerNotes, in the Current category.",
+   checklist(["I have saved about 10 current sources in SourceBook, in the Current theme.",
               "I have used Google Scholar's Since filter and Cited by links.",
               "I can name at least one disagreement in my topic.",
               "My answers to this thinking tool are in my RRS."])
@@ -443,7 +446,7 @@ STEPS.append(dict(
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Find about 10 historical sources. Save each in PowerNotes with its citation, in a category called <b>Historical</b>.</li>
+      <li>Find about 10 historical sources. Save each in SourceBook with its citation, in a theme called <b>Historical</b>.</li>
       <li>Build a short timeline of how ideas about your topic changed.</li>
       <li>Note one older idea that current sources now challenge.</li>
     </ol>
@@ -458,7 +461,7 @@ STEPS.append(dict(
      {"id":"changed","type":"long","label":"What changed their minds? New evidence, new methods, new events or new perspectives?","rows":3},
      {"id":"cited","type":"long","label":"Which older authors or works keep being cited by current sources?","rows":2},
      {"id":"challenge","type":"long","label":"One older idea that current sources now challenge:","rows":2}]},
-   checklist(["I have saved about 10 historical sources in PowerNotes, in the Historical category.",
+   checklist(["I have saved about 10 historical sources in SourceBook, in the Historical theme.",
               "I have a timeline of how ideas about my topic developed.",
               "My answers to this thinking tool are in my RRS."])
   ])
@@ -507,7 +510,7 @@ STEPS.append(dict(
     <ol class="do">
       <li>Read the row for your subject in the table above.</li>
       <li>Read two sample essays in your subject: how did each student answer their question, and what did the examiner say about the method?</li>
-      <li>Find about 10 sources about methods. These can be articles on your topic that show a method you could use, or guides to a method. Save them in PowerNotes in a category called <b>Methods</b>.</li>
+      <li>Find about 10 sources about methods. These can be articles on your topic that show a method you could use, or guides to a method. Save them in SourceBook in a theme called <b>Methods</b>.</li>
     </ol>
     <p class="src-note">Source: IB <i>Extended essay guide</i> (first assessment 2027), "Generic guidance" (primary and secondary sources) and "Subject-specific guidance" for each subject.</p>
 """,
@@ -542,15 +545,15 @@ STEPS.append(dict(
      {"id":"practical","type":"long","label":"What would each method need? Think about equipment, access to people, texts, data and time. Is each method realistic at school?","rows":3}]},
    checklist(["I have read the methods row for my subject.",
               "I have read two sample essays in my subject.",
-              "I have saved about 10 methods sources in PowerNotes, in the Methods category.",
+              "I have saved about 10 methods sources in SourceBook, in the Methods theme.",
               "My answers to this thinking tool are in my RRS."])
   ])
 ))
 
 # ───────────────────────── STEP 7 ─────────────────────────
 STEPS.append(dict(
- n=7, crumb="Step 7", title="Collect your sources in PowerNotes",
- desc="Collect and sort your EE sources in PowerNotes, reach the target for your subject, then look for the patterns that will shape your question.",
+ n=7, crumb="Step 7", title="Collect your sources in SourceBook",
+ desc="Collect and sort your EE sources in SourceBook, reach the target for your subject, then look for the patterns that will shape your question.",
  lede="Bring your reading together: enough sources for your subject, organised so you can see what your topic is really about.",
  body="""
     <h2>Why this step matters</h2>
@@ -560,25 +563,25 @@ STEPS.append(dict(
     <p>The IB doesn't set a number of sources. Different subjects need very different amounts of reading, so the targets below depend on your subject. The targets come from an analysis of strong EEs in each subject group: the bibliographies of the IB's sample essays that earned a B or higher.</p>
 """ + targets_table() + """
     <ul>
-      <li><b>Language A and Language B:</b> your novel, play, poems, films or songs are your primary sources. Reading your primary texts closely, more than once, is the biggest part of your research. That's why you need fewer other sources. Record your primary texts in PowerNotes too. They count towards your total.</li>
+      <li><b>Language A and Language B:</b> your novel, play, poems, films or songs are your primary sources. Reading your primary texts closely, more than once, is the biggest part of your research. That's why you need fewer other sources. Record your primary texts in SourceBook too. They count towards your total.</li>
       <li><b>Visual Arts:</b> the artworks you analyse are your primary sources, and they count towards your total.</li>
       <li><b>More is not better.</b> In the sample essays, the number of sources did not predict the mark. A Physics essay with 30 sources scored 11 out of 30. A Language B essay with about 15 sources scored 23. What matters is how well you use each source.</li>
     </ul>
 """+"""
 
-    <h2>Organise PowerNotes</h2>
-    <p>You already have four categories from steps 3 to 6. Keep them, and add a new category for each theme as patterns appear. Language A, Language B and Visual Arts students: add a fifth category for the works you'll analyse, called "Primary texts" or "Artworks".</p>
+    <h2>Organise your themes in SourceBook</h2>
+    <p>You already have four themes from steps 3 to 6. Keep them, and add a new theme for each pattern that appears. Language A, Language B and Visual Arts students: add a fifth theme for the works you'll analyse, called "Primary texts" or "Artworks".</p>
     <div class="kv">
       <div class="panel"><h3>Open / background</h3><p>From step 3. Background and key terms.</p></div>
       <div class="panel"><h3>Current</h3><p>From step 4. Recent research and debate.</p></div>
       <div class="panel"><h3>Historical</h3><p>From step 5. Foundational work.</p></div>
       <div class="panel"><h3>Methods</h3><p>From step 6. How your question could be answered.</p></div>
     </div>
-    <p>For every source, check that PowerNotes has a full citation in your chosen style. Add a one-line note on why the source matters.</p>
+    <p>For every source, check that SourceBook has a full citation in your chosen style. Add a one-line note on why the source matters.</p>
 
     <h2>Check your collection</h2>
     <ul>
-      <li><b>Spread:</b> no single category should hold more than about half your sources.</li>
+      <li><b>Spread:</b> no single theme should hold more than about half your sources.</li>
       <li><b>Quality:</b> a good share of your sources should be scholarly: peer-reviewed articles (checked by other experts before publication), academic books, or data from reputable organisations.</li>
       <li><b>Perspectives:</b> do your sources disagree with each other anywhere? If every source says the same thing, look for the other side.</li>
       <li><b>Records:</b> every source has a complete citation in your chosen style.</li>
@@ -591,7 +594,7 @@ STEPS.append(dict(
  script=GROUP_SCRIPT,
  tool=dict(id="step-7", stepLabel="Step 7 · Collect your sources", title="What my sources are telling me",
   sections=[
-   {"heading":"Count","note":"Enter how many sources you have in each PowerNotes category.","prompts":[
+   {"heading":"Count","note":"Enter how many sources you have in each SourceBook theme.","prompts":[
      {"id":"n_open","type":"number","label":"Open / background","min":0,"max":99},
      {"id":"n_current","type":"number","label":"Current","min":0,"max":99},
      {"id":"n_hist","type":"number","label":"Historical","min":0,"max":99},
@@ -605,9 +608,9 @@ STEPS.append(dict(
    {"heading":"What my topic is really about","prompts":[
      {"id":"topicnow","type":"text","label":"My broad topic at step 1 was:","prefill":"__PREFILL_TOPIC__"},
      {"id":"really","type":"long","label":"In one or two sentences: what is my topic really about now?","rows":3}]},
-   checklist(["I have reached the source target for my subject in PowerNotes (see the table above).",
+   checklist(["I have reached the source target for my subject in SourceBook (see the table above).",
               "Every source has a full citation in my chosen style and a one-line note.",
-              "No single category holds more than about half my sources.",
+              "No single theme holds more than about half my sources.",
               "My answers to this thinking tool are in my RRS."])
   ])
 ))
@@ -689,14 +692,14 @@ STEPS.append(dict(
     <p>The number of sources to annotate depends on your subject. These targets come from the same analysis of strong EEs as in step 7:</p>
 """ + targets_table() + """
     <p>Language A, Language B and Visual Arts students: annotate <b>secondary</b> sources: criticism, context, theory, interviews. Your primary texts or artworks are what you analyse in the essay itself.</p>
-    <p>Go back to PowerNotes. Choose the sources that help most with your broad question from step 8. Look for:</p>
+    <p>Go back to SourceBook. Choose the sources that help most with your broad question from step 8. Look for:</p>
     <ul>
       <li><b>Relevance:</b> the source speaks directly to your broad question, not just your broad topic.</li>
       <li><b>Quality:</b> mostly scholarly sources: peer-reviewed articles, academic books, reputable data.</li>
       <li><b>Different perspectives:</b> sources that disagree, and sources from different places, time periods, schools of thought or methods.</li>
       <li><b>Method:</b> at least a few sources that show a method you might use (from step 6).</li>
     </ul>
-    <p>Move the sources you choose into a new PowerNotes category called <b>Annotated</b>. Keep the rest. You may need them later.</p>
+    <p>Write the annotation for each source you choose in SourceBook's <b>annotated bibliography</b>. Keep the rest of your sources. You may need them later.</p>
 
     <h2>What an annotation contains</h2>
     <p>Each entry starts with the full citation in your chosen style (APA or MLA). Then write a paragraph of about 100 to 150 words, in your own words, that covers:</p>
@@ -724,7 +727,7 @@ STEPS.append(dict(
 """,
  script=GROUP_SCRIPT,
  tool=dict(id="step-9", stepLabel="Step 9 · Annotated bibliography", title="Perspectives and the gap",
-  intro="Write your full annotations in your RRS or in PowerNotes. Use this tool to sort your annotated sources and find the gap.",
+  intro="Write your full annotations in your RRS or in SourceBook's annotated bibliography. Use this tool to sort your annotated sources and find the gap.",
   sections=[
    {"heading":"My broad question","prompts":[
      {"id":"bq","type":"long","label":"My broad question (from step 8):","rows":2,"prefill":"__PREFILL_BQ__"}]},
@@ -737,7 +740,7 @@ STEPS.append(dict(
      {"id":"gaptype","type":"multi","label":"What kind of gap have I found?","options":["A place","A group of people","A time period","A text or artwork","A method","An untested disagreement","A combination studied only separately","Not sure yet"]},
      {"id":"gap","type":"long","label":"In one or two sentences: what's missing from the research, and how could my essay help fill that gap?","hint":"Literature essays: write your angle instead (what critics haven't said about your text).","rows":3},
      {"id":"primary","type":"long","label":"Will filling this gap need primary research? If so, what kind?","hint":"Psychology students: the answer must be no. If your gap needs new data, change your gap.","rows":2}]},
-   checklist(["I have annotated at least the number of sources for my subject (see the table above) and moved them to an Annotated category in PowerNotes.",
+   checklist(["I have annotated at least the number of sources for my subject (see the table above) in my RRS or in SourceBook's annotated bibliography.",
               "Each source has a full citation in my chosen style and an annotation (summary, evaluation, connection).",
               "My annotated sources include different perspectives.",
               "I can state the gap my essay could fill (literature essays: my angle).",
