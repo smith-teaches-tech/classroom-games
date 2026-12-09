@@ -1,261 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TOK Semester 1 Grade Calculator</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .calculator {
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .input-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #555;
-        }
-        input, select {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-        input:focus, select:focus {
-            outline: none;
-            border-color: #4CAF50;
-        }
-        button {
-            width: 100%;
-            padding: 15px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        button:hover {
-            background-color: #45a049;
-        }
-        .result {
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #e8f5e9;
-            border-radius: 5px;
-            text-align: center;
-            display: none;
-        }
-        .result.show {
-            display: block;
-        }
-        .final-grade {
-            font-size: 48px;
-            font-weight: bold;
-            color: #2e7d32;
-            margin: 10px 0;
-        }
-        .breakdown {
-            margin-top: 20px;
-            text-align: left;
-            font-size: 14px;
-            color: #666;
-            border-top: 1px solid #ccc;
-            padding-top: 15px;
-        }
-        .breakdown-item {
-            margin: 5px 0;
-        }
-        .weight-info {
-            font-size: 12px;
-            color: #888;
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-radius: 5px;
-        }
-        .modifier-note {
-            background-color: #fff3cd;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
-            font-size: 13px;
-            color: #856404;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>January Predicted Grade — TOK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ox:#6E2028;--ox-l:#9A4149;--ink:#241F1D;--mute:rgba(36,31,29,.62);
+--faint:rgba(36,31,29,.40);--paper:#FBF7F1;--card:#FFFDFA;
+--line:rgba(110,32,40,.22);--line-s:rgba(110,32,40,.42);
+--A:#2F6B4F;--B:#4A5A73;--C:#7A5A2B;--D:#8C3A2E;--E:#5a4a48}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 26px;border-bottom:1px solid var(--line);background:var(--card)}
+.site{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+main{max-width:980px;margin:0 auto;padding:28px 26px 40px}
+.kick{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ox);margin-bottom:10px}
+h1{font-size:44px;font-weight:600;color:var(--ox);line-height:1.06;margin-bottom:10px}
+p{font-size:19px;line-height:1.5;margin-bottom:10px;max-width:72ch}
+.lead{font-size:21px}
+.brief{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ox);border-radius:3px;padding:14px 18px;margin:16px 0 22px}
+.brief .h,.lab{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ox);margin-bottom:6px}
+.brief p{font-size:18px;margin:0 0 6px;max-width:none}
+.brief p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.inp{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 18px 16px;margin-bottom:14px}
+.inp h3{font-size:22px;font-weight:600;margin-bottom:2px}
+.inp .sub{font-size:16.5px;color:var(--mute);font-style:italic;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:"JetBrains Mono",monospace;width:44px;padding:7px 0 5px;border:1px solid var(--line-s);background:none;color:var(--ink);border-radius:2px;cursor:pointer;text-align:center;line-height:1}
+.chip b{display:block;font-size:15px;font-weight:500}
+.chip i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.1em;color:var(--faint);margin-top:4px}
+.chip:hover{border-color:var(--ox)}
+.chip.on{background:var(--ox);border-color:var(--ox);color:var(--paper)}
+.chip.on i{color:rgba(251,247,241,.75)}
+.chip.none{width:auto;padding:7px 10px 5px}
+.chip.none b{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.res{position:sticky;top:16px;background:var(--card);border:1px solid var(--line-s);border-radius:3px;padding:18px 20px}
+.big{font-size:96px;font-weight:600;line-height:.95;color:var(--faint);margin:4px 0 2px}
+.big.A{color:var(--A)}.big.B{color:var(--B)}.big.C{color:var(--C)}.big.D{color:var(--D)}.big.E{color:var(--E)}
+.tot{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute);margin-bottom:12px}
+.work{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.wrow{display:flex;justify-content:space-between;gap:10px;font-size:17px;padding:3px 0}
+.wrow span:last-child{font-family:"JetBrains Mono",monospace;font-size:13px}
+.wrow.sum{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;font-weight:600}
+.bar{position:relative;height:30px;margin:16px 0 4px;display:flex;border-radius:2px;overflow:hidden;border:1px solid var(--line)}
+.seg{display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:10px;color:#fff}
+.mark{position:absolute;top:-6px;width:2px;height:42px;background:var(--ink);transition:left .3s ease;display:none}
+.scale{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--faint)}
+.next{font-size:17px;line-height:1.45;margin-top:12px;padding:10px 12px;background:rgba(110,32,40,.05);border-radius:2px}
+.empty{font-size:17px;color:var(--mute);font-style:italic}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.foot p{font-size:16.5px;color:var(--mute)}
+.reset{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:6px 12px;cursor:pointer;background:none;border:1px solid var(--line-s);color:var(--ox);border-radius:2px}
+.reset:hover{background:var(--ox);color:var(--paper)}
+</style>
 </head>
 <body>
-    <div class="calculator">
-        <h1>TOK Semester 1 Grade Calculator</h1>
-        
-        <div class="input-group">
-            <label for="exhibition">Exhibition Score (out of 10):</label>
-            <select id="exhibition">
-                <option value="">-- Select Score --</option>
-                <option value="0">0</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-            </select>
-        </div>
-        
-        <div class="input-group">
-            <label for="essayScore">Predicted Essay Score (out of 10):</label>
-            <select id="essayScore">
-                <option value="">-- Select Score --</option>
-                <option value="0">0</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-            </select>
-        </div>
-        
-        <div class="input-group">
-            <label for="classGrade">Class Achievement Grade:</label>
-            <select id="classGrade">
-                <option value="">-- Select Grade --</option>
-                <option value="A">A (Excellent)</option>
-                <option value="B">B (Good)</option>
-                <option value="C">C (Satisfactory)</option>
-                <option value="D">D (Mediocre)</option>
-                <option value="E">E (Elementary)</option>
-            </select>
-        </div>
-        
-        <button onclick="calculateGrade()">Calculate Semester Grade</button>
-        
-        <div id="result" class="result">
-            <h2>Semester 1 Grade</h2>
-            <div class="final-grade" id="finalGrade">-</div>
-            <div class="breakdown">
-                <div class="breakdown-item"><strong>Exhibition:</strong> <span id="exhibitionScore"></span></div>
-                <div class="breakdown-item"><strong>Essay (×2):</strong> <span id="essayWeighted"></span></div>
-                <div class="breakdown-item" style="padding-top: 10px; border-top: 1px solid #ddd;"><strong>IB-Style Total:</strong> <span id="ibTotal"></span> / 30</div>
-                <div class="breakdown-item"><strong>Base Grade:</strong> <span id="baseGrade"></span></div>
-                <div class="breakdown-item"><strong>Class Achievement:</strong> <span id="classAchievement"></span></div>
-                <div class="breakdown-item" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd;"><strong>Final Adjusted Grade:</strong> <span id="adjustedGrade"></span></div>
-            </div>
-        </div>
-        
-        <div class="weight-info">
-            <strong>Formula:</strong> Exhibition + (Essay × 2) = Score out of 30<br>
-            <strong>IB Grade Boundaries:</strong> A: 22-30 | B: 17-21 | C: 12-16 | D: 7-11 | E: 0-6
-            <div class="modifier-note">
-                <strong>Class Achievement Modifier:</strong> Class grade can adjust your final grade up or down by one letter grade if there's a significant discrepancy between class performance and assessment scores.
-            </div>
-        </div>
+<header>
+  <span class="site">TOK · Core · Year 2</span>
+  <button class="reset" type="button" id="reset">Start again</button>
+</header>
+<main>
+  <div class="kick">Predicted grade · January</div>
+  <h1>Work out your January TOK grade</h1>
+  <p class="lead">Your TOK grade is built the same way the IB builds it: the essay counts twice as much as the exhibition. You have not written the essay yet, so your two timed TOK writing tasks from this semester stand in for it.</p>
+
+  <div class="brief">
+    <div class="h">How it works</div>
+    <p><b>1.</b> Your essay estimate is the average of your Language essay (out of 10) and your History presentation (a letter, counted as the middle of its range).</p>
+    <p><b>2.</b> The essay counts twice: essay estimate × 2, out of 20.</p>
+    <p><b>3.</b> Add your exhibition mark, out of 10. That gives a total out of 30, the same total the IB uses.</p>
+    <p><b>4.</b> The total gives the letter: A 22–30 · B 16–21 · C 10–15 · D 4–9 · E 0–3.</p>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="inp">
+        <h3>Exhibition</h3>
+        <div class="sub">Your final exhibition mark, out of 10.</div>
+        <div class="chips" data-for="exh"></div>
+      </div>
+      <div class="inp">
+        <h3>Language timed essay</h3>
+        <div class="sub">Out of 10. If you did not sit it, choose "No mark".</div>
+        <div class="chips" data-for="lang" data-none="1"></div>
+      </div>
+      <div class="inp">
+        <h3>History presentation</h3>
+        <div class="sub">"Whose Story Survived?" was graded as a letter. Each letter counts as the middle of its range out of 10: A 9 · B 6.5 · C 4.5 · D 2.5 · E 0.5.</div>
+        <div class="chips" data-for="hist" data-type="letter" data-none="1"></div>
+      </div>
     </div>
 
-    <script>
-        function calculateGrade() {
-            // Get input values
-            const exhibitionScore = parseFloat(document.getElementById('exhibition').value);
-            const essayScore = parseFloat(document.getElementById('essayScore').value);
-            const classGrade = document.getElementById('classGrade').value;
-            
-            // Validate inputs
-            if (isNaN(exhibitionScore)) {
-                alert('Please select an exhibition score.');
-                return;
-            }
-            
-            if (isNaN(essayScore)) {
-                alert('Please select an essay score.');
-                return;
-            }
-            
-            if (!classGrade) {
-                alert('Please select a class achievement grade.');
-                return;
-            }
-            
-            // Calculate IB-style total (Exhibition + Essay×2)
-            const essayWeighted = essayScore * 2;
-            const ibTotal = exhibitionScore + essayWeighted;
-            
-            // Determine base grade from IB boundaries
-            let baseGrade;
-            if (ibTotal >= 22) {
-                baseGrade = 'A';
-            } else if (ibTotal >= 17) {
-                baseGrade = 'B';
-            } else if (ibTotal >= 12) {
-                baseGrade = 'C';
-            } else if (ibTotal >= 7) {
-                baseGrade = 'D';
-            } else {
-                baseGrade = 'E';
-            }
-            
-            // Apply class achievement modifier
-            let finalGrade = baseGrade;
-            const gradeOrder = ['E', 'D', 'C', 'B', 'A'];
-            const baseIndex = gradeOrder.indexOf(baseGrade);
-            const classIndex = gradeOrder.indexOf(classGrade);
-            
-            // If class grade is 2+ levels different, adjust by 1 level
-            if (classIndex - baseIndex >= 2) {
-                // Class performance significantly better, move up 1 grade
-                finalGrade = gradeOrder[Math.min(baseIndex + 1, 4)];
-            } else if (baseIndex - classIndex >= 2) {
-                // Class performance significantly worse, move down 1 grade
-                finalGrade = gradeOrder[Math.max(baseIndex - 1, 0)];
-            }
-            // If difference is 0 or 1 level, no adjustment
-            
-            // Display results
-            document.getElementById('finalGrade').textContent = finalGrade;
-            document.getElementById('exhibitionScore').textContent = exhibitionScore + ' / 10';
-            document.getElementById('essayWeighted').textContent = essayScore + ' × 2 = ' + essayWeighted;
-            document.getElementById('ibTotal').textContent = ibTotal;
-            document.getElementById('baseGrade').textContent = baseGrade;
-            document.getElementById('classAchievement').textContent = classGrade;
-            document.getElementById('adjustedGrade').textContent = finalGrade;
-            
-            document.getElementById('result').classList.add('show');
-        }
-        
-        // Allow Enter key to calculate
-        document.addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') {
-                calculateGrade();
-            }
-        });
-    </script>
+    <aside class="res" aria-live="polite">
+      <div class="lab">January prediction</div>
+      <div class="big" id="big">–</div>
+      <div class="tot" id="tot">Choose your three marks.</div>
+      <div class="bar" aria-hidden="true">
+        <div class="seg" style="flex:4;background:var(--E)">E</div>
+        <div class="seg" style="flex:6;background:var(--D)">D</div>
+        <div class="seg" style="flex:6;background:var(--C)">C</div>
+        <div class="seg" style="flex:6;background:var(--B)">B</div>
+        <div class="seg" style="flex:9;background:var(--A)">A</div>
+        <div class="mark" id="pin"></div>
+      </div>
+      <div class="scale"><span>0</span><span>4</span><span>10</span><span>16</span><span>22</span><span>30</span></div>
+      <div class="work" id="work"><p class="empty">Your working will appear here.</p></div>
+      <div id="next"></div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <p><b>This is a prediction, not a result.</b> Your real TOK grade comes from the IB in July, from your final essay and your exhibition after the IB has checked the school's marking. The exhibition mark can move up or down in that check.</p>
+    <p><b>The essay is two-thirds of the grade.</b> One extra mark on the essay is worth two points on the total. One extra mark on the exhibition is worth one.</p>
+    <p>Grade boundaries are the IB's recent TOK boundaries. They can shift slightly from one exam session to the next.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var BANDS = [[22, 'A'], [16, 'B'], [10, 'C'], [4, 'D'], [0, 'E']];
+  var NEXT = { E: 4, D: 10, C: 16, B: 22 };
+  var state = { exh: null, lang: null, hist: null };
+  // History was graded holistically as a letter: each counts as the middle of its IB range out of 10.
+  var LETTER = { A: 9, B: 6.5, C: 4.5, D: 2.5, E: 0.5 };
+  var histLetter = null;
+
+  function letterOf10(n) { return n >= 8 ? 'A' : n >= 6 ? 'B' : n >= 4 ? 'C' : n >= 2 ? 'D' : 'E'; }
+  function gradeOf(total) { for (var i = 0; i < BANDS.length; i++) if (total >= BANDS[i][0]) return BANDS[i][1]; return 'E'; }
+  function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+
+  document.querySelectorAll('.chips').forEach(function (box) {
+    var key = box.getAttribute('data-for');
+    if (box.getAttribute('data-type') === 'letter') {
+      ['A', 'B', 'C', 'D', 'E'].forEach(function (L) {
+        var lb = document.createElement('button');
+        lb.type = 'button'; lb.className = 'chip'; lb.setAttribute('data-v', L);
+        lb.setAttribute('aria-label', 'Grade ' + L);
+        lb.innerHTML = '<b>' + L + '</b><i>' + LETTER[L] + '</i>';
+        box.appendChild(lb);
+      });
+    } else for (var n = 0; n <= 10; n++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('data-v', String(n));
+      b.setAttribute('aria-label', n + ' out of 10');
+      b.innerHTML = '<b>' + n + '</b><i>' + letterOf10(n) + '</i>';
+      box.appendChild(b);
+    }
+    if (box.getAttribute('data-none')) {
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'chip none'; x.setAttribute('data-v', 'none');
+      x.innerHTML = '<b>No mark</b><i>&nbsp;</i>';
+      box.appendChild(x);
+    }
+    box.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip'); if (!btn) return;
+      box.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); });
+      btn.classList.add('on');
+      var v = btn.getAttribute('data-v');
+      if (LETTER[v] !== undefined) { state[key] = LETTER[v]; histLetter = v; }
+      else state[key] = v === 'none' ? 'none' : Number(v);
+      render();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    state = { exh: null, lang: null, hist: null }; histLetter = null;
+    document.querySelectorAll('.chip.on').forEach(function (c) { c.classList.remove('on'); });
+    render();
+  });
+
+  function render() {
+    var big = document.getElementById('big'), tot = document.getElementById('tot');
+    var work = document.getElementById('work'), next = document.getElementById('next'), pin = document.getElementById('pin');
+    var parts = [state.lang, state.hist].filter(function (v) { return typeof v === 'number'; });
+    var bothNone = state.lang === 'none' && state.hist === 'none';
+    var ready = state.exh !== null && state.lang !== null && state.hist !== null && !bothNone;
+
+    big.className = 'big'; next.innerHTML = ''; pin.style.display = 'none';
+    if (bothNone) {
+      big.textContent = '–';
+      tot.textContent = 'You need at least one of the two writing marks.';
+      work.innerHTML = '<p class="empty">With no Language essay and no History presentation, there is nothing to estimate the essay from. Talk to Mr. Smith.</p>';
+      return;
+    }
+    if (!ready) {
+      big.textContent = '–';
+      var missing = [];
+      if (state.exh === null) missing.push('exhibition');
+      if (state.lang === null) missing.push('Language essay');
+      if (state.hist === null) missing.push('History presentation');
+      tot.textContent = 'Still to choose: ' + missing.join(', ') + '.';
+      work.innerHTML = '<p class="empty">Your working will appear here.</p>';
+      return;
+    }
+
+    var essay = parts.reduce(function (a, b) { return a + b; }, 0) / parts.length;
+    var doubled = essay * 2;
+    var total = doubled + state.exh;
+    var g = gradeOf(total);
+
+    big.textContent = g; big.classList.add(g);
+    tot.textContent = fmt(total) + ' out of 30';
+    pin.style.display = 'block';
+    pin.style.left = 'calc(' + (total / 30 * 100) + '% - 1px)';
+
+    var rows = '';
+    rows += '<div class="wrow"><span>Language essay</span><span>' + (state.lang === 'none' ? 'no mark' : state.lang + ' / 10') + '</span></div>';
+    rows += '<div class="wrow"><span>History presentation</span><span>' + (state.hist === 'none' ? 'no mark' : histLetter + ' (counts as ' + state.hist + ')') + '</span></div>';
+    rows += '<div class="wrow"><span>Essay estimate' + (parts.length === 2 ? ' (average)' : ' (one task only)') + '</span><span>' + fmt(essay) + ' / 10</span></div>';
+    rows += '<div class="wrow"><span>Essay × 2</span><span>' + fmt(doubled) + ' / 20</span></div>';
+    rows += '<div class="wrow"><span>Exhibition</span><span>+ ' + state.exh + ' / 10</span></div>';
+    rows += '<div class="wrow sum"><span>Total</span><span>' + fmt(total) + ' / 30</span></div>';
+    work.innerHTML = rows;
+
+    if (NEXT[g] !== undefined) {
+      var gap = NEXT[g] - total;
+      var up = { E: 'D', D: 'C', C: 'B', B: 'A' }[g];
+      var essayGap = Math.ceil(gap / 2 * 10) / 10;
+      next.innerHTML = '<div class="next">You are <b>' + fmt(gap) + (gap === 1 ? ' point' : ' points') + '</b> from ' + (up === 'A' ? 'an ' : 'a ') + '<b>' + up + '</b>. On the real essay that is about <b>' + fmt(essayGap) + (essayGap === 1 ? ' mark' : ' marks') + '</b> more out of 10, because the essay counts twice.</div>';
+    } else {
+      next.innerHTML = '<div class="next">This is an <b>A</b>. Keep it there: the real essay is two-thirds of the grade.</div>';
+    }
+  }
+})();
+</script>
 </body>
 </html>
