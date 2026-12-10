@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Shape Tells You the Point: Methods of Development</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef; --ink:#1a1a1a; --muted:#555; --rule:#e0dbd0; --accent:#c0392b;
+  --down:#0f766e; --down-l:#ccfbf1; --turn:#92400e; --turn-l:#fef3c7; --side:#b42318; --side-l:#fee4e2;
+  --blue:#1d4e8f; --blue-l:#dbeafe; --purple:#7b2d8b; --purple-l:#f3e8ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.slide{display:none;height:100vh;overflow-y:auto;padding:4.5vh 6vw 9vh}
+.slide.on{display:block}
+.inner{max-width:1180px;margin:0 auto}
+.kicker{font-size:1rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.08;margin-bottom:1rem}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.12;margin-bottom:1.1rem}
+p,li{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.55}
+.lede{color:#333;max-width:1000px}
+.dark{background:var(--ink);color:#fff}
+.dark h1,.dark h2{color:#fff}.dark p,.dark li{color:#ddd}
+.time{position:fixed;top:1.1rem;right:1.4rem;font-size:.85rem;font-weight:700;letter-spacing:.08em;color:#999;text-transform:uppercase}
+.agenda{list-style:none;margin-top:1.5rem;display:grid;gap:.55rem;max-width:760px}
+.agenda li{display:flex;justify-content:space-between;border-bottom:1px solid #444;padding:.45rem 0}
+.agenda li span{color:#aaa;font-weight:600}
+/* chain */
+.chain{display:flex;align-items:stretch;gap:1rem;margin:2rem 0;flex-wrap:wrap}
+.link{flex:1;min-width:230px;background:#fff;border:2px solid var(--rule);border-radius:10px;padding:1.2rem 1.3rem}
+.link b{display:block;font-size:1.5rem;font-family:'DM Serif Display',serif;font-weight:400;margin-bottom:.3rem}
+.link p{font-size:1.1rem;color:#444}
+.arr{display:flex;align-items:center;font-size:2.2rem;color:var(--accent)}
+.link.last{border-color:var(--accent)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1rem}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1.1rem 1.3rem}
+.card .tag{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:.4rem}
+.card p{font-size:clamp(1rem,1.35vw,1.2rem)}
+.ans{display:none;margin-top:.8rem;padding:.7rem .9rem;border-radius:8px;background:#f0fdf4;border-left:4px solid #15803d}
+.ans.show{display:block}
+.ans p,.ans li{font-size:clamp(1rem,1.4vw,1.25rem)}
+.rv{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:20px;padding:.35rem .95rem;cursor:pointer;margin-top:.7rem}
+.rv:hover{background:#f1ece2}
+.rv.done{opacity:.35}
+/* table */
+table.mt{width:100%;border-collapse:collapse;background:#fff;margin-top:.6rem}
+table.mt th{text-align:left;background:var(--ink);color:#fff;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase;padding:.6rem .8rem}
+table.mt td{border-top:1px solid var(--rule);padding:.6rem .8rem;font-size:clamp(1rem,1.4vw,1.2rem);vertical-align:top}
+table.mt td:first-child{font-weight:700;white-space:nowrap}
+table.mt td.sig{color:#555;font-style:italic}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:1.4rem 0}
+.step{background:#fff;border-radius:10px;border-top:6px solid var(--accent);padding:1.2rem 1.3rem}
+.step .n{font-family:'DM Serif Display',serif;font-size:2.6rem;color:var(--accent);line-height:1}
+.step b{display:block;font-size:1.3rem;margin:.3rem 0}
+.frame{background:var(--ink);color:#fff;border-radius:10px;padding:1.1rem 1.4rem;font-size:clamp(1.2rem,1.9vw,1.6rem);font-family:'DM Serif Display',serif}
+.frame i{color:#fca5a5;font-style:normal}
+/* passage */
+.passage{background:#fffdf8;border:1px solid var(--rule);border-radius:10px;padding:1.4rem 1.8rem;font-family:'DM Serif Display',serif;font-size:clamp(1.15rem,1.75vw,1.5rem);line-height:1.6}
+.passage p{font-size:inherit;line-height:inherit;margin-bottom:.9rem}
+.passage p:last-child{margin-bottom:0}
+.src{font-size:.95rem;color:#777;margin-top:.6rem}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .9rem}
+/* highlights (off until toggled) */
+.hl .d{border-radius:4px;padding:0 .15rem;transition:background .2s}
+.hl .d::before{content:attr(data-n);font-family:'DM Sans',sans-serif;font-size:.65em;font-weight:700;vertical-align:super;margin-right:.15rem;color:var(--accent)}
+.hl .d{background:#fcd34d}
+.hl .s{background:var(--down-l);color:#134e4a;border-radius:4px;padding:0 .15rem;font-weight:600}
+/* qa */
+.qa{display:grid;gap:1rem;margin-top:.6rem}
+.q{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1rem 1.3rem}
+.q .qh{font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.q p.qt{font-weight:600;margin:.2rem 0 0}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.6rem}
+.match{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:.9rem 1.1rem}
+.match ol{padding-left:1.4rem}
+.match li{font-size:clamp(.95rem,1.3vw,1.15rem);margin:.2rem 0}
+.chainlist{list-style:none;counter-reset:c}
+.chainlist li{counter-increment:c;padding:.35rem 0 .35rem 2.6rem;position:relative}
+.chainlist li::before{content:counter(c);position:absolute;left:0;top:.3rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--down);color:#fff;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .6rem;border-radius:20px;background:var(--side-l);color:var(--side)}
+a{color:var(--blue)}
+/* nav */
+.navbar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.4rem;background:rgba(247,244,239,.94);border-top:1px solid var(--rule);font-size:.9rem;color:#777}
+.navbar button{font-family:'DM Sans',sans-serif;font-weight:700;border:1.5px solid #bbb;background:#fff;border-radius:6px;padding:.3rem .8rem;cursor:pointer}
+.dots{display:flex;gap:.35rem}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ccc;display:block;cursor:pointer}
+.dots i.on{background:var(--accent)}
+@media (max-width:900px){.cards,.steps,.twocol{grid-template-columns:1fr}.slide{padding:4vh 5vw 12vh}}
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide dark">
+  <div class="inner">
+    <div class="kicker">AP Language · Methods of Development</div>
+    <h1>The Shape Tells You the Point</h1>
+    <p class="lede">Last week you followed a line of reasoning one step at a time. Today you step back and look at the shape of a whole passage, because the shape tells you what the writer wants.</p>
+    <ul class="agenda">
+      <li>One topic, three shapes <span>10 min</span></li>
+      <li>From method to purpose <span>10 min</span></li>
+      <li>Twain: two ways of seeing a river <span>15 min</span></li>
+      <li>Douglass: what reading did <span>15 min</span></li>
+      <li>Practice: Methods Lab <span>15 min</span></li>
+      <li>Imitation writing in PT Write <span>15 min + homework</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 CHAIN -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">Where we are</div>
+    <h2>From transitions to purpose</h2>
+    <div class="chain">
+      <div class="link"><b>Transitions</b><p>Last week. Each one shows the direction of a single step: down, turn, or sideways.</p></div>
+      <div class="arr">→</div>
+      <div class="link"><b>Method</b><p>The pattern those steps make across a whole passage: comparison, cause and effect, definition…</p></div>
+      <div class="arr">→</div>
+      <div class="link last"><b>Purpose</b><p>Writers choose a method because of what they want you to see. Name the method and you are one question away from the main idea.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 HOOK -->
+<section class="slide">
+  <div class="time">10 min</div>
+  <div class="inner">
+    <div class="kicker">Warm-up</div>
+    <h2>Same topic, three shapes. What does each writer want you to think?</h2>
+    <div class="cards">
+      <div class="card"><div class="tag">Writer A</div>
+        <p>My grandmother did her homework at a kitchen table under one lamp, with one book and no one to ask. I do mine with three tabs open, a group chat buzzing, and an answer one search away. She had less help; I have less silence. Her homework was hard because she was alone with it; mine is hard because I never am.</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><p><b>Comparison.</b> The writer wants you to see that homework didn't get easier. The difficulty changed: loneliness became distraction.</p></div></div>
+      <div class="card"><div class="tag">Writer B</div>
+        <p>When teachers assign homework every night, students stay up later to finish it. Tired students absorb less in class the next day, so they need more practice, and the next assignment takes longer still. The work meant to help students learn ends up crowding out the sleep that learning depends on.</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><p><b>Cause and effect.</b> The writer wants you to see that nightly homework defeats its own purpose, and to see the chain that causes it.</p></div></div>
+      <div class="card"><div class="tag">Writer C</div>
+        <p>Homework is not simply work done at home. A worksheet copied from a friend on the bus is done at home, more or less, and teaches nothing. Real homework is practice a student can only do alone: the attempt that fails with no one watching, and the second attempt that doesn't.</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><p><b>Definition.</b> The writer wants to change what counts as homework, so that copied work is no longer included in it.</p></div></div>
+    </div>
+    <p style="margin-top:1.2rem"><b>Same topic, three methods, three different purposes.</b> The method was chosen for the point.</p>
+  </div>
+</section>
+
+<!-- 4 TABLE -->
+<section class="slide">
+  <div class="time">10 min</div>
+  <div class="inner">
+    <div class="kicker">From method to purpose</div>
+    <h2>Each method answers a different question about what the writer wants</h2>
+    <table class="mt">
+      <thead><tr><th>Method</th><th>Signals you'll notice</th><th>The writer usually wants you to…</th></tr></thead>
+      <tbody>
+        <tr><td>Comparison</td><td class="sig">but, however, whereas, conversely, then… now</td><td>see a difference (or a likeness) that matters</td></tr>
+        <tr><td>Cause and effect</td><td class="sig">therefore, as a result, led to, the more… the more</td><td>see what something leads to, or who is responsible</td></tr>
+        <tr><td>Definition</td><td class="sig">is not… it is, in other words, that is</td><td>accept a meaning of a word, and who or what it includes</td></tr>
+        <tr><td>Concession and refutation</td><td class="sig">admittedly, granted, of course… but, nevertheless</td><td>change your mind even though you disagree at first</td></tr>
+        <tr><td>Narration</td><td class="sig">then, one day, when I, afterward</td><td>live through an experience before judging it</td></tr>
+        <tr><td>Exemplification</td><td class="sig">for example, for instance, a list of cases</td><td>believe a pattern is real, not a one-off</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5 ROUTINE -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">The reading routine</div>
+    <h2>Three steps for any passage</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Spot the signals</b><p>Transitions, repeated words, places where the passage shifts or turns.</p></div>
+      <div class="step"><div class="n">2</div><b>Name the method</b><p>What shape do the signals make across the whole passage?</p></div>
+      <div class="step"><div class="n">3</div><b>Ask “why this method?”</b><p>What would the writer lose if the passage had a different shape?</p></div>
+    </div>
+    <div class="frame">By <i>[method]-ing</i> ___ , the writer shows that ___ .</div>
+    <p style="margin-top:1rem;color:#444">On the AP exam, “The passage primarily serves to…” and “The shift in paragraph 3 can best be described as…” are asking you to do step 3.</p>
+  </div>
+</section>
+
+<!-- 6 TWAIN CONTEXT + PASSAGE -->
+<section class="slide">
+  <div class="time">15 min</div>
+  <div class="inner">
+    <div class="kicker">Reading 1 · Mark Twain, <i>Life on the Mississippi</i> (1883)</div>
+    <h2>Two ways of seeing a river</h2>
+    <p class="lede" style="margin-bottom:1rem">Before he was a writer, Twain trained as a steamboat pilot on the Mississippi. A pilot had to learn every mark on the water, because a misread ripple could hide a reef that would sink the boat.</p>
+    <div class="tools"><button class="rv" data-hl="tw">Show matching details</button></div>
+    <div class="passage" id="tw">
+      <p>Now when I had mastered the language of this water and had come to know every trifling feature that bordered the great river as familiarly as I knew the letters of the alphabet, I had made a valuable acquisition. But I had lost something, too. I had lost something which could never be restored to me while I lived. All the grace, the beauty, the poetry had gone out of the majestic river! I still keep in mind a certain wonderful sunset which I witnessed when steamboating was new to me. <span class="d" data-n="1">A broad expanse of the river was turned to blood; in the middle distance the red hue brightened into gold</span>, through which <span class="d" data-n="2">a solitary log came floating</span>, black and conspicuous; in one place <span class="d" data-n="3">a long, slanting mark lay sparkling upon the water</span>; in another <span class="d" data-n="4">the surface was broken by boiling, tumbling rings</span>, that were as many-tinted as an opal; where the ruddy flush was faintest, was <span class="d" data-n="5">a smooth spot that was covered with graceful circles and radiating lines</span>, ever so delicately traced; the shore on our left was densely wooded, and the somber shadow that fell from this forest was broken in one place by <span class="d" data-n="6">a long, ruffled trail that shone like silver</span>; and high above the forest wall <span class="d" data-n="7">a clean-stemmed dead tree waved a single leafy bough</span> that glowed like a flame in the unobstructed splendor that was flowing from the sun. There were graceful curves, reflected images, woody heights, soft distances; and over the whole scene, far and near, the dissolving lights drifted steadily, enriching it, every passing moment, with new marvels of coloring.</p>
+      <p>I stood like one bewitched. I drank it in, in a speechless rapture. The world was new to me, and I had never seen anything like this at home. But as I have said, a day came when I began to cease from noting the glories and the charms which the moon and the sun and the twilight wrought upon the river's face; another day came when I ceased altogether to note them. Then, if that sunset scene had been repeated, I should have looked upon it without rapture, and should have commented upon it, inwardly, after this fashion: <span class="d" data-n="1">This sun means that we are going to have wind to-morrow</span>; <span class="d" data-n="2">that floating log means that the river is rising</span>, small thanks to it; <span class="d" data-n="3">that slanting mark on the water refers to a bluff reef</span> which is going to kill somebody's steamboat one of these nights, if it keeps on stretching out like that; <span class="d" data-n="4">those tumbling 'boils' show a dissolving bar and a changing channel there</span>; <span class="d" data-n="5">the lines and circles in the slick water over yonder are a warning</span> that that troublesome place is shoaling up dangerously; <span class="d" data-n="6">that silver streak in the shadow of the forest is the 'break' from a new snag</span>, and he has located himself in the very best place he could have found to fish for steamboats; <span class="d" data-n="7">that tall dead tree, with a single living branch, is not going to last long</span>, and then how is a body ever going to get through this blind place at night without the friendly old landmark.</p>
+      <p>No, the romance and the beauty were all gone from the river. All the value any feature of it had for me now was the amount of usefulness it could furnish toward compassing the safe piloting of a steamboat. Since those days, I have pitied doctors from my heart. What does the lovely flush in a beauty's cheek mean to a doctor but a 'break' that ripples above some deadly disease. Are not all her visible charms sown thick with what are to him the signs and symbols of hidden decay? Does he ever see her beauty at all, or doesn't he simply view her professionally, and comment upon her unwholesome condition all to himself? And doesn't he sometimes wonder whether he has gained most or lost most by learning his trade?</p>
+    </div>
+    <p class="src">Mark Twain, <i>Life on the Mississippi</i>, Chapter IX. Public domain, via Project Gutenberg. Words to know: acquisition = something gained · conspicuous = easy to see · shoaling = getting shallow · snag = a sunken tree that can rip a hull.</p>
+  </div>
+</section>
+
+<!-- 7 TWAIN DISCUSSION -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">Reading 1 · Discuss</div>
+    <h2>Twain: signals, method, purpose</h2>
+    <div class="qa">
+      <div class="q"><div class="qh">Step 1 · Spot the signals</div><p class="qt">Where does the passage turn? What repeats?</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><ul style="padding-left:1.3rem"><li>“But I had lost something, too.” The turn comes in the second sentence, so the whole passage is built on gain <i>versus</i> loss.</li><li>“But as I have said, a day came…” and “Then… after this fashion:” are where he switches from the first way of seeing to the second.</li><li>The second description walks through <b>the same seven details in the same order</b>: sun, log, slanting mark, boils, circles, silver streak, dead tree. (Press “Show matching details” on the passage slide.)</li></ul></div></div>
+      <div class="q"><div class="qh">Step 2 · Name the method</div><p class="qt">What shape do those signals make?</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><p><b>Comparison.</b> One sunset, seen twice: first as beauty, then as information. The last paragraph widens the comparison by analogy, from the pilot to the doctor.</p></div></div>
+      <div class="q"><div class="qh">Step 3 · Why this method?</div><p class="qt">What would Twain lose if he had just <i>told</i> us he stopped enjoying the river?</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><p>The comparison makes us feel the loss. Every beautiful detail we just enjoyed comes back stripped down to a warning. Using the same details in the same order proves that nothing about the river changed. Only the way he sees it did. The doctor turns one man's story into a question for anyone who learns a trade.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 TWAIN PURPOSE -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">Reading 1 · Write the purpose</div>
+    <h2>Now say it in one sentence</h2>
+    <div class="frame">By <i>[method]-ing</i> ___ , Twain shows that ___ .</div>
+    <p style="margin-top:1rem">Write yours first. Then compare it with the model.</p>
+    <button class="rv">Show a model</button>
+    <div class="ans"><p>By describing the same sunset twice, first as beauty and then as data, Twain shows that expertise can cost us the ability to see wonder, and he leaves open whether the trade was worth it.</p></div>
+    <p style="margin-top:1.3rem;color:#444">Notice that the main idea, <i>knowledge has a cost</i>, is never stated outright. The comparison is what carries it.</p>
+  </div>
+</section>
+
+<!-- 9 DOUGLASS PASSAGE -->
+<section class="slide">
+  <div class="time">15 min</div>
+  <div class="inner">
+    <div class="kicker">Reading 2 · Frederick Douglass, <i>Narrative of the Life of Frederick Douglass</i> (1845)</div>
+    <h2>What reading did</h2>
+    <p class="lede" style="margin-bottom:1rem">Douglass was born into slavery in Maryland and escaped in 1838. Earlier in the <i>Narrative</i>, the man who enslaved him, Master Hugh Auld, stops his wife from teaching the boy to read. Auld warns that reading “would forever unfit him to be a slave” and “would make him discontented and unhappy.” Douglass keeps learning in secret. Here, at about twelve, he finds a book of speeches.</p>
+    <div class="tools"><button class="rv" data-hl="dg">Show the signals</button></div>
+    <div class="passage" id="dg">
+      <p>In the same book, I met with one of Sheridan’s mighty speeches on and in behalf of Catholic emancipation. These were choice documents to me. I read them over and over again with unabated interest. They gave tongue to interesting thoughts of my own soul, which had frequently flashed through my mind, and died away for want of utterance. The moral which I gained from the dialogue was the power of truth over the conscience of even a slaveholder. What I got from Sheridan was a bold denunciation of slavery, and a powerful vindication of human rights. The reading of these documents <span class="s">enabled me</span> to utter my thoughts, and to meet the arguments brought forward to sustain slavery; <span class="s">but while they relieved me of one difficulty, they brought on another</span> even more painful than the one of which I was relieved. <span class="s">The more I read, the more</span> I was led to abhor and detest my enslavers. I could regard them in no other light than a band of successful robbers, who had left their homes, and gone to Africa, and stolen us from our homes, and in a strange land reduced us to slavery. I loathed them as being the meanest as well as the most wicked of men. As I read and contemplated the subject, behold! <span class="s">that very discontentment which Master Hugh had predicted would follow my learning to read had already come</span>, to torment and sting my soul to unutterable anguish. As I writhed under it, I would at times feel that learning to read had been <span class="s">a curse rather than a blessing</span>. <span class="s">It had given me</span> a view of my wretched condition, without the remedy. <span class="s">It opened my eyes</span> to the horrible pit, but to no ladder upon which to get out. In moments of agony, I envied my fellow-slaves for their stupidity. I have often wished myself a beast. I preferred the condition of the meanest reptile to my own. Any thing, no matter what, to get rid of thinking! <span class="s">It was this everlasting thinking</span> of my condition that tormented me. There was no getting rid of it. It was pressed upon me by every object within sight or hearing, animate or inanimate. <span class="s">The silver trump of freedom had roused my soul</span> to eternal wakefulness. Freedom now appeared, to disappear no more forever. It was heard in every sound, and seen in every thing. It was ever present to torment me with a sense of my wretched condition. I saw nothing without seeing it, I heard nothing without hearing it, and felt nothing without feeling it. It looked from every star, it smiled in every calm, breathed in every wind, and moved in every storm.</p>
+      <p>I often found myself regretting my own existence, and wishing myself dead; and <span class="s">but for the hope of being free</span>, I have no doubt but that I should have killed myself, or done something for which I should have been killed. <span class="s">While in this state of mind, I was eager</span> to hear any one speak of slavery. I was a ready listener. Every little while, I could hear something about the abolitionists. It was some time before I found what the word meant. It was always used in such connections as to make it an interesting word to me. If a slave ran away and succeeded in getting clear, or if a slave killed his master, set fire to a barn, or did any thing very wrong in the mind of a slaveholder, it was spoken of as the fruit of <i>abolition.</i> <span class="s">Hearing the word in this connection very often, I set about learning</span> what it meant. The dictionary afforded me little or no help. I found it was “the act of abolishing;” but then I did not know what was to be abolished. Here I was perplexed. I did not dare to ask any one about its meaning, for I was satisfied that it was something they wanted me to know very little about. After a patient waiting, I got one of our city papers, containing an account of the number of petitions from the north, praying for the abolition of slavery in the District of Columbia, and of the slave trade between the States. <span class="s">From this time I understood</span> the words <i>abolition</i> and <i>abolitionist,</i> and always drew near when that word was spoken, expecting to hear something of importance to myself and fellow-slaves. <span class="s">The light broke in upon me by degrees.</span></p>
+    </div>
+    <p class="src">Frederick Douglass, <i>Narrative</i>, Chapter VII. Public domain, via Project Gutenberg. “The same book” is <i>The Columbian Orator</i>, a collection of speeches; it also contains a dialogue in which a slave argues his master into freeing him. Words to know: unabated = undiminished · utterance = being spoken · vindication = defense · abhor = hate · trump = trumpet · abolition = ending slavery · petitions = formal requests to a government. Content note: in the second paragraph Douglass says that without the hope of freedom he would have taken his own life.</p>
+  </div>
+</section>
+
+<!-- 10 DOUGLASS DISCUSSION -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">Reading 2 · Discuss</div>
+    <h2>Douglass: signals, method, purpose</h2>
+    <div class="qa">
+      <div class="q"><div class="qh">Steps 1 and 2 · Trace it</div><p class="qt">Each sentence is caused by the one before it. Put the chain in order.</p>
+        <button class="rv">Reveal the chain</button>
+        <div class="ans"><ol class="chainlist">
+          <li>He reads speeches that put his own thoughts into words.</li>
+          <li>He can now answer the arguments for slavery. (“enabled me”)</li>
+          <li>The more he reads, the more he hates his enslavers. (“The more I read, the more”)</li>
+          <li>The discontent Auld predicted arrives. (“had already come”)</li>
+          <li>Reading feels like a curse: he can see his condition but has no way out. (“It had given me… without the remedy”)</li>
+          <li>He cannot stop thinking, and freedom is everywhere he looks. (“everlasting thinking”)</li>
+          <li>Despair, held off only by hope. (“but for the hope of being free”)</li>
+          <li>That state of mind makes him listen for any talk of slavery. (“While in this state of mind, I was eager”)</li>
+          <li>He hears “abolition” used again and again, and sets out to learn what it means. (“Hearing the word… I set about learning”)</li>
+          <li>A newspaper teaches him the word, and he starts to understand that people are working to end slavery. (“The light broke in upon me by degrees.”)</li>
+        </ol><p style="margin-top:.6rem"><b>Method: cause and effect</b>, carried by narration (a story told in order).</p></div></div>
+      <div class="q"><div class="qh">Step 3 · Why this method?</div><p class="qt">Auld predicted that reading would make Douglass “discontented.” Was Auld right? Why would Douglass admit that?</p>
+        <button class="rv">Reveal</button>
+        <div class="ans"><p>Auld was right, and that is the argument. The chain proves that learning leads straight to wanting freedom, so slavery could only survive by keeping people ignorant. By admitting how much reading made him suffer (“a curse rather than a blessing,” even wishing himself dead), Douglass makes the chain more believable, and he turns the slaveholder's own prediction into evidence against slavery. And the chain doesn't stop at despair. The same hunger to understand that tormented him leads him to the word “abolition,” and “the light broke in.”</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DOUGLASS PURPOSE -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">Reading 2 · Write the purpose</div>
+    <h2>Now say it in one sentence</h2>
+    <div class="frame">By <i>[method]-ing</i> ___ , Douglass shows that ___ .</div>
+    <button class="rv" style="margin-top:1.2rem">Show a model</button>
+    <div class="ans"><p>By tracing each step from reading, to despair, to the word “abolition,” Douglass shows that literacy and slavery cannot exist together, which is exactly why slaveholders forbade it.</p></div>
+  </div>
+</section>
+
+<!-- 12 METHODS COMBINE -->
+<section class="slide">
+  <div class="inner">
+    <div class="kicker">One more thing</div>
+    <h2>Methods combine. Look for the one that carries the argument.</h2>
+    <div class="cards">
+      <div class="card"><div class="tag">Twain</div><p><b>Comparison</b> carries it.<br>Description makes it vivid. The doctor <b>analogy</b> widens it.</p></div>
+      <div class="card"><div class="tag">Douglass</div><p><b>Cause and effect</b> carries it.<br><b>Narration</b> puts the steps in order.</p></div>
+      <div class="card"><div class="tag">Your practice: Newman and Emerson</div><p>Newman builds a <b>definition</b> out of a list of behaviors. Emerson answers an <b>objection</b> with a list of <b>examples</b>. Find the one that carries the argument.</p></div>
+    </div>
+    <p style="margin-top:1.3rem">When an AP question asks what a passage “primarily” does, it is asking for the method that carries the argument, not one that only supports it.</p>
+  </div>
+</section>
+
+<!-- 13 PRACTICE -->
+<section class="slide dark">
+  <div class="time">15 min</div>
+  <div class="inner">
+    <div class="kicker">Practice</div>
+    <h2>Methods Lab</h2>
+    <p class="lede">Two new passages, on your own: John Henry Newman's definition of a gentleman and Ralph Waldo Emerson on consistency. Use the three steps, then answer the AP-style questions.</p>
+    <p style="margin-top:1.4rem;font-size:1.6rem;font-weight:600;color:#fff">smith-teaches-tech.github.io/classroom-games/ap-lang/methods-lab/</p>
+  </div>
+</section>
+
+<!-- 14 IMITATION -->
+<section class="slide">
+  <div class="time">15 min + homework</div>
+  <div class="inner">
+    <div class="kicker">Write · in PaperTrail Write</div>
+    <h2>Borrow a shape</h2>
+    <p class="lede">Choose one writer's structure and use it for a topic of your own. The task sheet is in PT Write. If you don't finish in class, finish it for homework.</p>
+    <div class="cards">
+      <div class="card"><div class="tag">Like Twain · Comparison</div><p><b>Two Ways of Seeing.</b> Describe something as a beginner sees it, then the same details, in the same order, as an expert sees them. End with what was gained or lost.</p></div>
+      <div class="card"><div class="tag">Like Douglass · Cause and effect</div><p><b>The More I…, the More I….</b> Trace a chain where learning or doing one thing led, step by step, to something you didn't expect.</p></div>
+      <div class="card"><div class="tag">Like Newman · Definition</div><p><b>Almost a Definition.</b> “It is almost a definition of a ___ to say she is one who ___.” Build the portrait from behaviors, then quietly limit it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 EXIT -->
+<section class="slide dark">
+  <div class="inner">
+    <div class="kicker">Exit ticket</div>
+    <h2>Under your imitation, write the purpose sentence for your own piece.</h2>
+    <div class="frame" style="background:#333">By <i>[method]-ing</i> ___ , I show that ___ .</div>
+    <p style="margin-top:1.2rem">If you can't fill in the second blank, your piece has a shape but no point yet. Revise until you can.</p>
+  </div>
+</section>
+
+<div class="navbar">
+  <button id="prev">← Prev</button>
+  <div class="dots" id="dots"></div>
+  <span><span id="count"></span> · ← → to move · F full screen</span>
+  <button id="next">Next →</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll(".slide")), cur=0;
+  var dots=document.getElementById("dots");
+  slides.forEach(function(s,i){ var d=document.createElement("i"); d.title="Slide "+(i+1); d.onclick=function(){go(i)}; dots.appendChild(d); });
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ s.classList.toggle("on", j===cur); });
+    [].forEach.call(dots.children,function(d,j){ d.classList.toggle("on", j===cur); });
+    document.getElementById("count").textContent=(cur+1)+" / "+slides.length;
+    slides[cur].scrollTop=0;
+    try{ history.replaceState(null,"","#"+(cur+1)); }catch(e){}
+  }
+  document.getElementById("prev").onclick=function(){go(cur-1)};
+  document.getElementById("next").onclick=function(){go(cur+1)};
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); go(cur+1); }
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); go(cur-1); }
+    else if(e.key==="Home"){ go(0); } else if(e.key==="End"){ go(slides.length-1); }
+    else if(e.key==="f"||e.key==="F"){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(err){} }
+  });
+  // reveal buttons: each reveals the next .ans sibling; highlight toggles
+  [].forEach.call(document.querySelectorAll(".rv"),function(b){
+    b.onclick=function(){
+      var hl=b.getAttribute("data-hl");
+      if(hl){ var el=document.getElementById(hl); el.classList.toggle("hl"); b.classList.toggle("done", el.classList.contains("hl")); return; }
+      var a=b.nextElementSibling; while(a && !a.classList.contains("ans")) a=a.nextElementSibling;
+      if(a){ a.classList.toggle("show"); b.classList.toggle("done", a.classList.contains("show")); }
+    };
+  });
+  var start=parseInt((location.hash||"").slice(1),10); go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>

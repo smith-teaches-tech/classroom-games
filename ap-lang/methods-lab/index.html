@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methods Lab: The Shape Tells You the Point</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--surface:#fff;--ink:#1a1a1a;--muted:#555;--rule:#e0dbd0;--accent:#c0392b;--ok:#15803d;--ok-l:#dcfce7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+header{background:var(--ink);color:#fff;padding:2.2rem 3rem 1.8rem}
+header h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:2.2rem;letter-spacing:-.02em}
+header p{color:#aaa;font-size:.95rem;font-weight:300}
+nav{background:#111;display:flex;flex-wrap:wrap;padding:0 2rem;border-bottom:3px solid var(--accent)}
+nav button{background:none;border:none;color:#888;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.95rem 1rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px}
+nav button:hover{color:#ccc}
+nav button.active{color:#fff;border-bottom-color:var(--accent)}
+nav button .tick{color:#4ade80;margin-left:.3rem}
+main{max-width:1000px;margin:0 auto;padding:2.2rem 1.6rem 4rem}
+.panel{display:none}.panel.active{display:block}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.75rem;margin-bottom:.5rem}
+h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.3rem;margin:1.5rem 0 .6rem}
+.intro{background:var(--ink);color:#fff;border-radius:8px;padding:1.6rem 2rem;margin-bottom:1.6rem}
+.intro h2{color:#fff}
+.intro p{color:#d4d4d4;font-weight:300}
+.intro p+p{margin-top:.6rem}
+.intro .q{margin-top:.9rem;color:#fff;font-style:italic;border-left:3px solid var(--accent);padding-left:1rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1.3rem 1.5rem;margin-bottom:1.2rem}
+.card-h{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
+.passage{font-family:'DM Serif Display',serif;font-size:1.12rem;line-height:1.75;background:#fffdf8;border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1.4rem}
+.passage p+p{margin-top:.8rem}
+.passage .num{font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:700;color:var(--accent);vertical-align:super;margin-right:.15rem}
+.note{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+.qprompt{font-weight:600;margin-bottom:.2rem}
+.opts{display:flex;flex-direction:column;gap:.45rem;margin-top:.6rem}
+.opt{text-align:left;font-family:'DM Sans',sans-serif;font-size:.95rem;border:1.5px solid var(--rule);background:#fff;border-radius:6px;padding:.6rem .9rem;cursor:pointer;line-height:1.5;color:var(--ink)}
+.opt:hover{border-color:#94a3b8}
+.opt .key{display:inline-block;font-weight:700;width:1.5rem;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.wrong{border-color:#c2410c;background:#fff7ed}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:6px;font-size:.95rem}
+.fb.show{display:block}
+.fb.good{background:var(--ok-l);border-left:4px solid var(--ok)}
+.fb.bad{background:#fff7ed;border-left:4px solid #c2410c}
+table.mt{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
+table.mt th{text-align:left;background:var(--ink);color:#fff;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;padding:.55rem .7rem}
+table.mt td{border-top:1px solid var(--rule);padding:.5rem .7rem;vertical-align:top}
+table.mt td:first-child{font-weight:700;white-space:nowrap}
+table.mt td.sig{color:#555;font-style:italic}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+.step{background:#fff;border:1px solid var(--rule);border-top:5px solid var(--accent);border-radius:8px;padding:1rem 1.1rem}
+.step b{display:block;margin-bottom:.2rem}
+.frame{background:var(--ink);color:#fff;border-radius:8px;padding:.9rem 1.2rem;font-family:'DM Serif Display',serif;font-size:1.25rem}
+.frame i{color:#fca5a5;font-style:normal}
+.opt3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.opt3 .card{margin:0;border-top:4px solid var(--accent)}
+.opt3 .card ol{padding-left:1.2rem;font-size:.93rem}
+.opt3 .card li{margin:.25rem 0}
+.score{font-weight:600;margin-top:.6rem}
+a{color:#1d4e8f}
+@media (max-width:820px){header{padding:1.6rem 1.3rem}nav{padding:0 .5rem}nav button{padding:.7rem .55rem;font-size:.7rem}.steps,.opt3{grid-template-columns:1fr}table.mt td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Methods Lab: The Shape Tells You the Point</h1>
+  <p>AP Language · Methods of development · From method to purpose</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- HOW IT WORKS -->
+<section class="panel" id="p-how">
+  <div class="intro">
+    <h2>How It Works</h2>
+    <p>Writers don't pick a method of development first. They pick it because of what they want you to see. So once you can name the method, you're one question away from the purpose and the main idea.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1. Spot the signals</b>Transitions, repeated words, places where the passage shifts or turns.</div>
+    <div class="step"><b>2. Name the method</b>What shape do the signals make across the whole passage?</div>
+    <div class="step"><b>3. Ask “why this method?”</b>What would the writer lose if the passage had a different shape?</div>
+  </div>
+  <div class="frame">By <i>[method]-ing</i> ___ , the writer shows that ___ .</div>
+  <h3>Method → purpose</h3>
+  <table class="mt">
+    <thead><tr><th>Method</th><th>Signals you'll notice</th><th>The writer usually wants you to…</th></tr></thead>
+    <tbody>
+      <tr><td>Comparison</td><td class="sig">but, however, whereas, conversely, then… now</td><td>see a difference (or a likeness) that matters</td></tr>
+      <tr><td>Cause and effect</td><td class="sig">therefore, as a result, led to, the more… the more</td><td>see what something leads to, or who is responsible</td></tr>
+      <tr><td>Definition</td><td class="sig">is not… it is, in other words, that is</td><td>accept a meaning of a word, and who or what it includes</td></tr>
+      <tr><td>Concession and refutation</td><td class="sig">admittedly, granted, of course… but, nevertheless</td><td>change your mind even though you disagree at first</td></tr>
+      <tr><td>Narration</td><td class="sig">then, one day, when I, afterward</td><td>live through an experience before judging it</td></tr>
+      <tr><td>Exemplification</td><td class="sig">for example, for instance, a list of cases</td><td>believe a pattern is real, not a one-off</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Methods combine. When a question asks what a passage “primarily” does, look for the method that carries the argument, not one that only supports it.</p>
+</section>
+
+<!-- NEWMAN -->
+<section class="panel" id="p-newman">
+  <div class="intro">
+    <h2>Newman: A Definition</h2>
+    <p>John Henry Newman (1801–1890) was an English priest and educator. In <i>The Idea of a University</i> (1852) he describes what a university education produces. Read the passage and run the three steps before you answer.</p>
+  </div>
+  <div class="card">
+    <div class="card-h">John Henry Newman, The Idea of a University, Discourse VIII</div>
+    <div class="passage"><p><span class="num">1</span>Hence it is that it is almost a definition of a gentleman to say he is one who never inflicts pain. <span class="num">2</span>This description is both refined and, as far as it goes, accurate. <span class="num">3</span>He is mainly occupied in merely removing the obstacles which hinder the free and unembarrassed action of those about him; and he concurs with their movements rather than takes the initiative himself. <span class="num">4</span>His benefits may be considered as parallel to what are called comforts or conveniences in arrangements of a personal nature: like an easy chair or a good fire, which do their part in dispelling cold and fatigue, though nature provides both means of rest and animal heat without them. <span class="num">5</span>The true gentleman in like manner carefully avoids whatever may cause a jar or a jolt in the minds of those with whom he is cast;—all clashing of opinion, or collision of feeling, all restraint, or suspicion, or gloom, or resentment; his great concern being to make every one at their ease and at home. <span class="num">6</span>He has his eyes on all his company; he is tender towards the bashful, gentle towards the distant, and merciful towards the absurd; he can recollect to whom he is speaking; he guards against unseasonable allusions, or topics which may irritate; he is seldom prominent in conversation, and never wearisome. <span class="num">7</span>He makes light of favours while he does them, and seems to be receiving when he is conferring. <span class="num">8</span>He never speaks of himself except when compelled, never defends himself by a mere retort, he has no ears for slander or gossip, is scrupulous in imputing motives to those who interfere with him, and interprets every thing for the best. <span class="num">9</span>He is never mean or little in his disputes, never takes unfair advantage, never mistakes personalities or sharp sayings for arguments, or insinuates evil which he dare not say out. <span class="num">10</span>From a long-sighted prudence, he observes the maxim of the ancient sage, that we should ever conduct ourselves towards our enemy as if he were one day to be our friend. <span class="num">11</span>He has too much good sense to be affronted at insults, he is too well employed to remember injuries, and too indolent to bear malice.</p></div>
+    <p class="note">Public domain, via Project Gutenberg. Sentence numbers added. Words to know: concurs = goes along · conferring = giving · imputing = assigning · insinuates = hints · affronted = offended · indolent = lazy · malice = ill will.</p>
+  </div>
+  <div id="qNewman"></div>
+</section>
+
+<!-- EMERSON -->
+<section class="panel" id="p-emerson">
+  <div class="intro">
+    <h2>Emerson: An Objection, Answered</h2>
+    <p>Ralph Waldo Emerson (1803–1882) was an American essayist. “Self-Reliance” (1841) urges readers to trust their own judgment over the expectations of others. Read the passage and run the three steps before you answer.</p>
+  </div>
+  <div class="card">
+    <div class="card-h">Ralph Waldo Emerson, “Self-Reliance” (1841)</div>
+    <div class="passage">
+      <p>The other terror that scares us from self-trust is our consistency; a reverence for our past act or word because the eyes of others have no other data for computing our orbit than our past acts, and we are loath to disappoint them.</p>
+      <p>But why should you keep your head over your shoulder? Why drag about this corpse of your memory, lest you contradict somewhat you have stated in this or that public place? Suppose you should contradict yourself; what then? It seems to be a rule of wisdom never to rely on your memory alone, scarcely even in acts of pure memory, but to bring the past for judgment into the thousand-eyed present, and live ever in a new day. […]</p>
+      <p>A foolish consistency is the hobgoblin of little minds, adored by little statesmen and philosophers and divines. With consistency a great soul has simply nothing to do. He may as well concern himself with his shadow on the wall. Speak what you think now in hard words and to-morrow speak what to-morrow thinks in hard words again, though it contradict every thing you said to-day.—‘Ah, so you shall be sure to be misunderstood.’—Is it so bad then to be misunderstood? Pythagoras was misunderstood, and Socrates, and Jesus, and Luther, and Copernicus, and Galileo, and Newton, and every pure and wise spirit that ever took flesh. To be great is to be misunderstood.</p>
+    </div>
+    <p class="note">Public domain, via Project Gutenberg. “[…]” marks where text was cut. Words to know: loath = unwilling · keep your head over your shoulder = keep looking back · hobgoblin = a mischievous spirit, a bogeyman · divines = religious leaders.</p>
+  </div>
+  <div id="qEmerson"></div>
+</section>
+
+<!-- IMITATE -->
+<section class="panel" id="p-imitate">
+  <div class="intro">
+    <h2>Imitate: Borrow a Shape</h2>
+    <p>Choose one writer's structure and use it for a topic of your own. Write in <b>PaperTrail Write</b>, with the <a href="imitation-task.pdf" target="_blank" style="color:#93c5fd">task sheet (PDF)</a> open beside it. If you don't finish in class, finish it for homework.</p>
+    <p class="q">Under your piece, write: By [method]-ing ___ , I show that ___ .</p>
+  </div>
+  <div class="opt3">
+    <div class="card"><div class="card-h">Like Twain · Comparison</div><b>Two Ways of Seeing</b>
+      <ol><li>Describe something as a beginner sees it: at least five specific details.</li><li>Turn: “But a day came when…”</li><li>Describe the same details, in the same order, as an expert sees them.</li><li>End with what was gained, what was lost, or both.</li></ol>
+      <p class="note">Ideas: a football pitch, a chess board, a kitchen, a recipe, a guitar, a math problem, a city you moved to.</p></div>
+    <div class="card"><div class="card-h">Like Douglass · Cause and effect</div><b>The More I…, the More I…</b>
+      <ol><li>Start with one thing you learned or began to do.</li><li>Show what it made possible.</li><li>Turn: what it brought on that you didn't expect.</li><li>Follow the chain step by step (“the more I…, the more I…”), and be honest about the cost.</li></ol>
+      <p class="note">Ideas: learning a language, getting a phone, joining a team, reading the news, learning to cook.</p></div>
+    <div class="card"><div class="card-h">Like Newman · Definition</div><b>Almost a Definition</b>
+      <ol><li>Open: “It is almost a definition of a ___ to say she is one who ___.”</li><li>Qualify it once: “as far as it goes.”</li><li>Build the portrait from behaviors: “She never… She is too… to…”</li><li>End with a sentence that quietly limits the praise.</li></ol>
+      <p class="note">Ideas: a good teammate, a true friend, a good student, a gamer, a good guest.</p></div>
+  </div>
+</section>
+
+</main>
+<script>
+var KEY="methods-lab-v1";
+var st={done:{}}; try{ var r=localStorage.getItem(KEY); if(r) st=JSON.parse(r); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+var TABS=[{k:"how",n:"How It Works"},{k:"newman",n:"Newman: Definition"},{k:"emerson",n:"Emerson: Objection"},{k:"imitate",n:"Imitate"}];
+var cur=0;
+function renderNav(){
+  $("nav").innerHTML=TABS.map(function(t,i){ return '<button data-t="'+i+'" class="'+(i===cur?'active':'')+'">'+(i+1)+'. '+t.n+(st.done[t.k]?'<span class="tick">✓</span>':'')+'</button>'; }).join("");
+  [].forEach.call($("nav").querySelectorAll("button"),function(b){ b.onclick=function(){ show(+b.getAttribute("data-t")); }; });
+}
+function show(i){ cur=i; [].forEach.call(document.querySelectorAll(".panel"),function(p){ p.classList.toggle("active", p.id==="p-"+TABS[i].k); }); renderNav(); window.scrollTo(0,0); }
+function markDone(k){ if(!st.done[k]){ st.done[k]=true; save(); renderNav(); } }
+
+/* Each question: q, o:[{t, fb}], a = index of the correct option. Five options, AP style. */
+var NEWMAN=[
+ {q:"The passage primarily develops its subject by",
+  a:1, o:[
+   {t:"narrating a single encounter with a gentleman", fb:"There is no story here: no time, no place, no event. Every sentence is general (“He never…”, “he is…”). Look at how the passage is built sentence by sentence."},
+   {t:"defining a type of person through a series of characteristic behaviors", fb:"Yes. Sentence 1 says it is “almost a definition,” and every sentence after it adds a behavior: he never inflicts pain, he avoids a “jar or a jolt,” he never speaks of himself. The portrait is the definition."},
+   {t:"contrasting the gentleman with the Christian", fb:"Newman makes that contrast elsewhere in the book, but this passage never mentions it. Stay inside the passage: what is every sentence doing?"},
+   {t:"tracing the causes that turn a person into a gentleman", fb:"The passage describes what the gentleman does, not what produced him. Look for cause-and-effect signals (as a result, led to). There aren't any."},
+   {t:"conceding a series of objections to an earlier definition", fb:"“As far as it goes” limits the definition, but nobody raises an objection and nothing is answered. That's a qualification, not a concession."}]},
+ {q:"In sentence 2, the phrase “as far as it goes” primarily serves to",
+  a:1, o:[
+   {t:"express unqualified admiration for the gentleman", fb:"“As far as it goes” is a qualification, which is the opposite of unqualified. What does the phrase hold back?"},
+   {t:"signal that the description is accurate but incomplete", fb:"Yes. Newman grants that the definition is “accurate,” then quietly limits it. That small phrase warns the reader that something important is missing from the portrait."},
+   {t:"admit that the definition he just gave is mistaken", fb:"He calls the description “accurate,” so he isn't retracting it. He's saying it doesn't reach far enough."},
+   {t:"introduce the comparison to an easy chair", fb:"The easy chair comes two sentences later. The phrase is attached to the word “accurate” in sentence 2."},
+   {t:"shift the passage from definition to narration", fb:"No story begins after sentence 2. The passage keeps defining, one behavior at a time."}]},
+ {q:"The comparison in sentence 4 (“like an easy chair or a good fire”) suggests that the gentleman's benefits are",
+  a:1, o:[
+   {t:"essential to the survival of the people around him", fb:"Reread the end of sentence 4: “nature provides both means of rest and animal heat without them.” People survive without easy chairs."},
+   {t:"pleasant comforts that people could manage without", fb:"Yes. An easy chair and a fire make life more comfortable, but “nature provides” rest and warmth anyway. The gentleman makes life easier, but nothing depends on him. The praise has a limit built into it."},
+   {t:"old-fashioned luxuries that are no longer needed", fb:"Nothing in the comparison is about time or fashion. Focus on what the chair and the fire do, and what nature provides “without them.”"},
+   {t:"available only to the wealthy", fb:"Money doesn't come up. The key words are “comforts or conveniences” and “without them.”"},
+   {t:"dangerous when relied on too heavily", fb:"The comparison doesn't warn about danger. It measures how necessary the comforts are, and the answer is: not very."}]},
+ {q:"The final clause, “too indolent to bear malice” (sentence 11), has which effect?",
+  a:1, o:[
+   {t:"It praises the gentleman's energy and hard work.", fb:"“Indolent” means lazy, the opposite of energetic."},
+   {t:"It suggests that even the gentleman's virtues may come from ease rather than effort.", fb:"Yes. Not holding a grudge sounds noble, until Newman says the gentleman is simply too lazy to keep one. Ending on that word undercuts the praise. It's another quiet limit, like “as far as it goes.”"},
+   {t:"It reveals that the gentleman secretly holds grudges.", fb:"The clause says he does not “bear malice.” The surprise is the reason he doesn't, not a hidden grudge."},
+   {t:"It contradicts every earlier sentence in the passage.", fb:"It doesn't reverse the portrait. He still avoids giving pain. It changes how admirable that seems."},
+   {t:"It shows that his forgiveness comes from religious faith.", fb:"No faith is mentioned. The reason given is “indolent,” which is about temperament, not belief."}]},
+ {q:"Elsewhere in the same book, Newman writes: “Liberal Education makes not the Christian, not the Catholic, but the gentleman.” In light of that statement, the purpose of this definition is most likely to",
+  a:1, o:[
+   {t:"persuade readers that being a gentleman is the highest human goal", fb:"Newman says the gentleman's qualities are “no guarantee for sanctity or even for conscientiousness.” He admires the gentleman without making him the highest goal. Notice all the quiet limits in the passage."},
+   {t:"show precisely what a university education produces, and by implication what it cannot produce", fb:"Yes. The definition shows exactly what education can produce: courtesy, tact, and fairness in argument. Its quiet limits (“as far as it goes,” the easy chair, “indolent”) point to what education cannot produce: goodness. The method of definition lets Newman draw that line."},
+   {t:"mock gentlemen as useless and vain", fb:"The portrait is mostly admiring: tender, gentle, merciful, fair. The limits are quiet, not mocking. Look for qualification, not ridicule."},
+   {t:"argue that universities should stop teaching manners", fb:"Newman calls these qualities “the objects of a University.” He defends teaching them; he just won't let them pass for virtue."},
+   {t:"tell the story of Newman's own education", fb:"There is no autobiography here. The passage is a general portrait of “a gentleman.”"}]}
+];
+var EMERSON=[
+ {q:"The sentence “‘Ah, so you shall be sure to be misunderstood.’” functions primarily to",
+  a:0, o:[
+   {t:"voice an objection a cautious reader might raise, so that the writer can answer it", fb:"Yes. The quotation marks and dashes mark it as someone else's voice: the worried reader. Emerson lets the objection speak, then answers it at once with a question and a list of examples. That's concession and refutation."},
+   {t:"admit a weakness in the argument that the writer cannot answer", fb:"Emerson answers the objection in the very next sentence (“Is it so bad then to be misunderstood?”). An unanswered admission would just sit there."},
+   {t:"quote a respected authority who supports the writer's view", fb:"The speaker isn't named, and the line argues against Emerson's advice, not for it. Whose voice is it?"},
+   {t:"summarize the argument of the whole passage", fb:"The line raises a doubt about the argument rather than summing it up. The summary comes at the end: “To be great is to be misunderstood.”"},
+   {t:"introduce a story from Emerson's own life", fb:"No story follows. A question and a list of famous names follow."}]},
+ {q:"The list of names that begins “Pythagoras was misunderstood” primarily serves to",
+  a:1, o:[
+   {t:"show that great thinkers always kept their earlier views", fb:"The opposite. These are people whose ideas broke with what came before. That's why they were misunderstood."},
+   {t:"turn the feared consequence into evidence of greatness", fb:"Yes. The objection says that being misunderstood is a risk. The list shows that the greatest minds in history were misunderstood, so being misunderstood becomes a sign that you are in good company. Exemplification is how he refutes the objection."},
+   {t:"present a chronological history of science", fb:"The list includes philosophers and religious figures, not only scientists. And it isn't telling a history; it's proving a point."},
+   {t:"appeal mainly to religious authority", fb:"Jesus and Luther are on the list, but so are Pythagoras, Copernicus, Galileo and Newton. What do all of them have in common?"},
+   {t:"illustrate the dangers of contradicting oneself", fb:"Emerson is defending contradiction. The list makes being misunderstood look like an honor, not a danger."}]},
+ {q:"The final sentence, “To be great is to be misunderstood,” is best described as",
+  a:0, o:[
+   {t:"a generalization drawn from the examples that reverses the original objection", fb:"Yes. The examples lead to a general rule, and the rule turns the objection upside down: being misunderstood was supposed to be the cost, and now it's the mark of greatness."},
+   {t:"a concession that the objection was correct", fb:"Emerson agrees that you'll be misunderstood, but he changes what that means. A concession would grant that the objection is a real problem."},
+   {t:"a definition that introduces the topic of the passage", fb:"It comes at the end, not the beginning, and it follows from the examples rather than setting them up."},
+   {t:"a new claim unrelated to the rest of the passage", fb:"It completes the answer to the objection two sentences earlier, so it's directly related."},
+   {t:"a quotation from one of the thinkers listed", fb:"Nothing marks it as a quotation. It's Emerson's own conclusion."}]},
+ {q:"The phrase “this corpse of your memory” presents loyalty to one's past statements as",
+  a:0, o:[
+   {t:"dead weight that a person drags along", fb:"Yes. “Drag about this corpse” makes the past something lifeless and heavy that slows you down. The image makes his advice, to let go of the past, feel like relief."},
+   {t:"a treasure to be carefully protected", fb:"A corpse that you have to “drag about” isn't treasured."},
+   {t:"a danger mainly to other people", fb:"The corpse burdens the person dragging it, not anyone else."},
+   {t:"the main source of wisdom", fb:"Emerson says the opposite: wisdom is “never to rely on your memory alone.”"},
+   {t:"something that will eventually come back to life", fb:"Nothing in the image suggests a return. He wants you to “live ever in a new day.”"}]},
+ {q:"Overall, the passage develops its argument mainly by",
+  a:1, o:[
+   {t:"defining “consistency” in precise, technical terms", fb:"Consistency is described in sentence 1, but the argument is carried by what comes after: questions, an objection, and an answer."},
+   {t:"anticipating an objection to its advice and answering it with examples", fb:"Yes. Emerson gives advice (contradict yourself if you must), lets a worried reader object (“you shall be sure to be misunderstood”), and answers with a list of great minds. Concession and refutation carry the argument, and exemplification supplies the proof."},
+   {t:"narrating the occasions when Emerson contradicted himself", fb:"Emerson tells no stories about himself here. He addresses “you.”"},
+   {t:"comparing two different kinds of memory", fb:"Memory appears in sentence 2, but the passage never sets two kinds side by side."},
+   {t:"tracing the consequences of nonconformity for a whole society", fb:"The passage is about one person's courage to change their mind, not about effects on society."}]}
+];
+function renderQs(box, Q, key){
+  var letters="ABCDE", h="";
+  Q.forEach(function(q,i){ h+='<div class="card"><div class="card-h">Question '+(i+1)+'</div><div class="qprompt">'+q.q+'</div><div class="opts" id="'+key+'o'+i+'"></div><div class="fb" id="'+key+'f'+i+'"></div></div>'; });
+  h+='<div class="score" id="'+key+'score"></div>';
+  box.innerHTML=h;
+  var right=0, firstTry=0;
+  Q.forEach(function(q,i){
+    var ob=$(key+"o"+i), fb=$(key+"f"+i), tried=false;
+    // fixed (seeded) shuffle: same order for every student, so "the answer is C" means the same thing in class
+    var order=[0,1,2,3,4], seed=(i+1)*7919+key.length*104729;
+    for(var s=order.length-1;s>0;s--){ seed=(seed*16807)%2147483647; var r=seed%(s+1); var tmp=order[s]; order[s]=order[r]; order[r]=tmp; }
+    order.forEach(function(j,pos){
+      var o=q.o[j];
+      var b=document.createElement("button"); b.className="opt";
+      b.innerHTML='<span class="key">'+letters[pos]+'</span>'+o.t;
+      b.onclick=function(){
+        var ok=j===q.a;
+        fb.className="fb show "+(ok?"good":"bad"); fb.innerHTML=o.fb;
+        if(ok){
+          b.classList.add("right"); [].forEach.call(ob.querySelectorAll(".opt"),function(x){ x.disabled=true; });
+          right++; if(!tried) firstTry++;
+          if(right===Q.length){ $(key+"score").textContent="Done. Correct on the first try: "+firstTry+" of "+Q.length+"."; markDone(key); }
+        } else { b.classList.add("wrong"); tried=true; }
+      };
+      ob.appendChild(b);
+    });
+  });
+}
+renderQs($("qNewman"), NEWMAN, "newman");
+renderQs($("qEmerson"), EMERSON, "emerson");
+show(0);
+</script>
+</body>
+</html>
