@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Can We Claim? Flight MH370 — Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Print single-sided, A4 portrait. Page 1 = directions. Pages 2-6 = cards, two per page: cut each page in half on the dotted line. -->
+<style>
+  :root{--ink:#23201a;--ink-soft:#4a443a;--rule:#c9bda3;--accent:#7a2f22;--sea:#1d4e5f;--amber:#9a6a2f;--paper:#f6f1e6;}
+  *{box-sizing:border-box;}
+  @page{size:A4;margin:0;}
+  html,body{margin:0;padding:0;}
+  body{background:#e6dfd0;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:13.6pt;line-height:1.24;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .page{width:210mm;height:297mm;margin:10mm auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15);position:relative;overflow:hidden;}
+  .card{height:148.5mm;padding:9mm 13mm 8mm;position:relative;display:flex;flex-direction:column;}
+  .card + .card{border-top:1.2px dashed #8d8472;}
+  .card + .card::before{content:"✂  cut here";position:absolute;top:-2.6mm;left:13mm;background:#fff;padding:0 2mm;font-family:"JetBrains Mono",monospace;font-size:6.5pt;color:#8d8472;letter-spacing:.1em;}
+  .band{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:1.6mm 3.5mm;border-radius:1.2mm;}
+  .e1 .band{background:var(--sea);} .e2 .band{background:var(--accent);} .e3 .band{background:var(--amber);}
+  .card h2{font-size:25pt;line-height:1;margin:3.2mm 0 1.2mm;font-weight:700;}
+  .card h2.claim{font-size:21pt;font-style:italic;}
+  .tool{font-family:"JetBrains Mono",monospace;font-size:7.6pt;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 2.6mm;padding-bottom:2mm;border-bottom:1px solid var(--rule);}
+  .tool b{letter-spacing:.14em;text-transform:uppercase;}
+  .e1 .tool b{color:var(--sea);} .e2 .tool b{color:var(--accent);} .e3 .tool b{color:var(--amber);}
+  .card ul{margin:0;padding:0;list-style:none;}
+  .card li{margin:0 0 1.9mm;padding-left:5mm;position:relative;}
+  .card li::before{content:"";position:absolute;left:.6mm;top:2.2mm;width:1.6mm;height:1.6mm;border-radius:50%;}
+  .e1 li::before{background:var(--sea);} .e2 li::before{background:var(--accent);} .e3 li::before{background:var(--amber);}
+  .card li b.t{font-family:"JetBrains Mono",monospace;font-size:8.6pt;font-weight:700;letter-spacing:.02em;margin-right:1.2mm;}
+  .lab{font-family:"JetBrains Mono",monospace;font-size:7.2pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:2.2mm 0 .8mm;}
+  .card p{margin:0 0 1.4mm;}
+  .src{margin-top:auto;padding-top:1.6mm;border-top:1px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:6.6pt;color:#8d8472;letter-spacing:.03em;display:flex;justify-content:space-between;gap:6mm;}
+  /* directions page */
+  .dir{padding:14mm 16mm;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 2mm;}
+  .dir h1{font-size:28pt;line-height:1;margin:0 0 2mm;font-weight:700;}
+  .dir .sub{font-size:13pt;color:var(--ink-soft);margin:0 0 5mm;padding-bottom:4mm;border-bottom:1.5px solid var(--ink);}
+  .dir h3{font-family:"JetBrains Mono",monospace;font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:6mm 0 2mm;}
+  .dir ol{margin:0;padding-left:6mm;font-size:13pt;} .dir ol li{margin-bottom:2mm;}
+  table.env{border-collapse:collapse;width:100%;font-size:12.5pt;margin-top:1mm;}
+  table.env th{font-family:"JetBrains Mono",monospace;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--ink-soft);border-bottom:1.5px solid var(--ink);padding:1.5mm 2mm;}
+  table.env td{border-bottom:1px solid var(--rule);padding:2.2mm 2mm;vertical-align:top;}
+  .chip{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:7.5pt;font-weight:700;letter-spacing:.1em;color:#fff;border-radius:1mm;padding:.8mm 2.2mm;}
+  .note{border:1.5px solid var(--accent);border-radius:3mm;padding:3mm 4.5mm;margin-top:6mm;background:rgba(122,47,34,.05);font-size:12.5pt;}
+  .printbtn{position:fixed;top:12px;right:14px;font-family:"JetBrains Mono",monospace;font-size:12px;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;}
+  @media print{body{background:#fff;} .page{margin:0;box-shadow:none;page-break-after:always;} .page:last-child{page-break-after:auto;} .printbtn{display:none;}}
+</style>
+</head>
+<body>
+<button class="printbtn" onclick="window.print()">Print</button>
+
+<!-- ============ PAGE 1 · DIRECTIONS ============ -->
+<div class="page dir">
+  <p class="kicker">TOK · Knowledge and the Knower · Flight MH370</p>
+  <h1>Card sets: how to make them</h1>
+  <p class="sub">Directions for whoever prints and assembles the sets. Students do not need this page.</p>
+
+  <h3>What you are making</h3>
+  <p style="font-size:13pt;margin:0">One <b>set</b> for every pair of students. A set is <b>three envelopes</b>. Mr Smith will tell you how many sets to make.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li>Print <b>pages 2 to 6</b> of this file, <b>single-sided</b>, on A4. Print one copy of pages 2 to 6 for each set. Card stock is best. Plain paper is fine.</li>
+    <li>Each printed page has <b>two cards</b>. Cut every page in half along the dotted line. You will have <b>10 cards</b> for each set.</li>
+    <li>Every card has a letter (A to J) and an envelope number in its coloured band. Sort the cards into three piles using the table below.</li>
+    <li>Put each pile in its own envelope. Write the label from the table on the front of the envelope.</li>
+    <li>Keep the envelopes for each lesson together: all the Envelope 1s in one stack, all the Envelope 2s in another, all the Envelope 3s in another. <b>Do not seal them.</b></li>
+  </ol>
+
+  <h3>What goes in each envelope</h3>
+  <table class="env">
+    <tr><th>Write on the envelope</th><th>Cards inside</th><th>Band colour</th><th>Used in</th></tr>
+    <tr><td><b>MH370 · Envelope 1</b></td><td>A, B, C (3 cards)</td><td><span class="chip" style="background:var(--sea)">BLUE-GREEN</span></td><td>Lesson 1</td></tr>
+    <tr><td><b>MH370 · Envelope 2</b></td><td>D, E, F (3 cards)</td><td><span class="chip" style="background:var(--accent)">DARK RED</span></td><td>Lesson 2</td></tr>
+    <tr><td><b>MH370 · Envelope 3</b></td><td>G, H, I, J (4 cards)</td><td><span class="chip" style="background:var(--amber)">BROWN</span></td><td>Lesson 3</td></tr>
+  </table>
+
+  <div class="note"><b>Check before you finish:</b> open one set and count. Envelope 1 has 3 cards, Envelope 2 has 3 cards, Envelope 3 has 4 cards. Students must not see Envelope 2 or Envelope 3 early, so please keep the three stacks apart.</div>
+</div>
+
+<!-- ============ PAGE 2 · A + B ============ -->
+<div class="page e1">
+  <div class="card">
+    <div class="band"><span>Evidence card A</span><span>Envelope 1</span></div>
+    <h2>The radar track</h2>
+    <p class="tool"><b>Tool</b> &nbsp;Two kinds of radar: air traffic control radar and military radar</p>
+    <ul>
+      <li><b class="t">8 March 2014, about 12:40 am</b> Flight MH370, a Boeing 777, leaves Kuala Lumpur for Beijing with 239 people on board.</li>
+      <li><b class="t">1:19 am</b> The last words from the cockpit to air traffic control: “Good night. Malaysian three seven zero.”</li>
+      <li><b class="t">1:21 am</b> The plane's transponder stops. A transponder is the device that tells air traffic control which plane is which. MH370 disappears from the controllers' screens.</li>
+      <li>Military radar does not need a transponder. It bounces a signal off anything in the sky, so it shows that an aircraft is there but not which aircraft it is. It recorded an aircraft turning back west across Malaysia, then heading north-west up the Strait of Malacca. Investigators concluded that this aircraft was MH370.</li>
+      <li><b class="t">2:22 am</b> The aircraft flies out of military radar range, about 370 km north-west of the island of Penang.</li>
+      <li>In 2018 Malaysian investigators reported that the turn back was made under manual control, not by the autopilot.</li>
+    </ul>
+    <div class="src"><span>Source: Safety Investigation Report MH370, Malaysia, July 2018</span><span>A</span></div>
+  </div>
+  <div class="card">
+    <div class="band"><span>Evidence card B</span><span>Envelope 1</span></div>
+    <h2>The satellite handshakes</h2>
+    <p class="tool"><b>Tool</b> &nbsp;The timing and the frequency of automatic signals between the plane and a satellite</p>
+    <ul>
+      <li>MH370 carried a satellite unit. About once an hour a ground station sent it an automatic “are you still there?” signal through a satellite, and the unit answered. Engineers call this a handshake. A handshake does not say where the plane is.</li>
+      <li>The unit went on answering after the plane left radar. The last signal came at <b>8:19 am</b>, seven hours after the last words from the cockpit.</li>
+      <li><b>Timing.</b> How long a signal takes gives the plane's distance from the satellite. A distance gives a ring on the map, not a point. The ring for the last signal is called the <b>seventh arc</b>. The timing fits a route north into Central Asia and a route south into the Indian Ocean equally well.</li>
+      <li><b>Frequency.</b> Movement shifts a signal's frequency slightly, the way a siren changes pitch as it passes you. The frequency data fitted a southern route much better than a northern one.</li>
+      <li>Engineers at Inmarsat, the satellite company, worked out this method after the plane was lost. They checked it against other planes that were in the air that night and whose positions were known. They published it in a peer-reviewed journal in 2014.</li>
+    </ul>
+    <div class="src"><span>Source: Ashton and others (Inmarsat), “The Search for MH370”, Journal of Navigation, 2014</span><span>B</span></div>
+  </div>
+</div>
+
+<!-- ============ PAGE 3 · C + D ============ -->
+<div class="page">
+  <div class="card e1">
+    <div class="band"><span>Evidence card C</span><span>Envelope 1</span></div>
+    <h2>What washed ashore</h2>
+    <p class="tool"><b>Tool</b> &nbsp;Identifying physical objects by their serial numbers and part numbers</p>
+    <ul>
+      <li><b class="t">29 July 2015</b> Sixteen months after the flight, a wing part almost 3 metres long is found on a beach on Réunion, an island east of Madagascar. The part is called a flaperon.</li>
+      <li>French investigators matched a serial number on the flaperon to the MH370 aircraft. The French prosecutor said it was possible to confirm “with certainty” that it came from that plane.</li>
+      <li>Réunion is about 4,000 km west of the area of ocean that was being searched at the time.</li>
+      <li>Malaysia's prime minister said the flaperon was physical evidence that the flight “tragically ended in the Southern Indian Ocean”.</li>
+      <li>Over the next two years, more than 20 pieces were handed in from beaches in Mozambique, Tanzania, Mauritius, Madagascar and South Africa. Investigators confirmed three pieces as definitely from MH370: the flaperon, a wing flap found in Tanzania and a wing fragment found in Mauritius. They judged several more to be “almost certainly” from it.</li>
+    </ul>
+    <div class="src"><span>Sources: French prosecutor's statement, September 2015 · Australian Transport Safety Bureau debris reports, 2016–17</span><span>C</span></div>
+  </div>
+  <div class="card e2">
+    <div class="band"><span>Evidence card D</span><span>Envelope 2</span></div>
+    <h2>The searches</h2>
+    <p class="tool"><b>Tool</b> &nbsp;Sonar scans of the seabed from ships and underwater drones</p>
+    <ul>
+      <li><b class="t">2014 to January 2017</b> Australia leads an underwater search of 120,000 km² of seabed along the seventh arc. Nothing is found.</li>
+      <li><b class="t">2018</b> Ocean Infinity, a private company, scans another 112,000 km² in about three months. It starts with the 25,000 km² that experts then thought most likely. Nothing is found.</li>
+      <li><b class="t">March 2025 to January 2026</b> Ocean Infinity searches again for 28 days and covers about 7,500 km². Analysts mark 661 spots on the sonar images and check the 82 most promising. None of them is MH370. The search does find four old shipwrecks.</li>
+      <li><b class="t">6 December 2026</b> The search starts again. Ocean Infinity will be paid US$70 million, and only if it finds the plane.</li>
+      <li>Together the searches have scanned well over 200,000 km² of seabed. That is roughly the area of the United Kingdom.</li>
+    </ul>
+    <div class="src"><span>Sources: ATSB final report, 2017 · Ocean Infinity statement, May 2018 · Malaysian Transport Ministry and news reports, December 2026</span><span>D</span></div>
+  </div>
+</div>
+
+<!-- ============ PAGE 4 · E + F ============ -->
+<div class="page e2">
+  <div class="card">
+    <div class="band"><span>Evidence card E</span><span>Envelope 2</span></div>
+    <h2>The drift test</h2>
+    <p class="tool"><b>Tool</b> &nbsp;A computer model of ocean currents and wind, tested with a real flaperon at sea</p>
+    <ul>
+      <li>Ocean scientists at CSIRO, Australia's national science agency, took the seventh arc as given. They asked which part of the arc fits the debris: if the plane came down here, where would currents and wind carry floating pieces, and when would they arrive?</li>
+      <li>They built wood-and-steel copies of the flaperon and put them in the sea beside tracking buoys to measure how fast they drift. In 2017 they cut down a real Boeing 777 flaperon to match the damaged one and tested it at sea near Hobart. The real flaperon drifted faster than the copies, and about 20 degrees to the left of the wind.</li>
+      <li><b>Result.</b> A crash near latitude 35° south on the arc fits where the pieces were found and when the flaperon reached Réunion. The lead scientist said the flaperon's arrival “now makes perfect sense”.</li>
+      <li>The 2018 search began in the area this work pointed to. The plane was not found there.</li>
+      <li>In 2015 the Australian search agency had warned that tracing debris backwards over long periods is “very imprecise”.</li>
+    </ul>
+    <div class="src"><span>Source: Griffin, Oke and Jones, “The search for MH370 and ocean surface drift”, CSIRO reports for the ATSB, 2016–17</span><span>E</span></div>
+  </div>
+  <div class="card">
+    <div class="band"><span>Evidence card F</span><span>Envelope 2</span></div>
+    <h2>The official report</h2>
+    <p class="tool"><b>Tool</b> &nbsp;A formal safety investigation by a team of investigators</p>
+    <ul>
+      <li><b class="t">July 2018</b> Malaysia's safety investigation team publishes its report. It is 449 pages long.</li>
+      <li>Its conclusion: the team was “unable to determine the real cause” of the disappearance.</li>
+      <li>The team found that the turn back was made by hand. It could not tell who was flying. It said it could not rule out that someone other than the pilots had interfered.</li>
+      <li>The team found no fault in the aircraft that would explain the route. It added that, without the wreckage, it could not rule out a fault either.</li>
+      <li>The lead investigator told reporters that the answer could “only be conclusive if the wreckage is found”.</li>
+      <li>The plane's two recorders have never been recovered. The flight data recorder keeps about 25 hours of data, so it would hold the whole flight. The cockpit voice recorder keeps only the last two hours of sound. The flight lasted about seven and a half hours.</li>
+    </ul>
+    <div class="src"><span>Source: Safety Investigation Report MH370, Malaysia, 30 July 2018, and the press conference that day</span><span>F</span></div>
+  </div>
+</div>
+
+<!-- ============ PAGE 5 · G + H ============ -->
+<div class="page e3">
+  <div class="card">
+    <div class="band"><span>Claim card G</span><span>Envelope 3</span></div>
+    <h2 class="claim">“Old radio signals show where the plane crashed.”</h2>
+    <p class="tool"><b>Who says it</b> &nbsp;Richard Godfrey, a member of an independent group of MH370 researchers, since 2021</p>
+    <div class="lab">What the claim rests on</div>
+    <p>Radio hobbyists send weak test signals around the world every two minutes. A public database called WSPR records which signals were received, and how strongly. Godfrey says a plane crossing a signal's path disturbs the signal, and that the records from 8 March 2014 show MH370's whole route. He names a crash area with a radius of about 30 km.</p>
+    <div class="lab">What has happened to the claim since</div>
+    <ul>
+      <li>The papers setting out the method were written by Godfrey and his co-authors. A BBC documentary featured it in 2024.</li>
+      <li>The physicist who invented WSPR, Nobel prize-winner Joe Taylor, has said he does not believe the old records can give “any information useful for aircraft tracking”.</li>
+      <li>Other MH370 researchers re-ran Godfrey's published numbers. They say his detector does little better than chance.</li>
+      <li>A team at the University of Liverpool is testing the idea. Its leader has said it would be “premature to reject” it.</li>
+    </ul>
+    <div class="src"><span>Sources: The Independent and Yahoo News, 2024 · Victor Iannello, “WSPR Can't Find MH370”, 2021 · AirlineRatings, 2022</span><span>G</span></div>
+  </div>
+  <div class="card">
+    <div class="band"><span>Claim card H</span><span>Envelope 3</span></div>
+    <h2 class="claim">“Ocean drift shows where the plane is.”</h2>
+    <p class="tool"><b>Who says it</b> &nbsp;Scientists at CSIRO, Australia's national science agency, in 2017</p>
+    <div class="lab">What the claim rests on</div>
+    <p>The drift test on Evidence Card E. The scientists modelled the ocean, measured how a real Boeing 777 flaperon drifts at sea, and found that a crash near latitude 35° south on the seventh arc fits where and when the debris came ashore. In 2017 the lead scientist told a conference: “We think we know quite precisely where the plane is.”</p>
+    <div class="lab">What has happened to the claim since</div>
+    <ul>
+      <li>The work was published in four public reports for the Australian search agency.</li>
+      <li>The method made a prediction that could be checked: search here.</li>
+      <li>The 2018 search began in the area the scientists pointed to. The plane was not found there.</li>
+      <li>The drift test takes the seventh arc as given. If the arc is wrong, the drift result is wrong with it.</li>
+    </ul>
+    <div class="src"><span>Sources: CSIRO drift reports, 2016–17 · The Register, July 2017 · Ocean Infinity statement, May 2018</span><span>H</span></div>
+  </div>
+</div>
+
+<!-- ============ PAGE 6 · I + J ============ -->
+<div class="page e3">
+  <div class="card">
+    <div class="band"><span>Claim card I</span><span>Envelope 3</span></div>
+    <h2 class="claim">“The plane flew north. The satellite data was faked.”</h2>
+    <p class="tool"><b>Who says it</b> &nbsp;Jeff Wise, a science journalist, since 2015</p>
+    <div class="lab">What the claim rests on</div>
+    <p>The timing data on Evidence Card B fits a northern route as well as a southern one. Only the frequency data says south. Wise proposed that hijackers got into the plane's electronics and changed the satellite unit's signals, so that the frequency data would point the wrong way. On his account the plane flew north and landed in Kazakhstan.</p>
+    <div class="lab">What has happened to the claim since</div>
+    <ul>
+      <li>Wise published the claim early in 2015. The flaperon was found on Réunion a few months later. To survive that, the claim needed an addition: someone must have planted the debris.</li>
+      <li>Inmarsat's engineers had already noted that a northern route would cross the range of many radar stations.</li>
+      <li>No wreckage, radar record or other physical trace of a flight north has been reported.</li>
+    </ul>
+    <div class="src"><span>Sources: New York Magazine, February 2015 · Ashton and others, Journal of Navigation, 2014 · AirlineRatings, 2023</span><span>I</span></div>
+  </div>
+  <div class="card">
+    <div class="band"><span>Claim card J</span><span>Envelope 3</span></div>
+    <h2 class="claim">“The captain planned it.”</h2>
+    <p class="tool"><b>Who says it</b> &nbsp;Reported in the media since 2016, and argued by some aviation writers</p>
+    <div class="lab">What the claim rests on</div>
+    <p>Police took the flight simulator the captain kept at home. Data recovered from it showed part of a session from 2 February 2014, about five weeks before the flight. The simulated route went up the Strait of Malacca, turned left, and ended far out in the southern Indian Ocean with the fuel used up.</p>
+    <div class="lab">What has happened to the claim since</div>
+    <ul>
+      <li>Australia's search agency said the simulator data “shows only the possibility of planning”.</li>
+      <li>The same agency reported that the simulated flight covered about 4,200 nautical miles. That is farther than MH370 could fly on the fuel it carried. The simulated track also did not match the routes worked out from the satellite data.</li>
+      <li>Malaysia's 2018 report said its background checks found nothing wrong with the captain or the first officer.</li>
+      <li>The captain's family rejects the claim. Evidence Card F explains why no voice recording of the turn back exists.</li>
+    </ul>
+    <div class="src"><span>Sources: ATSB statement, July 2016 · ATSB final report, October 2017 · Safety Investigation Report, 2018</span><span>J</span></div>
+  </div>
+</div>
+</body>
+</html>

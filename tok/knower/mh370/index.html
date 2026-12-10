@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Can We Claim? Flight MH370 — TOK Knowledge and the Knower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe2; --paper-2:#efe8d6; --ink:#2a2622; --ink-soft:#5a5145;
+    --sea:#1d4e5f; --sea-2:#3d7a8c; --amber:#b07d18; --rust:#8a3b2a; --ox:#6e2a22;
+    --line:#cbbf9f; --good:#3f6b3a; --deep:#10222b;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --mono:"JetBrains Mono","Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:var(--serif);color:var(--ink);background:var(--paper);
+    background-image:radial-gradient(circle at 18% 12%, rgba(176,125,24,.05), transparent 40%),radial-gradient(circle at 82% 88%, rgba(29,78,95,.06), transparent 42%),
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(120,108,80,.035) 27px, rgba(120,108,80,.035) 28px);
+    line-height:1.4;-webkit-font-smoothing:antialiased;padding:20px 16px 90px;font-size:21px;}
+  .wrap{max-width:1040px;margin:0 auto;}
+  header.pin{border:1px solid var(--line);background:linear-gradient(180deg,var(--paper-2),var(--paper));padding:14px 20px 12px;box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(40,34,26,.06);}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;margin-bottom:4px;}
+  header.pin h1{font-size:34px;font-weight:600;margin:0 0 2px;line-height:1.05;}
+  .kq{font-style:italic;color:var(--sea);font-size:22px;margin:2px 0 10px;}
+  .kq b{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.16em;color:var(--amber);margin-right:8px;}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .tab,.mapbtn,.nav button,.tm button,.lay button,.reveal{font-family:var(--mono);cursor:pointer;border-radius:2px;}
+  .tab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--sea-2);color:var(--sea);background:rgba(61,122,140,.06);padding:7px 12px;}
+  .tab.on{background:var(--sea);color:#fff;border-color:var(--sea);}
+  .mapbtn{margin-left:auto;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);background:rgba(176,125,24,.06);padding:7px 12px;}
+  .links{font-family:var(--mono);font-size:11px;letter-spacing:.06em;margin-top:8px;color:var(--ink-soft);}
+  .links a{color:var(--sea);margin-right:14px;}
+
+  .dots{display:flex;gap:8px;align-items:center;justify-content:center;margin:18px 0 6px;flex-wrap:wrap;}
+  .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--sea-2);background:transparent;cursor:pointer;padding:0;}
+  .dot.active{background:var(--amber);border-color:var(--amber);transform:scale(1.25);}
+  .dot.done{background:var(--sea-2);}
+  .stepname{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:12px;}
+
+  .stage{display:none;border:1px solid var(--line);background:rgba(255,253,247,.65);padding:26px 30px 28px;box-shadow:0 8px 30px rgba(40,34,26,.07);}
+  .stage.show{display:block;animation:rise .35s ease;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .stage h2{font-size:36px;font-weight:600;margin:0 0 6px;line-height:1.05;}
+  .lead{color:var(--ink-soft);font-size:22px;margin:0 0 14px;}
+  .stage p{margin:8px 0;}
+  .micro{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 4px;}
+  .facts{margin:10px 0;padding:0;list-style:none;}
+  .facts li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line);position:relative;}
+  .facts li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--sea-2);}
+  .tone{border-left:4px solid var(--ox);background:rgba(110,42,34,.06);padding:10px 16px;margin:14px 0 0;font-size:20px;}
+  .moves{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0;}
+  .mv{border:1px solid var(--line);border-top:4px solid var(--sea);background:var(--paper);padding:12px 14px;}
+  .mv b{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);margin-bottom:4px;}
+  .mv.today{border-top-color:var(--amber);box-shadow:0 0 0 2px rgba(176,125,24,.25);} .mv.today b{color:var(--amber);}
+  .mv.dim{opacity:.5;}
+  .claims{display:grid;gap:10px;margin:14px 0;}
+  .cl{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--sea);background:var(--paper);padding:12px 16px;}
+  .cl .n{font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;background:var(--sea);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+  .cl .t{font-size:26px;font-weight:600;font-style:italic;line-height:1.15;}
+  .talk{border:1px solid var(--line);background:var(--paper);padding:12px 18px;margin:12px 0;}
+  .talk .tl{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--good);font-weight:700;}
+  .talk .tb{margin-top:3px;}
+  .talk ul{margin:4px 0 0;padding-left:22px;} .talk li{margin:4px 0;}
+  .nb{border:2px solid var(--ox);background:linear-gradient(180deg,rgba(110,42,34,.09),rgba(110,42,34,.04));margin:16px 0;}
+  .nb .nbh{display:flex;justify-content:space-between;align-items:center;background:var(--ox);color:#fff;padding:8px 14px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;}
+  .tm{display:flex;gap:8px;align-items:center;}
+  .tm button{font-size:12px;border:1px solid #fff;background:transparent;color:#fff;padding:4px 10px;letter-spacing:.08em;}
+  .tm .clock{font-size:18px;min-width:64px;text-align:right;}
+  .nb.over .nbh{background:var(--good);}
+  .nb .nbb{padding:12px 18px 14px;font-size:22px;}
+  .nb .nbb .q{font-weight:600;}
+  .use{font-family:var(--mono);font-size:13px;color:var(--ox);margin-top:8px;letter-spacing:.03em;}
+  .tk{border:1px solid var(--sea-2);margin:14px 0;}
+  .tk .nbh{display:flex;justify-content:space-between;align-items:center;background:var(--sea);color:#fff;padding:8px 14px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;}
+  .tk.over .nbh{background:var(--good);}
+  .tk .nbb{padding:10px 18px 12px;}
+  .tk ul{margin:4px 0 0;padding-left:22px;} .tk li{margin:5px 0;}
+  .not{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+  .not div{border:1px solid var(--line);background:var(--paper);padding:12px 14px;}
+  .not b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;}
+  .not .is b{color:var(--good);} .not .isnt b{color:var(--rust);}
+  .cuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+  .cut{border:1px solid var(--line);border-left:5px solid var(--amber);background:var(--paper);padding:10px 14px;}
+  .cut b{font-size:23px;font-weight:600;display:block;line-height:1.1;}
+  .cut span{font-size:17.5px;color:var(--ink-soft);}
+  .reveal{font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--sea-2);color:var(--sea);background:var(--paper);padding:8px 14px;margin:6px 0;}
+  .model{display:none;border:1px solid var(--sea-2);border-left:5px solid var(--sea);background:rgba(61,122,140,.06);padding:12px 16px;margin:8px 0;font-size:20px;}
+  .model.shown{display:block;animation:rise .35s ease;}
+  .model p{margin:5px 0;} .model b.m{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin-right:8px;}
+  .linebox{margin:18px 0 8px;padding:22px 16px 46px;border:1px solid var(--line);background:var(--paper);position:relative;user-select:none;touch-action:none;}
+  .track{height:6px;background:linear-gradient(90deg,var(--rust),#c9bda3,var(--good));border-radius:3px;position:relative;margin:34px 40px 0;}
+  .ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);margin:44px 0 0;gap:20px;}
+  .ends span{max-width:40%;} .ends span:last-child{text-align:right;}
+  .chipd{position:absolute;top:-28px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:var(--sea);color:#fff;font-family:var(--mono);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:grab;box-shadow:0 3px 10px rgba(0,0,0,.25);border:2px solid #fff;}
+  .chipd:active{cursor:grabbing;}
+  .key4{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:18.5px;margin-top:10px;}
+  .key4 b{font-family:var(--mono);font-size:13px;color:var(--sea);margin-right:8px;}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;}
+  .nav button{font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--sea);background:var(--sea);color:#fff;padding:10px 18px;}
+  .nav button.ghost{background:transparent;color:var(--sea);}
+  .nav button:disabled{opacity:.3;cursor:default;}
+  .hint{font-family:var(--mono);font-size:10.5px;color:#a99c80;letter-spacing:.08em;}
+
+  .overlay{display:none;position:fixed;inset:0;background:rgba(16,34,43,.72);z-index:20;padding:14px;overflow:auto;}
+  .overlay.on{display:block;}
+  .mapcard{max-width:1180px;margin:0 auto;background:var(--paper);border:1px solid var(--line);padding:14px 16px 12px;display:grid;grid-template-columns:1fr 290px;gap:16px;}
+  .mapcard svg{display:block;width:100%;height:auto;background:#dfe9ea;border:1px solid var(--line);max-height:88vh;}
+  .lay h3{font-size:26px;margin:0 0 6px;font-weight:600;}
+  .lay button{display:block;width:100%;text-align:left;font-size:12px;letter-spacing:.06em;border:1px solid var(--sea-2);color:var(--sea);background:var(--paper);padding:9px 10px;margin:6px 0;}
+  .lay button.on{background:var(--sea);color:#fff;}
+  .lay button.close{border-color:var(--ox);color:var(--ox);margin-top:14px;text-align:center;}
+  .lay p{font-size:16px;color:var(--ink-soft);margin:10px 0 0;line-height:1.3;}
+  .ml{display:none;} .ml.on{display:inline;}
+  svg text{font-family:var(--mono);font-size:13px;fill:var(--ink);}
+  svg text.s{font-size:11.5px;fill:var(--ink-soft);}
+  svg text.h{font-weight:700;}
+  @media (max-width:820px){.moves,.cuts,.not,.key4{grid-template-columns:1fr 1fr;} .mapcard{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="pin">
+    <div class="kick">TOK · Knowledge and the Knower · Make it, back it, break it, cut it</div>
+    <h1>What Can We Claim? Flight MH370</h1>
+    <div class="kq" id="kq"></div>
+    <div class="bar">
+      <button class="tab" data-l="0">Lesson 1 · Make and back</button>
+      <button class="tab" data-l="1">Lesson 2 · Break and cut</button>
+      <button class="tab" data-l="2">Lesson 3 · Junk or not?</button>
+      <button class="mapbtn" id="openmap">Open the map</button>
+    </div>
+    <div class="links"><a href="handout.pdf">Student sheet (PDF)</a><a href="cards.pdf">Card sets and assembly directions (PDF)</a></div>
+  </header>
+
+  <div class="dots" id="dots"></div>
+  <div class="stepname" id="stepname"></div>
+
+  <!-- ================= LESSON 1 ================= -->
+  <section class="stage" data-l="0" data-name="The night">
+    <p class="micro">8 March 2014</p>
+    <h2>A plane that has never been found</h2>
+    <ul class="facts">
+      <li>Malaysia Airlines Flight MH370 left Kuala Lumpur for Beijing just after midnight with <b>239 people</b> on board.</li>
+      <li>Less than an hour later it disappeared from air traffic control screens.</li>
+      <li>No crash site has ever been found. Ships and underwater drones have scanned the seabed, on and off, for more than twelve years.</li>
+      <li>On <b>6 December 2026</b> the search started again.</li>
+    </ul>
+    <div class="tone">239 people were on this flight, and their families are still waiting for an answer. We are not playing detective. We are studying what a knower can and cannot claim from the evidence.</div>
+  </section>
+
+  <section class="stage" data-l="0" data-name="The four moves">
+    <p class="micro">What we are practising</p>
+    <h2>Four moves on one claim</h2>
+    <p class="lead">You will keep one claim for two lessons and rewrite it three times. Head a notebook page <b>Claim log</b> and keep every version.</p>
+    <div class="moves">
+      <div class="mv today"><b>1 · Make</b>State a claim. Keep it simple and bold.</div>
+      <div class="mv today"><b>2 · Back</b>Support it with evidence, and say how the evidence was produced.</div>
+      <div class="mv dim"><b>3 · Break</b>Find the detail the claim, as written, cannot deal with.</div>
+      <div class="mv dim"><b>4 · Cut</b>Rewrite the claim: where it holds, where it stops, a detail for each.</div>
+    </div>
+    <p>Today: <b>make</b> and <b>back</b>. Next lesson someone else breaks your claim, and you cut it.</p>
+  </section>
+
+  <section class="stage" data-l="0" data-name="Make">
+    <p class="micro">Move 1 · before you open anything</p>
+    <h2>Make: choose a claim and commit</h2>
+    <div class="claims">
+      <div class="cl"><span class="n">1</span><span class="t">Investigators know where MH370 ended up.</span></div>
+      <div class="cl"><span class="n">2</span><span class="t">The satellite data proves what happened to MH370.</span></div>
+      <div class="cl"><span class="n">3</span><span class="t">No one will ever know what happened to MH370.</span></div>
+    </div>
+    <div class="nb" data-min="3">
+      <div class="nbh"><span>Notebook · Claim v1</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Copy down the claim you think is closest to the truth. Next to it, write how certain you are, from 0 to 10.</span> Don't talk yet. Don't change it later. You will rewrite it underneath.</div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="0" data-name="Round 1">
+    <p class="micro">Envelope 1 · Cards A, B, C</p>
+    <h2>Round 1: what is the evidence?</h2>
+    <p class="lead">Open Envelope 1 with your partner. Read all three cards before you talk.</p>
+    <div class="tk" data-min="15">
+      <div class="nbh"><span>Talk · pairs</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><ul>
+        <li>For each card: what <b>tool</b> produced this evidence?</li>
+        <li>What did the tool actually record, and what did people work out from the record?</li>
+        <li>Which card helps your claim most? Does any card make you less certain?</li>
+      </ul></div>
+    </div>
+    <p class="hint">Teacher: open the map and switch on the radar track, the ring and the debris as pairs reach each card.</p>
+  </section>
+
+  <section class="stage" data-l="0" data-name="Back">
+    <p class="micro">Move 2</p>
+    <h2>Back: Claim v2</h2>
+    <div class="nb" data-min="12">
+      <div class="nbh"><span>Notebook · Claim v2</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Back your claim with two cards. For each card, say what method or tool produced the evidence and what the evidence shows. Then say how certain a knower can be so far, and why.</span>
+        <div class="use">Use these words: evidence · methods and tools · certainty</div></div>
+    </div>
+    <p>Keep the same claim you chose. If the cards have changed your mind, say so in your last sentence. You will get the chance to rewrite the claim next lesson.</p>
+  </section>
+
+  <section class="stage" data-l="0" data-name="Before you go">
+    <p class="micro">Last five minutes</p>
+    <h2>Before you go</h2>
+    <div class="talk"><div class="tl">Talk · pairs, then the room</div><div class="tb"><ul>
+      <li>Which of your two cards is doing the most work for your claim?</li>
+      <li>If that card turned out to be wrong, what would your claim still stand on?</li>
+      <li>Look at your certainty number from the start. Has it moved? What evidence moved it?</li>
+    </ul></div></div>
+    <p><b>Next lesson:</b> your partner gets Envelope 2 and your notebook, and tries to break your claim.</p>
+  </section>
+
+  <!-- ================= LESSON 2 ================= -->
+  <section class="stage" data-l="1" data-name="Where we are">
+    <p class="micro">Lesson 2</p>
+    <h2>Today someone breaks your claim</h2>
+    <div class="moves">
+      <div class="mv dim"><b>1 · Make</b>State a claim. Keep it simple and bold.</div>
+      <div class="mv dim"><b>2 · Back</b>Support it with evidence, and say how the evidence was produced.</div>
+      <div class="mv today"><b>3 · Break</b>Find the detail the claim, as written, cannot deal with.</div>
+      <div class="mv today"><b>4 · Cut</b>Rewrite the claim: where it holds, where it stops, a detail for each.</div>
+    </div>
+    <div class="not">
+      <div class="is"><b>A break is</b>one specific detail of evidence that the claim, as it is written, cannot explain.</div>
+      <div class="isnt"><b>A break is not</b>another example that supports the claim, or a sentence that says “I disagree”.</div>
+    </div>
+    <div class="claims">
+      <div class="cl"><span class="n">1</span><span class="t">Investigators know where MH370 ended up.</span></div>
+      <div class="cl"><span class="n">2</span><span class="t">The satellite data proves what happened to MH370.</span></div>
+      <div class="cl"><span class="n">3</span><span class="t">No one will ever know what happened to MH370.</span></div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="1" data-name="Round 2">
+    <p class="micro">Envelope 2 · Cards D, E, F</p>
+    <h2>Round 2: new evidence</h2>
+    <p class="lead">Open Envelope 2. Keep Envelope 1 on the table. You will need all six cards.</p>
+    <div class="tk" data-min="12">
+      <div class="nbh"><span>Talk · pairs</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><ul>
+        <li>Which of the three claims does each new card put under pressure?</li>
+        <li>Does any card help a claim and hurt it too?</li>
+        <li>Card E used a different <b>method</b> from Card B. How far does Card E's result depend on Card B being right?</li>
+      </ul></div>
+    </div>
+    <p class="hint">Teacher: the map has layers for the searched seabed and for 35° south.</p>
+  </section>
+
+  <section class="stage" data-l="1" data-name="Break">
+    <p class="micro">Move 3 · swap notebooks</p>
+    <h2>Break it like it's someone else's</h2>
+    <p class="lead">It is easier to see the weak point in a claim you didn't write. So today you break your partner's claim, and your partner breaks yours.</p>
+    <div class="nb" data-min="8">
+      <div class="nbh"><span>Partner's notebook · The break</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Read your partner's claim v2 as if a stranger wrote it. Under it, write the one detail from any card that gives the claim the most trouble. Then explain why the claim, as written, cannot deal with that evidence.</span>
+        <div class="use">Name the card. Use the word evidence. Sign it.</div></div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="1" data-name="Where to cut">
+    <p class="micro">Six questions from the Natural Sciences unit</p>
+    <h2>Where to cut</h2>
+    <p class="lead">Take your notebook back and read the break. Which of these questions fits it?</p>
+    <div class="cuts">
+      <div class="cut"><b>Evidence or interpretation?</b><span>The Mars meteorite: the same shapes, read as life or as chemistry.</span></div>
+      <div class="cut"><b>Not yet or never?</b><span>Mars samples: not yet. Inside a black hole: never.</span></div>
+      <div class="cut"><b>Process or truth?</b><span>Peer review checked the paper's form. It did not check that the disease was real.</span></div>
+      <div class="cut"><b>Inside or outside the scope?</b><span>Newton's laws found Neptune and failed on Mercury.</span></div>
+      <div class="cut"><b>Now or eventually?</b><span>Semmelweis was rejected in his lifetime and accepted later.</span></div>
+      <div class="cut"><b>Same or independent?</b><span>More hours on one telescope, or four different tests of Einstein.</span></div>
+    </div>
+    <div class="talk"><div class="tl">Talk · pairs</div><div class="tb">Tell your partner which question you are choosing and what would sit on each side of it. More than one question may fit. A different question gives a different cut.</div></div>
+    <p><b>Naming the distinction is not the cut.</b> The cut is your claim, rewritten.</p>
+  </section>
+
+  <section class="stage" data-l="1" data-name="Cut">
+    <p class="micro">Move 4</p>
+    <h2>Cut: Claim v3</h2>
+    <div class="nb" data-min="8">
+      <div class="nbh"><span>Notebook · Claim v3</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Rewrite your claim along the question you chose. Say where the claim holds, where it stops, and give a detail from a card for each side.</span></div>
+    </div>
+    <button class="reveal" data-t="m1">Show a model on a different claim</button>
+    <div class="model" id="m1">
+      <p><b class="m">Make</b>Twelve years of empty searches show that the searchers are looking in the wrong place.</p>
+      <p><b class="m">Back</b>Sonar has scanned well over 200,000 km² of seabed along the seventh arc and found four shipwrecks but no plane (Card D).</p>
+      <p><b class="m">Break</b>The confirmed debris came ashore where and when a crash on the arc predicts (Card E). The claim cannot explain that.</p>
+      <p><b class="m">Where to cut</b>Inside or outside the scope?</p>
+      <p><b class="m">Cut</b>An empty search is strong evidence about the strips of seabed that were scanned: the plane is very probably not there. It is not evidence about the parts of the arc no one has scanned. So the searches show the plane is not where they looked. They do not show that the arc is the wrong place to look.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-l="1" data-name="Timed paragraph">
+    <p class="micro">All four moves, on your own</p>
+    <h2>Timed paragraph</h2>
+    <div class="kq" style="font-size:25px"><b>KNOWLEDGE QUESTION</b>How far can evidence take a knower when the thing itself has never been found?</div>
+    <div class="nb" data-min="12">
+      <div class="nbh"><span>Notebook · one paragraph</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Answer the knowledge question in one paragraph. Open with your cut claim (v3). Back it, show the break, and explain why your cut deals with the break. Finish with what follows for a knower.</span>
+        <div class="use">Use these words: evidence · certainty · and one of interpretation, justification, scope, methods and tools</div></div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="1" data-name="Two questions">
+    <p class="micro">Last five minutes</p>
+    <h2>Two questions to leave with</h2>
+    <div class="talk"><div class="tl">Talk · the room</div><div class="tb"><ul>
+      <li>The <b>methods and tools</b> in this case were radar, satellite signals and ocean models. The problem is a single event in the past that no one can repeat. So is this a science problem or a history problem? What makes you say so?</li>
+      <li>The search started again on 6 December 2026. If the wreckage is found, which of the three claims would that settle? What would still be open?</li>
+    </ul></div></div>
+  </section>
+
+  <!-- ================= LESSON 3 ================= -->
+  <section class="stage" data-l="2" data-name="Junk or not?">
+    <p class="micro">Lesson 3</p>
+    <h2>Four people who say they know</h2>
+    <p class="lead">Since 2014, many people have claimed to know where MH370 is or why it disappeared. Some of these claims reached newspapers, documentaries and search teams.</p>
+    <ul class="facts">
+      <li>Envelope 3 holds four of these claims. Each card says who makes the claim, what it rests on, and what has happened to it since.</li>
+      <li><b>None of the four has found the plane.</b></li>
+      <li>Your job is to work out what each claim has been through. It is not to pick the one you like.</li>
+    </ul>
+    <div class="tone">One of these claims is about a real person who cannot answer it. Stay with what the evidence can and cannot show.</div>
+  </section>
+
+  <section class="stage" data-l="2" data-name="Read the claims">
+    <p class="micro">Envelope 3 · Cards G, H, I, J</p>
+    <h2>Read the four claims</h2>
+    <div class="tk" data-min="18">
+      <div class="nbh"><span>Talk · pairs</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><ul>
+        <li><b>Evidence.</b> What evidence does the claim rest on? Is it on one of Cards A to F, or does it come from somewhere else?</li>
+        <li><b>Checked?</b> Who has checked the claim besides the person who made it? Did they use their own methods and tools?</li>
+        <li><b>Wrong?</b> What would show that the claim is wrong? Has anyone looked? When evidence went against the claim, what did the claim do?</li>
+        <li><b>All of it?</b> Does the claim explain all the evidence on Cards A to F, or does it need some of that evidence to be false?</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="2" data-name="Line them up">
+    <p class="micro">Whole class</p>
+    <h2>Line them up</h2>
+    <p class="lead">Where does each claim go today, and what puts it there? Drag a letter. Move it again if someone gives you a reason.</p>
+    <div class="linebox" id="linebox">
+      <div class="track" id="track">
+        <div class="chipd" data-p="35">G</div><div class="chipd" data-p="45">H</div><div class="chipd" data-p="55">I</div><div class="chipd" data-p="65">J</div>
+      </div>
+      <div class="ends"><span>A knower has no good justification to accept this today</span><span>A knower has good justification to accept this today</span></div>
+    </div>
+    <div class="key4">
+      <div><b>G</b>Old radio signals show where the plane crashed.</div>
+      <div><b>H</b>Ocean drift shows where the plane is.</div>
+      <div><b>I</b>The plane flew north. The satellite data was faked.</div>
+      <div><b>J</b>The captain planned it.</div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="2" data-name="Write">
+    <p class="micro">On your own</p>
+    <h2>Write about one claim</h2>
+    <div class="nb" data-min="12">
+      <div class="nbh"><span>Notebook</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Choose the claim your pair argued about most. What has this claim survived so far, what has it not yet had to face, and what would a knower need to see before accepting it?</span>
+        <div class="use">Use these words: evidence · justification · and one more from the Words to use box</div></div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="2" data-name="Lift it out">
+    <p class="micro">From the case to knowledge</p>
+    <h2>Lift it out of the case</h2>
+    <div class="nb" data-min="10">
+      <div class="nbh"><span>Notebook · your own claim</span><span class="tm"><span class="clock"></span><button class="go">Start</button><button class="rs">Reset</button></span></div>
+      <div class="nbb"><span class="q">Write one knowledge claim about knowledge, not about the plane: what does MH370 show about when a knower should accept a claim? Then do the last two moves on your own claim. Break it with a detail from any lesson this year, and cut it.</span>
+        <div class="use">Use these words: knower · evidence · and one more from the Words to use box</div></div>
+    </div>
+  </section>
+
+  <section class="stage" data-l="2" data-name="Last talk">
+    <p class="micro">Last five minutes</p>
+    <h2>Who else is reading?</h2>
+    <div class="talk"><div class="tl">Talk · the room</div><div class="tb"><ul>
+      <li>The families of 239 people read these claims too. What <b>responsibility</b> does a knower have before repeating a claim that has not been tested?</li>
+      <li>Think of a claim you have seen online this month. Which of today's four questions would you ask it first?</li>
+    </ul></div></div>
+  </section>
+
+  <div class="nav"><button class="ghost" id="prev">← Back</button><span class="hint">← → keys also work</span><button id="next">Next →</button></div>
+</div>
+
+<!-- ================= MAP ================= -->
+<div class="overlay" id="overlay">
+  <div class="mapcard">
+    <svg viewBox="0 0 927 882" role="img" aria-label="Map of the Indian Ocean region showing the planned route, the radar track, the seventh arc, debris finds and the searched seabed">
+      <path d="M225.5,572L227,582.8L229.3,587L228.4,591.4L226.8,594L223.8,588.7L222,591.4L223.8,598.1L223,601.9L220.5,604L219.9,611.6L216.4,622.1L211.9,634.5L206.4,651.5L202.9,664L198.9,674.5L191.6,676.6L183.7,680.4L178.5,678.1L171.4,674.9L168.9,670.1L168.3,662.2L165.1,655L164.3,648.5L165.9,642L170,640.5L170.1,637.5L174.4,630.7L175.2,624.9L173.1,620.7L171.4,615L170.7,606.7L173.8,601.7L175,595.9L179.5,595.6L184.5,593.8L187.9,592.1L191.8,592L196.9,586.9L204.4,581.3L207,576.8L205.8,573L209.6,574.1L214.6,567.8L214.8,562.4L217.8,558.4L220.9,562.2L223.3,566.1ZM927,738.2L918.9,740.5L910.3,739.9L900.8,744.6L893,746.6L891.3,751.3L887.9,755L880.3,755.2L874.7,756L866.7,754.4L860.2,755.4L854,755.8L848.7,760.6L846.1,760.2L841.5,762.7L837.2,765.6L830.7,765.2L824.6,765.2L815.1,759.5L810.2,757.8L810.4,752.6L814.9,751.4L816.4,749.3L816.1,746.1L817.2,739.8L816.2,734.5L811.4,725.4L810,720.3L810.4,715.2L806.8,709.3L806.5,706.6L802.6,703.1L801.4,696L796.3,688.9L795,685.1L799,688.9L796,680.6L800.4,683.2L803.1,686.7L802.9,682.1L798.5,675L797.6,672.2L795.5,669.5L796.5,664.3L798.3,662L799.6,657.5L798.6,652.3L802.3,645.8L803,652.7L806.8,646.5L814.1,643.5L818.5,639.6L825.4,636.3L829.5,635.6L832,636.7L839.1,633.4L844.5,632.4L845.9,630.4L848.3,629.6L853.2,629.8L862.7,627.2L867.6,623.2L869.9,618.4L875.2,613.8L875.6,610.2L875.8,605.3L882.1,597.6L885.9,605.4L889.7,603.6L886.5,599.4L889.4,595L893.3,596.9L894.4,590.1L899.3,585.7L901.5,582.1L906,580.6L906.2,578.1L910.1,579.1L910.3,576.9L914.2,575.6L918.6,574.4L925.2,578.5L927,580.4L927,738.2ZM861.4,542.2L857.6,542.3L845.7,536L854.1,534.2L858.8,537L862,539.7ZM894.9,541.3L887.2,543.2L886.2,542.2L887,539.1L890.8,533.6L899.7,530L900.8,527.9L908.5,525.9L914.8,525.6L917.6,524.5L921,525.6L917.7,528L908.3,531.9L900.8,534.5ZM836.1,522.9L839.3,525.3L844.9,524.5L847.1,528.4L836.7,530.2L830.5,531.4L825.7,531.3L828.7,526.1L833.7,526ZM881.1,522.9L879.8,527.9L866.3,530.4L854.3,529.3L854.3,526L861.4,524.1L867.1,526.8L873.1,526.1ZM752.6,511L769.9,511.9L771.8,508.2L788.5,512.5L791.8,518.3L805.3,520L816.4,525.3L806.1,528.8L796.2,525.1L788,525.4L778.7,524.7L770.3,523.1L759.9,519.7L753.2,518.8L749.5,519.9L733.1,516.2L731.5,512.3L723.3,511.7L729.5,503.1L740.4,503.6L747.6,507.1L751.4,507.8ZM920.2,481.1L916.9,484.1L910.6,482.5L908.9,478.6L918,478.2ZM927,480.6L926.1,480.5L927,478.4L927,480.6ZM902.2,437.2L894.9,446.2L888.2,447.9L879.5,446.1L864.5,446.6L856.6,447.9L855.4,454.7L863.4,462.7L868.3,458.6L885.1,455.5L884.3,459.7L880.4,458.4L876.5,463.7L868.6,467.1L877.1,478.7L875.5,481.8L883.5,492.2L883.5,498.1L878.7,500.7L875.1,497.6L879.5,490.2L870.6,493.7L868.4,491.2L869.6,487.7L863.1,482.4L863.8,473.7L857.7,476.4L858.5,486.9L858.9,499.8L853.2,501.1L849.3,498.4L851.9,490.1L850.5,481.5L846.7,481.4L843.9,475.2L847.6,469.3L848.9,462.2L853.4,448.6L855.3,444.9L863,438.2L870,440.9L881.4,442.1L891.7,441.7L900.6,435.2ZM927,451.1L926.7,452.3L927,452.6L927,456.7L927,456.7L924.3,452.4L921.6,440.9L923.4,433.7L926.4,430.4L927,435L927,451.1ZM727.4,502.7L717.4,502.9L709.8,495.3L698.3,488L694.4,482.5L687.6,475.2L683.1,468.5L676.3,455.9L668.4,448.3L665.7,440.6L662.4,433.6L654.3,427.9L649.6,420.2L642.8,415.2L633.4,405.3L632.7,400.7L638.4,401.1L652.4,402.8L660.3,411.6L667.3,417.7L672.2,421.4L680.8,431.1L689.9,431.2L697.5,437.4L702.7,445L709.5,449.1L705.9,456.4L711.1,459.5L714.3,459.8L715.9,466L719,471.1L725.6,471.9L730,477.6L727.7,488.7ZM835.9,433.6L846,441.9L835.3,442.9L832.3,449.1L832.7,457.2L824,463.4L823.8,472.4L820.3,486.1L819,482.9L808.8,487L805.2,481.5L798.8,480.9L794.3,478.1L783.6,481.3L780.3,477L774.4,477.4L767,476.4L765.6,464.3L761.2,461.8L756.8,454.1L755.6,446.3L756.6,437.9L762,431.9L768.6,435L775.5,433.3L777.3,425.7L781.2,424L792,422.1L798.4,415L802.9,409.3L806.4,405.9L814.1,401L821,394.7L825.5,387.7L829.2,387.6L833.8,392.2L834.2,396.1L840.1,398.6L847.6,401.3L847,404.9L841,405.3L842.6,409.7L835.9,412.8L830.8,420.9L837.4,429.4ZM912.4,374.3L913.3,380.2L913.8,385.3L910.8,393.5L907.5,384.4L903.3,388.9L906.1,395.6L903.6,399.8L893,394.5L890.5,388L893.2,383.8L887.5,379.5L884.7,383.2L880.4,382.9L873.8,387.9L872.3,385.3L875.8,377.7L881.5,375.2L886.4,371.8L889.6,375.8L896.4,373.4L897.9,369.4L904.2,369.1L903.7,362.2L911,366.4L911.7,371ZM506,394.2L498.1,396.3L493.8,389.1L492.3,376.2L496.3,361.6L502.6,366.6L506.7,372.9L511.1,382.3L509.7,391.7ZM890.9,357.5L887.6,360.5L884.8,366.1L882,368.8L876.4,362.6L878.3,360.2L880.5,357.7L881.5,352.1L886.5,351.5L885.1,357.6L891.7,348.9ZM841.5,366.2L829.6,374.7L834,368.4L840.5,362.8L845.9,356.6L850.6,347.7L852.2,355L846.3,360ZM872,343L877.3,345.8L883.1,345.7L882.9,349.5L878.7,353.3L873,356L872.7,351.8L873.4,347.3ZM904.5,340.5L907.1,350.6L900.1,348.2L900.3,351.2L902.5,356.8L898.2,358.8L897.8,352.5L895.1,352L893.7,346.5L899,347.3L898.9,343.9L893.4,337L902,337.2ZM868.8,332.4L866.4,340.1L862.5,335.7L857.9,328.8L865.6,329.1ZM866.9,283.5L872.4,286L875.2,283.7L876,286L874.6,289.7L877.6,296.2L875.3,303.6L870,306.6L868.6,313.9L870.6,321L875.3,322L879.3,321L890.6,326L889.7,330.9L892.6,333L891.7,337.2L884.7,332.7L881.4,328L879.1,331.3L873.3,325.9L865.1,327.3L860.7,325.3L861.1,321.6L863.9,319.3L861.2,317.2L860.1,320.4L855.6,315.3L854.3,311.3L853.9,302.7L857.6,305.7L858.5,291.6L861.4,283.5ZM768.1,281.9L760.3,286.2L752.9,283.4L752.6,275.7L757.1,271.6L766.9,269.1L772.1,269.3L774.1,272.7L770.1,276.7ZM865.6,244.9L861.7,252.3L857,244.7L856,238L861.2,229.1L868.5,222.3L872.6,225L871,230.5ZM86.2,129L80.1,132.8L80.8,134.5L81,135.2L71.8,138.9L67.4,137.7L65.3,134.1L69.6,133.7L70.2,133.7L71.5,131.5L78,131.6ZM0,131.2L0.2,131.2L6.9,131.8L6.7,133.4L11.6,132.3L10.5,135L0,135.6L0,131.2ZM217,78.5L221.6,84.8L225.8,85.3L228.5,87.7L221.1,88.4L219.5,95.4L218,98.6L214.7,100.7L214.9,105.1L217.8,111.8L226.3,113.6L232.6,118.1L245.4,119.7L259.4,117.3L260.3,115.2L258.6,108.9L259.9,99.4L252.9,96.4L255.2,90.2L249.3,89.7L251.2,82.1L259.7,84.3L267.6,81.4L261.1,76L258.5,70.9L251.2,73.2L250.3,79.8L247.5,74L247,71.8L249.2,68L247.5,64.9L237.1,61.8L233,53.7L228,51.4L227.7,48.5L236.5,49.4L236.9,42.8L244.5,41.3L252.4,42.7L254,33.9L252.4,28.3L243.4,28.8L235.7,26.6L225.3,30.5L216.9,32.4L212.8,37.7L204.1,39.2L195.2,48.5L203.3,57.1L202.4,63.1L212.3,73.7ZM927,89.7L926.7,89.8L922.8,92.2L922.5,96.1L921.5,97.1L925.1,98.5L927,100L927,136.8L927,136.8L921.5,139.7L913.4,140.5L912.4,135.6L914,128.8L910.1,119.5L916.7,118L910.6,110.3L906.2,108.5L905.1,110.2L902.5,111L902.2,109.3L899.8,108.5L897.4,107L899.9,103.1L902,102L901.2,100.4L903.5,95.5L902.9,94L897.6,93.1L893.4,90.6L880.8,93.3L874.2,97.5L864.5,99.9L869.3,95.8L867.4,92.2L874.5,86.2L869.8,81.5L861.9,84.7L851.7,90.9L846.2,96.7L837.4,97.2L832.8,101.4L837.6,107.4L844.9,108.9L845.2,113L852.3,115.6L862.4,109.2L870.4,112.7L876.2,112.9L877.7,117.6L864.9,120.1L860.7,125L852,129.5L847.4,135.8L857.1,140.7L860.6,149.6L866.1,157.9L872.2,164.8L872,171.5L866.4,173.9L868.5,178.7L873.8,181.5L872.4,188.8L870.1,196L865.1,196.8L858.5,206.5L851.3,218.3L842.9,229.1L830.5,237.4L818,245L807.9,246L802.4,250L799.3,247.1L794.2,251.5L781.6,256L772.1,257.4L769,266.9L764,267.5L761.6,260.9L763.8,257.4L751.7,254.6L747.4,256L735.4,263.7L727.9,272.2L726,278.5L732.8,288L741.3,299.7L749.4,305.3L754.9,312.5L759,329.2L757.8,345L750.3,350.9L740,356.7L732.6,364.2L721.4,372.6L718.2,366.8L720.7,360.7L714,355.6L706.5,354.3L702.8,349.6L698.3,340.3L690.2,336.2L682.5,336.4L683.8,329.3L675.9,329.3L675.2,339.2L670.3,352.4L667.4,360.3L668,366.9L673.9,367.1L677.5,375.3L679.1,383.1L684.2,388.3L689.6,389.3L694.3,394L696.4,394.9L701.7,400.3L705.4,406.3L705.9,412.4L705,416.5L705.9,419.6L706.5,424.9L709.7,427.4L713.2,435.3L713.1,438.4L706.7,439L698.2,432.3L687.5,425.1L686.5,420.6L681.3,414.5L680,407.1L676.8,402.2L677.8,395.6L675.8,391.8L672.2,388.4L670.7,383.9L665.9,378.8L661.5,374.6L660.1,379.8L658.3,374.9L659.3,369.2L662,360.6L661.1,353.9L663.9,347L660.8,341.7L661.6,331.9L657.9,327.2L655,316.5L653.4,305.1L649.5,297.6L643.5,302.2L633.3,308.6L628.3,307.8L622.7,305.7L625.8,294.5L623.9,286.1L616.9,275.7L618,272.5L612.7,271.3L606.3,264L603.8,259.3L603.2,254.7L601.5,250.4L597.8,245.1L589.5,244.8L590.3,248.5L587.5,253.5L583.6,251.6L582.3,253.3L579.8,252.3L576.3,251.5L575,254.8L568.9,254.7L557.8,256.5L558.3,263.3L553.5,268.6L540.5,274.7L530.5,285.3L523.7,291L514.7,296.8L514.7,301L510.2,303.2L502.1,306.4L497.9,306.9L495.2,313.8L497.1,325.5L497.6,332.9L493.8,341.5L493.7,356.8L489.1,357.2L485,364.1L487.7,367.1L479.5,369.6L476.5,375.7L472.9,378.3L464.3,369.9L460.2,357.3L456.7,348.2L453.6,344L448.8,335.3L446.5,324.1L445,318.4L436.8,306.1L433.1,288.6L430.4,277.1L430.4,266.2L428.7,257.8L415.6,263.2L409.2,262.1L397.5,251.2L401.8,247.9L399.1,244.4L388.6,236.8L382,234.5L379.3,228L372.3,221.2L355.8,222.9L341.1,223L328.5,224.3L311.5,221.6L301.7,219.5L291.6,218.3L287.8,207.3L283.4,205.7L276.5,207.3L267.4,211.7L256.5,208.7L247.3,201.8L238.7,199.2L232.7,190.7L226,178.7L221.2,180.1L215.5,177.1L212.1,180.7L206.8,180.2L208.7,184.2L207.9,186.3L210.7,193L214.3,200.8L218.7,202.9L220.2,206L226.4,209.8L226.9,213.5L226,216.5L227.2,219.5L229.8,222L231,225L232.3,227.2L231.7,220.7L234.1,215.9L236.6,215L239.3,217.8L239.5,223.1L237.5,228.4L239.2,231.8L240.8,231.4L241.2,233.8L248.2,232.4L255.6,232.6L261.1,232.9L267.2,226.8L273.9,221L279.7,215.5L282.2,212.4L283.4,213.2L282.5,216.9L281.3,218.6L282.6,225.7L286.6,231.8L291.6,235.1L298.2,236.3L303.6,237.9L307.6,243.1L310,246.1L313.3,247.2L313.3,249.2L310,254.6L308.6,257.1L304.8,260L301.4,266.1L297.3,265.7L295.4,267.8L294,272.4L295.1,278.4L294.3,279.5L290.1,279.5L284.5,282.8L283.6,287.2L281.6,289.1L276,289L272.4,291.3L272.5,295L268.1,297.5L263.2,296.6L257.1,299.6L253,300.1L246.5,302.6L244.7,306.6L244.5,309.6L235.6,313.4L221.2,317.6L213.1,324L209.1,324.5L206.5,323.9L201.2,327.7L195.4,329.4L187.9,329.9L185.6,330.4L183.6,332.8L181.3,333.4L179.9,335.7L175.5,335.5L172.6,336.7L166.3,336.3L164,331L164.3,326.1L162.8,323.4L161,316.8L158.4,313.1L160.3,312.6L159.3,308.5L160.4,306.8L160,302.9L158.9,299L156.1,296.3L155.4,292.7L150.8,289.5L146,282L143.4,274.6L137.2,268.4L133.2,267L127.2,258.4L126.2,252.1L126.6,246.8L121.4,236.8L117.2,233.3L112.4,231.4L109.4,226.3L109.9,224.2L107.4,219.6L104.8,217.6L101.3,210.9L95.7,203.6L91.2,197.4L86.7,197.5L88.1,192.5L88.5,189.4L89.6,185.8L89.3,184.5L86.8,188.1L84.8,194.9L82.4,199.6L80.3,201.2L77.3,198.3L73.2,194.2L66.8,181.3L65.9,182.2L69.6,191.7L75.1,200.7L81.9,214.7L85.2,219.6L88.2,224.7L96.2,234.7L94.5,236.2L94.7,242.1L105.2,250.2L106.8,252L109.7,260.8L107.7,262.5L109,271.7L112.3,282.5L115.8,284.7L120.7,288L125.9,298.4L128.4,306.7L133.3,311.1L145.6,319.6L150.6,324.7L155.5,329.9L158.3,333L162.7,335.7L164.9,338.5L164.6,342.2L159.4,344.4L163.3,346.8L166.3,348.5L168,352.2L172,356L176.5,356L185,353.7L194.8,352.7L202.7,349.9L207.2,349.3L210.4,347.6L215.5,347.3L218.4,347.1L222.6,345.8L227.3,344.9L231.6,341.8L235,341.8L235.2,344.3L234.4,349.5L234.4,354.2L232.5,357.5L230,367.2L225.6,377.3L220.1,388.8L212.4,401.9L204.7,412L194.1,424.3L185.1,431.6L171.6,440.5L163.2,447.4L153.4,458.3L151.3,463L149.3,465.2L143,468.7L140.8,472.5L137.4,473.2L136.1,479.5L133.2,483.1L131.5,489.1L127.8,492.1L123.7,503.2L124.2,508.3L130,511.6L130.2,513.9L127.8,519.3L128.3,522.1L127.7,526.4L130.8,532L134.6,540.9L137.8,542.9L139.3,546.9L138.9,555.8L140,563.8L140.4,577.8L142,582.2L139.3,588.7L135.8,594.9L130.1,600.5L121.8,603.9L111.7,608.3L101.5,617.9L98.1,619.6L91.8,626L88.1,628.1L87.3,634.5L91.6,641.3L93.3,646.6L93.5,649.3L95.1,648.8L94.8,657.6L93.3,661.8L95.5,663.4L94.1,667.1L90.4,670.3L82.9,673.3L72.1,678.2L68.2,681.6L69,685.3L71.3,685.9L70.5,690.7L68.2,697.2L67.2,704.7L64.8,708.8L58.7,713.3L56.9,714.6L53.1,719.2L50.6,723.8L45.5,730.3L35.3,739.5L29,745L22.2,749L12.8,752.5L8.2,753L7,755.5L1.6,754.2L0,754.8L0,163.9L0,163.9L1.5,165.9L13.5,165.7L22.1,168.1L31,170.8L35.2,172.2L42.2,169.3L45.9,166.7L53.8,166L60.2,167.1L62.6,171.6L64.7,168.7L71.9,170.8L79,171.3L83.4,169L86,166.1L85.4,165.5L87.8,161.3L89.6,154.6L90.9,152.3L91.1,152.2L94.4,144.8L98.8,138.5L99,138.2L98.1,131.3L100.3,127.6L97,123.5L100.4,120.1L95,120.9L87.4,118.8L81.2,124L67.6,125L60.3,120.2L50.6,119.9L48.5,123.6L42.3,124.7L33.6,119.9L23.8,120.1L18.4,111.1L11.9,106.1L16.2,99.1L10.5,94.8L20.5,86.2L34.4,85.9L38.2,79L55.3,80.2L66.1,74.4L76.6,71.8L91.5,71.6L107.2,78L120.1,81.5L130.6,80.1L138.4,80.9L149,76.2L150.3,72.3L148.1,66.2L142.9,62.9L137.9,61.8L134.6,59.1L123.1,51.5L112.9,48.1L105.1,42.8L111.6,41.4L119.1,33.8L114.1,30.3L127.3,26.6L127.1,24.6L119,26.1L111.8,26.8L105.8,29.7L97.4,30.2L89.7,33.5L90.2,39.1L94.6,41.3L103.8,40.8L102,44L92.2,45.5L79.9,50.8L74.9,48.9L76.9,44.7L67.1,42.1L68.7,40.3L77.3,37.3L74.7,35.3L60.7,33L60.1,29.6L51.7,30.8L48.4,35.7L41.4,42.4L41.6,44.7L37.3,46.6L34.5,45.8L32,56.6L27.3,60.4L24.1,66.8L27,71.9L28,75.4L35.9,78.3L34.3,80.5L23.6,81L19.7,83.8L12.2,88.6L9.4,84.4L9.5,82.6L4,82.3L0,81.6L0,0L927,0Z" fill="#efe8d6" stroke="#b9ad90" stroke-width=".8"/>
+      <g id="L-base">
+        <circle cx="690.4" cy="425.3" r="4.5" fill="#2a2622"/><text x="690.4" y="425.3" dx="10" dy="22" class="h">Kuala Lumpur</text>
+        <circle cx="824.4" cy="89.4" r="4.5" fill="#2a2622"/><text x="824.4" y="89.4" dx="-66" dy="-9" class="h">Beijing</text>
+        <circle cx="817.7" cy="737.6" r="3.5" fill="#2a2622"/><text x="817.7" y="737.6" dx="9" dy="4" class="s">Perth</text>
+        <text x="296" y="30" class="s">KAZAKHSTAN</text>
+        <text x="424" y="566" class="s" style="letter-spacing:.3em">INDIAN OCEAN</text>
+        <text x="96" y="560" class="s">AFRICA</text>
+        <text x="760" y="690" class="s">AUSTRALIA</text>
+      </g>
+      <g class="ml" id="L-route">
+        <line x1="690.4" y1="425.3" x2="824.4" y2="89.4" stroke="#5a5145" stroke-width="2" stroke-dasharray="3 6"/>
+        <text x="769.4" y="257.4" class="s">planned route</text>
+      </g>
+      <g class="ml" id="L-radar">
+        <polyline points="690.4,425.2 707.3,387.5 695.7,395.1 677.7,403.7 665.1,395.1 654.5,388.5" fill="none" stroke="#8a3b2a" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="707.3" cy="387.5" r="5" fill="#fff" stroke="#8a3b2a" stroke-width="2.5"/>
+        <text x="707.3" y="387.5" dx="14" dy="15">1:19 am last words</text>
+        <circle cx="654.5" cy="388.5" r="6" fill="#8a3b2a"/>
+        <text x="654.5" y="388.5" dx="-208" dy="-10">2:22 am last radar contact</text>
+      </g>
+      <g class="ml" id="L-ring">
+        <path d="M41,713.1L36.9,707.9L32.9,702.7L29.1,697.4L25.4,692.1L21.8,686.7L18.3,681.2L14.9,675.7L11.6,670.2L8.5,664.6L5.4,658.9L2.5,653.3L0,648.3M0,251.7L0.5,250.6L3.4,244.9L6.4,239.2L9.5,233.6L12.7,228L16,222.5L19.4,217L23,211.6L26.6,206.2L30.3,200.9L34.2,195.6L38.2,190.4L42.3,185.2L46.5,180.1L50.9,175L55.4,170.1L60,165.1L64.7,160.3L69.5,155.5L74.5,150.8L79.6,146.2L84.9,141.6L90.2,137.2L95.8,132.8L101.4,128.5L107.2,124.3L113.1,120.1L119.1,116.1L125.3,112.2L131.6,108.3L138,104.6L144.6,101L151.3,97.5L158.1,94L165.1,90.7L172.1,87.5L179.4,84.5L186.7,81.5L194.1,78.7L201.7,76L209.4,73.4L217.2,70.9L225.1,68.6L233.1,66.4L241.2,64.4L249.4,62.5L257.6,60.7L266,59.1L274.4,57.6L282.9,56.3L291.5,55.1L300.1,54L308.8,53.2L317.5,52.4L326.2,51.8L335,51.4L343.7,51.1L352.5,51L361.3,51L370.1,51.2L378.9,51.5L387.7,52L396.4,52.6L405.1,53.4L413.7,54.4L422.3,55.5L430.9,56.7L439.3,58.1L447.7,59.6L456.1,61.3L464.3,63.1L472.5,65L480.5,67.1L488.5,69.4L496.4,71.7L504.1,74.2L511.8,76.8L519.3,79.6L526.7,82.5L534,85.5L541.2,88.6L548.2,91.8L555.1,95.1L561.9,98.6L568.6,102.2L575.1,105.8L581.5,109.6L587.8,113.5L593.9,117.4L599.9,121.5L605.7,125.6L611.5,129.9L617.1,134.2L622.5,138.6L627.9,143.1L633,147.7L638.1,152.3L643.1,157.1L647.9,161.9L652.5,166.7L657.1,171.7L661.5,176.7L665.8,181.7L670,186.9L674.1,192.1L678.1,197.3L681.9,202.6L685.6,207.9L689.2,213.3L692.7,218.8L696.1,224.3L699.4,229.8L702.5,235.4L705.6,241.1L708.5,246.7L711.4,252.4L714.1,258.2L716.8,264L719.3,269.8L721.8,275.6L724.1,281.5L726.4,287.4L728.5,293.4L730.6,299.4L732.6,305.4L734.5,311.4L736.3,317.4L738,323.5L739.6,329.6L741.1,335.7L742.6,341.8L743.9,348L745.2,354.1L746.4,360.3L747.5,366.5L748.5,372.7L749.5,378.9L750.3,385.2L751.1,391.4L751.8,397.7L752.4,403.9L752.9,410.2L753.4,416.5L753.8,422.7L754.1,429L754.3,435.3L754.5,441.6L754.5,447.9L754.5,454.2L754.4,460.5L754.3,466.7L754,473L753.7,479.3L753.3,485.6L752.8,491.9L752.2,498.1L751.6,504.4L750.8,510.6L750,516.9L749.2,523.1L748.2,529.3L747.1,535.5L746,541.7L744.8,547.9L743.5,554L742.1,560.2L740.6,566.3L739.1,572.4L737.4,578.5L735.7,584.6L733.9,590.6L731.9,596.6L729.9,602.6L727.8,608.6L725.6,614.5L723.4,620.4L721,626.3L718.5,632.1L715.9,637.9L713.2,643.7L710.5,649.4L707.6,655.1L704.6,660.8L701.5,666.4L698.3,672L695,677.5L691.6,683L688,688.4L684.4,693.8L680.7,699.1L676.8,704.4L672.8,709.6L668.7,714.8L664.5,719.9L660.1,725L655.6,729.9L651,734.9L646.3,739.7L641.5,744.5L636.5,749.2L631.4,753.8L626.1,758.4L620.8,762.8L615.2,767.2L609.6,771.5L603.8,775.7L597.9,779.9L591.9,783.9L585.7,787.8L579.4,791.7L573,795.4L566.4,799L559.7,802.5L552.9,806L545.9,809.3L538.9,812.5L531.6,815.5L524.3,818.5L516.9,821.3L509.3,824L501.6,826.6L493.8,829.1L485.9,831.4L477.9,833.6L469.8,835.6L461.6,837.5L453.4,839.3L445,840.9L436.6,842.4L428.1,843.7L419.5,844.9L410.9,846L402.2,846.8L393.5,847.6L384.8,848.2L376,848.6L367.3,848.9L358.5,849L349.7,849L340.9,848.8L332.1,848.5L323.3,848L314.6,847.4L305.9,846.6L297.3,845.6L288.7,844.5L280.1,843.3L271.7,841.9L263.3,840.4L254.9,838.7L246.7,836.9L238.5,835L230.5,832.9L222.5,830.6L214.6,828.3L206.9,825.8L199.2,823.2L191.7,820.4L184.3,817.5L177,814.5L169.8,811.4L162.8,808.2L155.9,804.9L149.1,801.4L142.4,797.8L135.9,794.2L129.5,790.4L123.2,786.5L117.1,782.6L111.1,778.5L105.3,774.4L99.5,770.1L93.9,765.8L88.5,761.4L83.1,756.9L78,752.3L72.9,747.7L67.9,742.9L63.1,738.1L58.5,733.3L53.9,728.3L49.5,723.3L45.2,718.3L41,713.1" fill="none" stroke="#1d4e5f" stroke-width="2.6" stroke-dasharray="9 6"/>
+        <circle cx="355.5" cy="450" r="5" fill="#1d4e5f"/><text x="355.5" y="450" dx="-30" dy="22" class="s">satellite (above this point)</text>
+        <text x="355.5" y="450" dx="-104" dy="-190" class="h" fill="#1d4e5f">the seventh arc:</text>
+        <text x="355.5" y="450" dx="-104" dy="-172" class="s">at 8:19 am the plane was</text>
+        <text x="355.5" y="450" dx="-104" dy="-156" class="s">somewhere on this ring</text>
+        <text x="560" y="150" class="h" style="fill:#1d4e5f">north?</text>
+        <text x="640" y="500" class="h" style="fill:#1d4e5f">south?</text>
+      </g>
+      <g class="ml" id="L-debris">
+        <circle cx="274.5" cy="639.9" r="7" fill="#b07d18" stroke="#fff" stroke-width="1.5"/><text x="274.5" y="639.9" dx="12" dy="20">Réunion: flaperon, July 2015</text>
+        <circle cx="293" cy="632.7" r="6" fill="#b07d18" stroke="#fff" stroke-width="1.5"/><text x="293" y="632.7" dx="12" dy="-8" class="s">Mauritius</text>
+        <circle cx="133.2" cy="496.8" r="6" fill="#b07d18" stroke="#fff" stroke-width="1.5"/><text x="133.2" y="496.8" dx="12" dy="4" class="s">Tanzania (Pemba)</text>
+        <circle cx="94.5" cy="643.5" r="5" fill="#fff" stroke="#b07d18" stroke-width="2.5"/><text x="94.5" y="643.5" dx="-78" dy="22" class="s">Mozambique</text>
+        <circle cx="224.1" cy="595.8" r="5" fill="#fff" stroke="#b07d18" stroke-width="2.5"/><text x="224.1" y="595.8" dx="10" dy="-8" class="s">Madagascar</text>
+        <text x="20" y="866" class="s">● confirmed from MH370   ○ almost certainly</text>
+      </g>
+      <g class="ml" id="L-search">
+        <path d="M704.6,660.8L701.5,666.4L698.3,672L695,677.5L691.6,683L688,688.4L684.4,693.8L680.7,699.1L676.8,704.4L672.8,709.6L668.7,714.8L664.5,719.9L660.1,725L655.6,729.9L651,734.9L646.3,739.7L641.5,744.5L636.5,749.2L631.4,753.8L626.1,758.4L620.8,762.8L615.2,767.2L609.6,771.5L603.8,775.7L597.9,779.9L591.9,783.9L585.7,787.8L579.4,791.7L573,795.4L566.4,799L559.7,802.5L552.9,806L545.9,809.3L538.9,812.5" fill="none" stroke="#8a3b2a" stroke-opacity=".5" stroke-width="16" stroke-linecap="round"/>
+        <text x="610.2" y="765" dx="-34" dy="-40" text-anchor="end" class="h" style="fill:#8a3b2a">seabed searched</text>
+        <text x="610.2" y="765" dx="-34" dy="-24" text-anchor="end" class="s">2014 to 2026 (approximate)</text>
+      </g>
+      <g class="ml" id="L-35">
+        <circle cx="610.2" cy="765" r="7" fill="none" stroke="#2a2622" stroke-width="2.5"/>
+        <text x="610.2" y="765" dx="14" dy="22">35° south (Card E)</text>
+      </g>
+    </svg>
+    <div class="lay">
+      <h3>Map layers</h3>
+      <button data-k="L-route">Planned route</button>
+      <button data-k="L-radar">Card A · radar track</button>
+      <button data-k="L-ring">Card B · seventh arc</button>
+      <button data-k="L-debris">Card C · debris</button>
+      <button data-k="L-search">Card D · searched seabed</button>
+      <button data-k="L-35">Card E · 35° south</button>
+      <button class="close" id="closemap">Close the map</button>
+      <p>Places and the ring are plotted from published positions. The radar track is a sketch. Nothing is drawn after 2:22 am, because no one recorded where the plane went.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KQ=["How far can evidence take a knower when the thing itself has never been found?",
+          "How far can evidence take a knower when the thing itself has never been found?",
+          "What should a claim have to survive before a knower accepts it?"];
+  var stages=[].slice.call(document.querySelectorAll('.stage'));
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var L=0, pos=[0,0,0];
+  function inL(l){return stages.filter(function(s){return +s.dataset.l===l;});}
+  function render(){
+    var list=inL(L);
+    stages.forEach(function(s){s.classList.remove('show');});
+    list[pos[L]].classList.add('show');
+    tabs.forEach(function(t){t.classList.toggle('on',+t.dataset.l===L);});
+    document.getElementById('kq').innerHTML='<b>KNOWLEDGE QUESTION</b>'+KQ[L];
+    var d=document.getElementById('dots'); d.innerHTML='';
+    list.forEach(function(s,i){var b=document.createElement('button');b.className='dot'+(i===pos[L]?' active':(i<pos[L]?' done':''));b.title=s.dataset.name;b.setAttribute('aria-label',s.dataset.name);b.onclick=function(){pos[L]=i;render();};d.appendChild(b);});
+    document.getElementById('stepname').textContent=(pos[L]+1)+' of '+list.length+' · '+list[pos[L]].dataset.name;
+    document.getElementById('prev').disabled=pos[L]===0;
+    document.getElementById('next').disabled=pos[L]===list.length-1;
+    try{history.replaceState(null,'','#'+(L+1)+'.'+(pos[L]+1));}catch(e){}
+    window.scrollTo(0,0);
+  }
+  function step(n){var list=inL(L);var p=pos[L]+n;if(p<0||p>=list.length)return;pos[L]=p;render();}
+  tabs.forEach(function(t){t.onclick=function(){L=+t.dataset.l;render();};});
+  document.getElementById('prev').onclick=function(){step(-1);};
+  document.getElementById('next').onclick=function(){step(1);};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ov.classList.remove('on');return;}
+    if(ov.classList.contains('on'))return;
+    if(e.key==='ArrowRight')step(1); else if(e.key==='ArrowLeft')step(-1);
+  });
+  var m=/^#(\d)\.(\d+)$/.exec(location.hash);
+  if(m){var l=+m[1]-1;if(l>=0&&l<3){L=l;var p=+m[2]-1;if(p>=0&&p<inL(L).length)pos[L]=p;}}
+
+  // timers
+  [].slice.call(document.querySelectorAll('[data-min]')).forEach(function(box){
+    var total=+box.dataset.min*60, left=total, id=null;
+    var clock=box.querySelector('.clock'), go=box.querySelector('.go'), rs=box.querySelector('.rs');
+    function show(){var mm=Math.floor(left/60), ss=left%60;clock.textContent=mm+':'+(ss<10?'0':'')+ss;}
+    function stop(){if(id){clearInterval(id);id=null;}go.textContent='Start';}
+    go.onclick=function(){
+      if(id){stop();return;}
+      if(left<=0){left=total;box.classList.remove('over');}
+      go.textContent='Pause';
+      id=setInterval(function(){left--;show();if(left<=0){stop();box.classList.add('over');clock.textContent='Time';}},1000);
+    };
+    rs.onclick=function(){stop();left=total;box.classList.remove('over');show();};
+    show();
+  });
+
+  // model reveal
+  [].slice.call(document.querySelectorAll('.reveal')).forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.t).classList.toggle('shown');};});
+
+  // map
+  var ov=document.getElementById('overlay');
+  document.getElementById('openmap').onclick=function(){ov.classList.add('on');};
+  document.getElementById('closemap').onclick=function(){ov.classList.remove('on');};
+  ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('on');});
+  [].slice.call(document.querySelectorAll('.lay button[data-k]')).forEach(function(b){b.onclick=function(){b.classList.toggle('on');document.getElementById(b.dataset.k).classList.toggle('on');};});
+
+  // line-up chips
+  var track=document.getElementById('track');
+  [].slice.call(track.querySelectorAll('.chipd')).forEach(function(c){
+    c.style.left=c.dataset.p+'%';
+    c.addEventListener('pointerdown',function(e){
+      c.setPointerCapture(e.pointerId);
+      function mv(ev){var r=track.getBoundingClientRect();var p=(ev.clientX-r.left)/r.width*100;p=Math.max(0,Math.min(100,p));c.style.left=p+'%';}
+      function up(){c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up);}
+      c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

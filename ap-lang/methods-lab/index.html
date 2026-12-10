@@ -59,6 +59,9 @@ table.mt td.sig{color:#555;font-style:italic}
 .opt3 .card ol{padding-left:1.2rem;font-size:.93rem}
 .opt3 .card li{margin:.25rem 0}
 .score{font-weight:600;margin-top:.6rem}
+.pts{color:var(--accent);text-transform:none;letter-spacing:0}
+.card.score{font-weight:400}
+.fb p+p{margin-top:.5rem}
 #p-how,#p-imitate{max-width:1000px;margin:0 auto}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:1.3rem;align-items:start}
 .pcol{position:sticky;top:.8rem;max-height:calc(100vh - 1.6rem);overflow-y:auto}
@@ -108,6 +111,7 @@ a{color:#1d4e8f}
   <div class="intro">
     <h2>Newman: A Definition</h2>
     <p>John Henry Newman (1801–1890) was an English priest and educator. In <i>The Idea of a University</i> (1852) he describes what a university education produces. Read the passage and run the three steps before you answer. The passage stays on the left while you work through the questions on the right.</p>
+    <p class="q">Two tries per question: 1 point on the first, ½ point on the second. Explanations appear once a question is finished.</p>
   </div>
   <div class="split">
     <div class="pcol">
@@ -127,6 +131,7 @@ a{color:#1d4e8f}
   <div class="intro">
     <h2>Emerson: An Objection, Answered</h2>
     <p>Ralph Waldo Emerson (1803–1882) was an American essayist. “Self-Reliance” (1841) urges readers to trust their own judgment over the expectations of others. Read the passage and run the three steps before you answer. The passage stays on the left while you work through the questions on the right.</p>
+    <p class="q">Two tries per question: 1 point on the first, ½ point on the second. Explanations appear once a question is finished.</p>
   </div>
   <div class="split">
     <div class="pcol">
@@ -272,31 +277,63 @@ var EMERSON=[
    {t:"urgent and defiant", fb:"Yes. Direct questions (“what then?”), commands (“Speak what you think”) and the sweeping final line push the reader to defy the fear of looking inconsistent."},
    {t:"nostalgic and mournful", fb:"Emerson wants the reader to stop looking back (“keep your head over your shoulder”). Nostalgia is the attitude he argues against."}]}
 ];
+/* TWO ATTEMPTS PER QUESTION
+   1 point on the first try, ½ point on the second, 0 after two misses.
+   After a first miss the student sees only "one more try": no explanation,
+   so the feedback can't be mined for the answer. Every explanation appears
+   once the question closes. Attempts are saved on the device, so reloading
+   the page does not reset them. */
 function renderQs(box, Q, key){
   var letters="ABCDE", h="";
-  Q.forEach(function(q,i){ h+='<div class="card"><div class="card-h">Question '+(i+1)+'</div><div class="qprompt">'+q.q+'</div><div class="opts" id="'+key+'o'+i+'"></div><div class="fb" id="'+key+'f'+i+'"></div></div>'; });
-  h+='<div class="score" id="'+key+'score"></div>';
+  st.att=st.att||{}; st.att[key]=st.att[key]||{};
+  var A=st.att[key];
+  Q.forEach(function(q,i){ h+='<div class="card" id="'+key+'c'+i+'"><div class="card-h">Question '+(i+1)+'<span class="pts" id="'+key+'p'+i+'"></span></div><div class="qprompt">'+q.q+'</div><div class="opts" id="'+key+'o'+i+'"></div><div class="fb" id="'+key+'f'+i+'"></div></div>'; });
+  h+='<div class="card score" id="'+key+'score"></div>';
   box.innerHTML=h;
-  var right=0, firstTry=0;
+  function closed(i){ var p=A[i]||[]; return p.indexOf(Q[i].a)>=0 || p.length>=2; }
+  function points(i){ var p=A[i]||[]; if(p[0]===Q[i].a) return 1; if(p[1]===Q[i].a) return 0.5; return 0; }
+  function draw(i){
+    var q=Q[i], p=A[i]||[], ob=$(key+"o"+i), fb=$(key+"f"+i), done=closed(i);
+    [].forEach.call(ob.querySelectorAll(".opt"),function(b){
+      var j=+b.getAttribute("data-j");
+      b.classList.toggle("wrong", p.indexOf(j)>=0 && j!==q.a);
+      b.classList.toggle("right", done && j===q.a);
+      b.disabled = done || p.indexOf(j)>=0;
+    });
+    if(!p.length){ fb.className="fb"; fb.innerHTML=""; $(key+"p"+i).textContent=""; return; }
+    if(!done){
+      fb.className="fb show bad";
+      fb.innerHTML="<b>Not quite.</b> One more try, for half credit. Reread the passage before you choose.";
+      $(key+"p"+i).textContent=""; return;
+    }
+    var pt=points(i), html="";
+    p.forEach(function(j){ if(j!==q.a) html+='<p><b>Your answer ('+letters[j]+'):</b> '+q.o[j].fb+'</p>'; });
+    html+='<p'+(html?' style="margin-top:.6rem"':'')+'><b>'+(pt?'':'The answer is '+letters[q.a]+'. ')+'</b>'+(pt?q.o[q.a].fb:q.o[q.a].fb.replace(/^Yes\.\s*/,''))+'</p>';
+    fb.className="fb show "+(pt?"good":"bad"); fb.innerHTML=html;
+    $(key+"p"+i).textContent=" · "+(pt===1?"1 point":pt===0.5?"½ point":"0 points");
+  }
+  function score(){
+    var tot=0, first=0, second=0, open=0;
+    Q.forEach(function(q,i){ if(!closed(i)){ open++; return; } var pt=points(i); tot+=pt; if(pt===1) first++; else if(pt===0.5) second++; });
+    var t=(tot%1?Math.floor(tot)+"½":tot);
+    $(key+"score").innerHTML= open ? "<b>Score so far:</b> "+t+" / "+Q.length+" · "+open+" still open"
+      : "<b>Final score: "+t+" / "+Q.length+"</b> · first try: "+first+" · second try: "+second;
+    if(!open) markDone(key);
+  }
   Q.forEach(function(q,i){
-    var ob=$(key+"o"+i), fb=$(key+"f"+i), tried=false;
-    var order=[0,1,2,3,4];
-    order.forEach(function(j,pos){
-      var o=q.o[j];
-      var b=document.createElement("button"); b.className="opt";
-      b.innerHTML='<span class="key">'+letters[pos]+'</span>'+o.t;
+    var ob=$(key+"o"+i);
+    q.o.forEach(function(o,j){
+      var b=document.createElement("button"); b.className="opt"; b.setAttribute("data-j",j);
+      b.innerHTML='<span class="key">'+letters[j]+'</span>'+o.t;
       b.onclick=function(){
-        var ok=j===q.a;
-        fb.className="fb show "+(ok?"good":"bad"); fb.innerHTML=o.fb;
-        if(ok){
-          b.classList.add("right"); [].forEach.call(ob.querySelectorAll(".opt"),function(x){ x.disabled=true; });
-          right++; if(!tried) firstTry++;
-          if(right===Q.length){ $(key+"score").textContent="Done. Correct on the first try: "+firstTry+" of "+Q.length+"."; markDone(key); }
-        } else { b.classList.add("wrong"); tried=true; }
+        if(closed(i)) return;
+        A[i]=(A[i]||[]).concat([j]); save(); draw(i); score();
       };
       ob.appendChild(b);
     });
+    draw(i);
   });
+  score();
 }
 renderQs($("qNewman"), NEWMAN, "newman");
 renderQs($("qEmerson"), EMERSON, "emerson");
