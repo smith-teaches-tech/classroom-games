@@ -56,6 +56,13 @@ p,li{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.55}
 .rv{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:20px;padding:.35rem .95rem;cursor:pointer;margin-top:.7rem}
 .rv:hover{background:#f1ece2}
 .rv.done{opacity:.35}
+.rv:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
+.wr{display:block;width:100%;margin-top:.6rem;font-family:'DM Sans',sans-serif;font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.5;border:1.5px solid #cbd5e1;border-radius:8px;padding:.5rem .7rem;resize:vertical;min-height:4.2em;background:#fff}
+.wr:focus{outline:none;border-color:var(--ink)}
+.wc{display:block;font-size:.85rem;font-weight:600;color:#888;margin-top:.25rem}
+.wc.ok{color:#15803d}
+.tmode{display:none;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:20px;padding:.15rem .6rem;margin-left:.6rem}
+body.teacher .tmode{display:inline-block}
 /* table */
 table.mt{width:100%;border-collapse:collapse;background:#fff;margin-top:.6rem}
 table.mt th{text-align:left;background:var(--ink);color:#fff;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase;padding:.6rem .8rem}
@@ -301,7 +308,7 @@ a{color:var(--blue)}
 <div class="navbar">
   <button id="prev">← Prev</button>
   <div class="dots" id="dots"></div>
-  <span><span id="count"></span> · ← → to move · F full screen</span>
+  <span><span id="count"></span> · ← → to move · F full screen<span class="tmode">Teacher mode</span></span>
   <button id="next">Next →</button>
 </div>
 
@@ -321,11 +328,43 @@ a{color:var(--blue)}
   document.getElementById("prev").onclick=function(){go(cur-1)};
   document.getElementById("next").onclick=function(){go(cur+1)};
   document.addEventListener("keydown",function(e){
+    if(e.target && /textarea|input/i.test(e.target.tagName)) return;
     if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); go(cur+1); }
     else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); go(cur-1); }
     else if(e.key==="Home"){ go(0); } else if(e.key==="End"){ go(slides.length-1); }
     else if(e.key==="f"||e.key==="F"){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(err){} }
   });
+  /* WRITE BEFORE YOU REVEAL
+     Every Reveal / Show a model button stays locked until the student has
+     written at least MIN words in the box above it. Answers save on the device.
+     Teacher mode (unlocks every reveal, for projecting): triple-click the title
+     on slide 1, or open the page with ?teacher at the end of the address. */
+  var MIN={hook:15, step:25, purpose:15};
+  var KEY="methods-lesson-answers-v1", saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
+  var teacher=/[?&]teacher\b/.test(location.search);
+  function words(t){ var m=t.trim().match(/\S+/g); return m?m.length:0; }
+  var gates=[];
+  [].forEach.call(document.querySelectorAll(".rv"),function(b,idx){
+    if(b.getAttribute("data-hl")) return;
+    var need = b.closest(".cards") ? MIN.hook : (/model/i.test(b.textContent) ? MIN.purpose : MIN.step);
+    var ta=document.createElement("textarea"); ta.className="wr";
+    ta.placeholder="Write your answer first: at least "+need+" words.";
+    ta.value=saved[idx]||"";
+    var wc=document.createElement("span"); wc.className="wc";
+    b.parentNode.insertBefore(ta,b); b.parentNode.insertBefore(wc,b);
+    function check(){
+      var n=words(ta.value), ok=teacher||n>=need;
+      wc.textContent=teacher?"Teacher mode: unlocked":(n+" / "+need+" words"+(n>=need?" ✓ you can reveal now":""));
+      wc.classList.toggle("ok",ok); b.disabled=!ok;
+    }
+    ta.addEventListener("input",function(){ saved[idx]=ta.value; try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){} check(); });
+    gates.push(check); check();
+  });
+  function setTeacher(on){ teacher=on; document.body.classList.toggle("teacher",on); gates.forEach(function(f){f();}); }
+  var t1=document.querySelector(".slide h1"); if(t1){ t1.addEventListener("click",function(e){ if(e.detail===3) setTeacher(!teacher); }); }
+  setTeacher(teacher);
+
   // reveal buttons: each reveals the next .ans sibling; highlight toggles
   [].forEach.call(document.querySelectorAll(".rv"),function(b){
     b.onclick=function(){
