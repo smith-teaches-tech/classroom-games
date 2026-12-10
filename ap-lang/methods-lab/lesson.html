@@ -14,8 +14,18 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
-.slide{display:none;height:100vh;overflow-y:auto;padding:4.5vh 6vw 9vh}
+.slide{display:none;height:100vh;overflow-y:auto;padding:4vh 4vw 8vh}
 .slide.on{display:block}
+.slide.full.on{display:flex;flex-direction:column}
+.head{width:100%}
+.head h2{margin-bottom:.4rem}
+.ctx{font-size:clamp(.95rem,1.25vw,1.1rem)!important;color:#555;max-width:1180px;margin-bottom:.8rem}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;max-width:1400px;width:100%;margin:0 auto}
+.split .col{overflow-y:auto;min-height:0;padding-right:.3rem}
+.split .passage{font-size:clamp(1rem,1.35vw,1.25rem)}
+.split .qa{margin-top:0;align-content:start}
+.split .q p.qt{font-size:clamp(1rem,1.35vw,1.2rem)}
+.split .ans p,.split .ans li{font-size:clamp(.95rem,1.25vw,1.1rem)}
 .inner{max-width:1180px;margin:0 auto}
 .kicker{font-size:1rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
 h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.08;margin-bottom:1rem}
@@ -90,7 +100,7 @@ a{color:var(--blue)}
 .dots{display:flex;gap:.35rem}
 .dots i{width:9px;height:9px;border-radius:50%;background:#ccc;display:block;cursor:pointer}
 .dots i.on{background:var(--accent)}
-@media (max-width:900px){.cards,.steps,.twocol{grid-template-columns:1fr}.slide{padding:4vh 5vw 12vh}}
+@media (max-width:900px){.split{grid-template-columns:1fr}.slide.full.on{display:block}.cards,.steps,.twocol{grid-template-columns:1fr}.slide{padding:4vh 5vw 12vh}}
 </style>
 </head>
 <body>
@@ -186,79 +196,40 @@ a{color:var(--blue)}
   </div>
 </section>
 
-<!-- 6 TWAIN CONTEXT + PASSAGE -->
-<section class="slide">
+<!-- READINGS: passage and questions side by side -->
+<section class="slide full">
   <div class="time">15 min</div>
-  <div class="inner">
+  <div class="inner head">
     <div class="kicker">Reading 1 · Mark Twain, <i>Life on the Mississippi</i> (1883)</div>
     <h2>Two ways of seeing a river</h2>
-    <p class="lede" style="margin-bottom:1rem">Before he was a writer, Twain trained as a steamboat pilot on the Mississippi. A pilot had to learn every mark on the water, because a misread ripple could hide a reef that would sink the boat.</p>
-    <div class="tools"><button class="rv" data-hl="tw">Show matching details</button></div>
-    <div class="passage" id="tw">
+    <p class="ctx">Before he was a writer, Twain trained as a steamboat pilot on the Mississippi. A pilot had to learn every mark on the water, because a misread ripple could hide a reef that would sink the boat.</p>
+  </div>
+  <div class="split">
+    <div class="col"><div class="passage" id="tw">
       <p>Now when I had mastered the language of this water and had come to know every trifling feature that bordered the great river as familiarly as I knew the letters of the alphabet, I had made a valuable acquisition. But I had lost something, too. I had lost something which could never be restored to me while I lived. All the grace, the beauty, the poetry had gone out of the majestic river! I still keep in mind a certain wonderful sunset which I witnessed when steamboating was new to me. <span class="d" data-n="1">A broad expanse of the river was turned to blood; in the middle distance the red hue brightened into gold</span>, through which <span class="d" data-n="2">a solitary log came floating</span>, black and conspicuous; in one place <span class="d" data-n="3">a long, slanting mark lay sparkling upon the water</span>; in another <span class="d" data-n="4">the surface was broken by boiling, tumbling rings</span>, that were as many-tinted as an opal; where the ruddy flush was faintest, was <span class="d" data-n="5">a smooth spot that was covered with graceful circles and radiating lines</span>, ever so delicately traced; the shore on our left was densely wooded, and the somber shadow that fell from this forest was broken in one place by <span class="d" data-n="6">a long, ruffled trail that shone like silver</span>; and high above the forest wall <span class="d" data-n="7">a clean-stemmed dead tree waved a single leafy bough</span> that glowed like a flame in the unobstructed splendor that was flowing from the sun. There were graceful curves, reflected images, woody heights, soft distances; and over the whole scene, far and near, the dissolving lights drifted steadily, enriching it, every passing moment, with new marvels of coloring.</p>
       <p>I stood like one bewitched. I drank it in, in a speechless rapture. The world was new to me, and I had never seen anything like this at home. But as I have said, a day came when I began to cease from noting the glories and the charms which the moon and the sun and the twilight wrought upon the river's face; another day came when I ceased altogether to note them. Then, if that sunset scene had been repeated, I should have looked upon it without rapture, and should have commented upon it, inwardly, after this fashion: <span class="d" data-n="1">This sun means that we are going to have wind to-morrow</span>; <span class="d" data-n="2">that floating log means that the river is rising</span>, small thanks to it; <span class="d" data-n="3">that slanting mark on the water refers to a bluff reef</span> which is going to kill somebody's steamboat one of these nights, if it keeps on stretching out like that; <span class="d" data-n="4">those tumbling 'boils' show a dissolving bar and a changing channel there</span>; <span class="d" data-n="5">the lines and circles in the slick water over yonder are a warning</span> that that troublesome place is shoaling up dangerously; <span class="d" data-n="6">that silver streak in the shadow of the forest is the 'break' from a new snag</span>, and he has located himself in the very best place he could have found to fish for steamboats; <span class="d" data-n="7">that tall dead tree, with a single living branch, is not going to last long</span>, and then how is a body ever going to get through this blind place at night without the friendly old landmark.</p>
       <p>No, the romance and the beauty were all gone from the river. All the value any feature of it had for me now was the amount of usefulness it could furnish toward compassing the safe piloting of a steamboat. Since those days, I have pitied doctors from my heart. What does the lovely flush in a beauty's cheek mean to a doctor but a 'break' that ripples above some deadly disease. Are not all her visible charms sown thick with what are to him the signs and symbols of hidden decay? Does he ever see her beauty at all, or doesn't he simply view her professionally, and comment upon her unwholesome condition all to himself? And doesn't he sometimes wonder whether he has gained most or lost most by learning his trade?</p>
     </div>
-    <p class="src">Mark Twain, <i>Life on the Mississippi</i>, Chapter IX. Public domain, via Project Gutenberg. Words to know: acquisition = something gained · conspicuous = easy to see · shoaling = getting shallow · snag = a sunken tree that can rip a hull.</p>
+      <p class="src">Mark Twain, <i>Life on the Mississippi</i>, Chapter IX. Public domain, via Project Gutenberg. Words to know: acquisition = something gained · conspicuous = easy to see · shoaling = getting shallow · snag = a sunken tree that can rip a hull.</p></div>
+    <div class="col qa"><div class="q"><div class="qh">Step 1 · Spot the signals</div><p class="qt">Where does the passage turn? What repeats?</p><button class="rv" data-on="tw">Reveal</button><div class="ans"><ul style="padding-left:1.3rem"><li>“But I had lost something, too.” The turn comes in the second sentence, so the whole passage is built on gain <i>versus</i> loss.</li><li>“But as I have said, a day came…” and “Then… after this fashion:” are where he switches from the first way of seeing to the second.</li><li>Look at the passage now: the second description walks through <b>the same seven details in the same order</b> as the first. They are numbered 1 to 7 in each: sun, log, slanting mark, boils, circles, silver streak, dead tree.</li></ul></div></div><div class="q"><div class="qh">Step 2 · Name the method</div><p class="qt">What shape do those signals make?</p><button class="rv">Reveal</button><div class="ans"><p><b>Comparison.</b> One sunset, seen twice: first as beauty, then as information. The last paragraph widens the comparison by analogy, from the pilot to the doctor.</p></div></div><div class="q"><div class="qh">Step 3 · Why this method?</div><p class="qt">What would Twain lose if he had just <i>told</i> us he stopped enjoying the river?</p><button class="rv">Reveal</button><div class="ans"><p>The comparison makes us feel the loss. Every beautiful detail we just enjoyed comes back stripped down to a warning. Using the same details in the same order proves that nothing about the river changed. Only the way he sees it did. The doctor turns one man's story into a question for anyone who learns a trade.</p></div></div><div class="q"><div class="qh">Write the purpose</div><p class="qt">By <i>[method]-ing</i> ___ , Twain shows that ___ .</p><button class="rv">Show a model</button><div class="ans"><p>By describing the same sunset twice, first as beauty and then as data, Twain shows that expertise can cost us the ability to see wonder, and he leaves open whether the trade was worth it.</p><p style="margin-top:.5rem">The main idea, <i>knowledge has a cost</i>, is never stated outright. The comparison is what carries it.</p></div></div></div>
   </div>
 </section>
 
-<!-- 7 TWAIN DISCUSSION -->
-<section class="slide">
-  <div class="inner">
-    <div class="kicker">Reading 1 · Discuss</div>
-    <h2>Twain: signals, method, purpose</h2>
-    <div class="qa">
-      <div class="q"><div class="qh">Step 1 · Spot the signals</div><p class="qt">Where does the passage turn? What repeats?</p>
-        <button class="rv">Reveal</button>
-        <div class="ans"><ul style="padding-left:1.3rem"><li>“But I had lost something, too.” The turn comes in the second sentence, so the whole passage is built on gain <i>versus</i> loss.</li><li>“But as I have said, a day came…” and “Then… after this fashion:” are where he switches from the first way of seeing to the second.</li><li>The second description walks through <b>the same seven details in the same order</b>: sun, log, slanting mark, boils, circles, silver streak, dead tree. (Press “Show matching details” on the passage slide.)</li></ul></div></div>
-      <div class="q"><div class="qh">Step 2 · Name the method</div><p class="qt">What shape do those signals make?</p>
-        <button class="rv">Reveal</button>
-        <div class="ans"><p><b>Comparison.</b> One sunset, seen twice: first as beauty, then as information. The last paragraph widens the comparison by analogy, from the pilot to the doctor.</p></div></div>
-      <div class="q"><div class="qh">Step 3 · Why this method?</div><p class="qt">What would Twain lose if he had just <i>told</i> us he stopped enjoying the river?</p>
-        <button class="rv">Reveal</button>
-        <div class="ans"><p>The comparison makes us feel the loss. Every beautiful detail we just enjoyed comes back stripped down to a warning. Using the same details in the same order proves that nothing about the river changed. Only the way he sees it did. The doctor turns one man's story into a question for anyone who learns a trade.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 TWAIN PURPOSE -->
-<section class="slide">
-  <div class="inner">
-    <div class="kicker">Reading 1 · Write the purpose</div>
-    <h2>Now say it in one sentence</h2>
-    <div class="frame">By <i>[method]-ing</i> ___ , Twain shows that ___ .</div>
-    <p style="margin-top:1rem">Write yours first. Then compare it with the model.</p>
-    <button class="rv">Show a model</button>
-    <div class="ans"><p>By describing the same sunset twice, first as beauty and then as data, Twain shows that expertise can cost us the ability to see wonder, and he leaves open whether the trade was worth it.</p></div>
-    <p style="margin-top:1.3rem;color:#444">Notice that the main idea, <i>knowledge has a cost</i>, is never stated outright. The comparison is what carries it.</p>
-  </div>
-</section>
-
-<!-- 9 DOUGLASS PASSAGE -->
-<section class="slide">
+<section class="slide full">
   <div class="time">15 min</div>
-  <div class="inner">
+  <div class="inner head">
     <div class="kicker">Reading 2 · Frederick Douglass, <i>Narrative of the Life of Frederick Douglass</i> (1845)</div>
     <h2>What reading did</h2>
-    <p class="lede" style="margin-bottom:1rem">Douglass was born into slavery in Maryland and escaped in 1838. Earlier in the <i>Narrative</i>, the man who enslaved him, Master Hugh Auld, stops his wife from teaching the boy to read. Auld warns that reading “would forever unfit him to be a slave” and “would make him discontented and unhappy.” Douglass keeps learning in secret. Here, at about twelve, he finds a book of speeches.</p>
-    <div class="tools"><button class="rv" data-hl="dg">Show the signals</button></div>
-    <div class="passage" id="dg">
+    <p class="ctx">Douglass was born into slavery in Maryland and escaped in 1838. Earlier in the <i>Narrative</i>, the man who enslaved him, Master Hugh Auld, stops his wife from teaching the boy to read. Auld warns that reading “would forever unfit him to be a slave” and “would make him discontented and unhappy.” Douglass keeps learning in secret. Here, at about twelve, he finds a book of speeches.</p>
+  </div>
+  <div class="split">
+    <div class="col"><div class="passage" id="dg">
       <p>In the same book, I met with one of Sheridan’s mighty speeches on and in behalf of Catholic emancipation. These were choice documents to me. I read them over and over again with unabated interest. They gave tongue to interesting thoughts of my own soul, which had frequently flashed through my mind, and died away for want of utterance. The moral which I gained from the dialogue was the power of truth over the conscience of even a slaveholder. What I got from Sheridan was a bold denunciation of slavery, and a powerful vindication of human rights. The reading of these documents <span class="s">enabled me</span> to utter my thoughts, and to meet the arguments brought forward to sustain slavery; <span class="s">but while they relieved me of one difficulty, they brought on another</span> even more painful than the one of which I was relieved. <span class="s">The more I read, the more</span> I was led to abhor and detest my enslavers. I could regard them in no other light than a band of successful robbers, who had left their homes, and gone to Africa, and stolen us from our homes, and in a strange land reduced us to slavery. I loathed them as being the meanest as well as the most wicked of men. As I read and contemplated the subject, behold! <span class="s">that very discontentment which Master Hugh had predicted would follow my learning to read had already come</span>, to torment and sting my soul to unutterable anguish. As I writhed under it, I would at times feel that learning to read had been <span class="s">a curse rather than a blessing</span>. <span class="s">It had given me</span> a view of my wretched condition, without the remedy. <span class="s">It opened my eyes</span> to the horrible pit, but to no ladder upon which to get out. In moments of agony, I envied my fellow-slaves for their stupidity. I have often wished myself a beast. I preferred the condition of the meanest reptile to my own. Any thing, no matter what, to get rid of thinking! <span class="s">It was this everlasting thinking</span> of my condition that tormented me. There was no getting rid of it. It was pressed upon me by every object within sight or hearing, animate or inanimate. <span class="s">The silver trump of freedom had roused my soul</span> to eternal wakefulness. Freedom now appeared, to disappear no more forever. It was heard in every sound, and seen in every thing. It was ever present to torment me with a sense of my wretched condition. I saw nothing without seeing it, I heard nothing without hearing it, and felt nothing without feeling it. It looked from every star, it smiled in every calm, breathed in every wind, and moved in every storm.</p>
       <p>I often found myself regretting my own existence, and wishing myself dead; and <span class="s">but for the hope of being free</span>, I have no doubt but that I should have killed myself, or done something for which I should have been killed. <span class="s">While in this state of mind, I was eager</span> to hear any one speak of slavery. I was a ready listener. Every little while, I could hear something about the abolitionists. It was some time before I found what the word meant. It was always used in such connections as to make it an interesting word to me. If a slave ran away and succeeded in getting clear, or if a slave killed his master, set fire to a barn, or did any thing very wrong in the mind of a slaveholder, it was spoken of as the fruit of <i>abolition.</i> <span class="s">Hearing the word in this connection very often, I set about learning</span> what it meant. The dictionary afforded me little or no help. I found it was “the act of abolishing;” but then I did not know what was to be abolished. Here I was perplexed. I did not dare to ask any one about its meaning, for I was satisfied that it was something they wanted me to know very little about. After a patient waiting, I got one of our city papers, containing an account of the number of petitions from the north, praying for the abolition of slavery in the District of Columbia, and of the slave trade between the States. <span class="s">From this time I understood</span> the words <i>abolition</i> and <i>abolitionist,</i> and always drew near when that word was spoken, expecting to hear something of importance to myself and fellow-slaves. <span class="s">The light broke in upon me by degrees.</span></p>
     </div>
-    <p class="src">Frederick Douglass, <i>Narrative</i>, Chapter VII. Public domain, via Project Gutenberg. “The same book” is <i>The Columbian Orator</i>, a collection of speeches; it also contains a dialogue in which a slave argues his master into freeing him. Words to know: unabated = undiminished · utterance = being spoken · vindication = defense · abhor = hate · trump = trumpet · abolition = ending slavery · petitions = formal requests to a government. Content note: in the second paragraph Douglass says that without the hope of freedom he would have taken his own life.</p>
-  </div>
-</section>
-
-<!-- 10 DOUGLASS DISCUSSION -->
-<section class="slide">
-  <div class="inner">
-    <div class="kicker">Reading 2 · Discuss</div>
-    <h2>Douglass: signals, method, purpose</h2>
-    <div class="qa">
-      <div class="q"><div class="qh">Steps 1 and 2 · Trace it</div><p class="qt">Each sentence is caused by the one before it. Put the chain in order.</p>
-        <button class="rv">Reveal the chain</button>
+      <p class="src">Frederick Douglass, <i>Narrative</i>, Chapter VII. Public domain, via Project Gutenberg. “The same book” is <i>The Columbian Orator</i>, a collection of speeches; it also contains a dialogue in which a slave argues his master into freeing him. Words to know: unabated = undiminished · utterance = being spoken · vindication = defense · abhor = hate · trump = trumpet · abolition = ending slavery · petitions = formal requests to a government. Content note: in the second paragraph Douglass says that without the hope of freedom he would have taken his own life.</p></div>
+    <div class="col qa"><div class="q"><div class="qh">Steps 1 and 2 · Trace it</div><p class="qt">Each sentence is caused by the one before it. Put the chain in order.</p>
+        <button class="rv" data-on="dg">Reveal the chain</button>
         <div class="ans"><ol class="chainlist">
           <li>He reads speeches that put his own thoughts into words.</li>
           <li>He can now answer the arguments for slavery. (“enabled me”)</li>
@@ -270,22 +241,10 @@ a{color:var(--blue)}
           <li>That state of mind makes him listen for any talk of slavery. (“While in this state of mind, I was eager”)</li>
           <li>He hears “abolition” used again and again, and sets out to learn what it means. (“Hearing the word… I set about learning”)</li>
           <li>A newspaper teaches him the word, and he starts to understand that people are working to end slavery. (“The light broke in upon me by degrees.”)</li>
-        </ol><p style="margin-top:.6rem"><b>Method: cause and effect</b>, carried by narration (a story told in order).</p></div></div>
+        </ol><p style="margin-top:.6rem"><b>Method: cause and effect</b>, carried by narration (a story told in order). The signal phrases are now highlighted in the passage.</p></div></div>
       <div class="q"><div class="qh">Step 3 · Why this method?</div><p class="qt">Auld predicted that reading would make Douglass “discontented.” Was Auld right? Why would Douglass admit that?</p>
         <button class="rv">Reveal</button>
-        <div class="ans"><p>Auld was right, and that is the argument. The chain proves that learning leads straight to wanting freedom, so slavery could only survive by keeping people ignorant. By admitting how much reading made him suffer (“a curse rather than a blessing,” even wishing himself dead), Douglass makes the chain more believable, and he turns the slaveholder's own prediction into evidence against slavery. And the chain doesn't stop at despair. The same hunger to understand that tormented him leads him to the word “abolition,” and “the light broke in.”</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 DOUGLASS PURPOSE -->
-<section class="slide">
-  <div class="inner">
-    <div class="kicker">Reading 2 · Write the purpose</div>
-    <h2>Now say it in one sentence</h2>
-    <div class="frame">By <i>[method]-ing</i> ___ , Douglass shows that ___ .</div>
-    <button class="rv" style="margin-top:1.2rem">Show a model</button>
-    <div class="ans"><p>By tracing each step from reading, to despair, to the word “abolition,” Douglass shows that literacy and slavery cannot exist together, which is exactly why slaveholders forbade it.</p></div>
+        <div class="ans"><p>Auld was right, and that is the argument. The chain proves that learning leads straight to wanting freedom, so slavery could only survive by keeping people ignorant. By admitting how much reading made him suffer (“a curse rather than a blessing,” even wishing himself dead), Douglass makes the chain more believable, and he turns the slaveholder's own prediction into evidence against slavery. And the chain doesn't stop at despair. The same hunger to understand that tormented him leads him to the word “abolition,” and “the light broke in.”</p></div></div><div class="q"><div class="qh">Write the purpose</div><p class="qt">By <i>[method]-ing</i> ___ , Douglass shows that ___ .</p><button class="rv">Show a model</button><div class="ans"><p>By tracing each step from reading, to despair, to the word “abolition,” Douglass shows that literacy and slavery cannot exist together, which is exactly why slaveholders forbade it.</p></div></div></div>
   </div>
 </section>
 
@@ -373,7 +332,8 @@ a{color:var(--blue)}
       var hl=b.getAttribute("data-hl");
       if(hl){ var el=document.getElementById(hl); el.classList.toggle("hl"); b.classList.toggle("done", el.classList.contains("hl")); return; }
       var a=b.nextElementSibling; while(a && !a.classList.contains("ans")) a=a.nextElementSibling;
-      if(a){ a.classList.toggle("show"); b.classList.toggle("done", a.classList.contains("show")); }
+      if(a){ a.classList.toggle("show"); b.classList.toggle("done", a.classList.contains("show"));
+        var on=b.getAttribute("data-on"); if(on){ document.getElementById(on).classList.toggle("hl", a.classList.contains("show")); } }
     };
   });
   var start=parseInt((location.hash||"").slice(1),10); go(isNaN(start)?0:start-1);
