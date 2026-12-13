@@ -8,38 +8,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--paper:#f4f0e7;--panel:#fbf9f3;--ink:#2a2620;--muted:#6f685b;--line:#d8d0c0;--accent:#7b1e1e}
+  :root{--paper:#f4f0e7;--panel:#fbf9f3;--ink:#2a2620;--muted:#6f685b;--line:#d8d0c0;--accent:#7b1e1e;--sky:#22384f}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased}
   body{min-height:100vh;display:flex;flex-direction:column}
   header{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line)}
   .kq{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   header a{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);text-decoration:none;letter-spacing:.06em}
-  main{flex:1;display:grid;grid-template-columns:1fr 260px;gap:28px;padding:28px 36px;align-items:center;max-width:1400px;width:100%;margin:0 auto}
+  main{flex:1;display:grid;grid-template-columns:1fr 250px;gap:28px;padding:24px 36px;align-items:center;max-width:1400px;width:100%;margin:0 auto}
+  main.notimer{grid-template-columns:1fr}main.notimer .timer{display:none}
   .tag{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
   h1{font-size:62px;font-weight:600;line-height:1.02;margin-bottom:12px}
-  h2{font-size:44px;font-weight:600;line-height:1.08;margin-bottom:18px}
-  #body p,#body li{font-size:30px;line-height:1.42}
-  #body p+p{margin-top:14px}
-  #body ol,#body ul{padding-left:36px}#body li{margin:8px 0}
+  h2{font-size:44px;font-weight:600;line-height:1.08;margin-bottom:16px}
+  #body p,#body li{font-size:28px;line-height:1.4}
+  #body p+p{margin-top:12px}
+  #body ol,#body ul{padding-left:34px}#body li{margin:6px 0}
   .lede{font-style:italic;color:var(--muted)}
-  .card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:20px 24px;margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 22px;margin-top:16px}
+  .split{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+  figure img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#e9e3d6}
+  figure figcaption{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.03em;line-height:1.4}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+  .pair figure img{height:260px}
   .cuts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .cut{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
   .cut b{display:block;font-size:27px;color:var(--accent);line-height:1.15;margin-bottom:6px}
   .cut span{font-size:22px;line-height:1.35}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 12px}
+  .col{border-radius:12px;padding:18px 22px;border:1px solid var(--line);background:var(--panel)}
+  .col h3{font-size:30px;font-weight:600;margin-bottom:6px}
+  .col.sci{border-top:6px solid var(--sky)}.col.rel{border-top:6px solid var(--accent)}
+  .col p{font-size:24px!important}
   table.q{border-collapse:collapse;width:100%;margin-top:8px}
   table.q td{border-bottom:1px solid var(--line);padding:8px 10px;font-size:24px}
   table.q td:first-child{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);width:30%}
-  .timer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;align-self:center}
-  .phases{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-  .ph{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:7px;color:var(--muted)}
-  .ph.now{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .ph.done{text-decoration:line-through;opacity:.5}
-  #clock{font-family:"JetBrains Mono",monospace;font-size:64px;font-weight:500;line-height:1;margin:6px 0 12px}
-  #clock.low{color:var(--accent)}
+  .verse{font-style:italic;font-size:22px!important;color:var(--muted);border-left:3px solid var(--line);padding-left:14px;margin:4px 0 10px}
+  table.gen{border-collapse:collapse;width:100%;font-size:19px}
+  table.gen th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--ink)}
+  table.gen td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.gen td.n{font-family:"JetBrains Mono",monospace;font-size:14px;text-align:right;width:70px}
+  .bar{height:12px;border-radius:3px;display:inline-block;vertical-align:middle}
+  .bar.h{background:var(--accent)}.bar.g{background:var(--sky);opacity:.8}
+  .run{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);visibility:hidden}
+  .shown .run{visibility:visible}
+  tr.tot td{font-weight:600;border-top:2px solid var(--ink);font-size:21px}
+  tr.tot td.n{font-size:16px}
+  .hidden-tot{visibility:hidden}.shown .hidden-tot{visibility:visible}
   .tbtn{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--ink);color:var(--paper);border:none;border-radius:6px;padding:9px 12px;cursor:pointer;margin:3px}
   .tbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  .chain span{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 9px}
+  .chain i{color:var(--accent);font-style:normal}
+  .timer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;align-self:center}
+  .phases{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .ph{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:7px}
+  #clock{font-family:"JetBrains Mono",monospace;font-size:62px;font-weight:500;line-height:1;margin:6px 0 12px}
+  #clock.low{color:var(--accent)}
   #notes{display:none;position:fixed;left:0;right:0;bottom:58px;max-height:42vh;overflow:auto;background:#fffdf7;border-top:2px solid var(--accent);padding:16px 36px;font-size:19px;line-height:1.4;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
   #notes.on{display:block}
   #notes h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
@@ -47,7 +71,8 @@
   footer button{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--ink);color:var(--paper);border:none;border-radius:6px;padding:10px 16px;cursor:pointer}
   footer button:disabled{opacity:.3;cursor:default}
   #count{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
-  @media (max-width:900px){main{grid-template-columns:1fr}h1{font-size:40px}h2{font-size:30px}#body p,#body li{font-size:20px}.cuts{grid-template-columns:1fr}}
+  .words{font-family:"JetBrains Mono",monospace;font-size:14px!important;letter-spacing:.03em}
+  @media (max-width:900px){main{grid-template-columns:1fr}h1{font-size:40px}h2{font-size:30px}#body p,#body li{font-size:20px}.cuts,.split,.vs,.pair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -60,7 +85,7 @@
   <div class="timer">
     <div class="phases" id="phases"></div>
     <div id="clock">0:00</div>
-    <button class="tbtn" id="start">Start</button><button class="tbtn ghost" id="skip">Next phase</button><button class="tbtn ghost" id="reset">Reset</button>
+    <button class="tbtn" id="start">Start</button><button class="tbtn ghost" id="reset">Reset</button>
   </div>
 </main>
 <div id="notes"></div>
@@ -71,86 +96,130 @@
   <button id="next">Next →</button></span>
 </footer>
 <script>
+const W=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+f+"?width=1200";
+const IMG={
+  adam:[W("Creation_of_Adam_Michelangelo.jpg"),"Michelangelo, The Creation of Adam (c. 1512), Sistine Chapel ceiling. Public domain."],
+  hudf:[W("Hubble_ultra_deep_field.jpg"),"Hubble Ultra Deep Field: almost every dot is a galaxy, its light billions of years old. NASA/ESA. Public domain."],
+  cmb:[W("PIA16874-CobeWmapPlanckComparison-20130321.jpg"),"The leftover heat of the early universe, measured three times: COBE (1992), WMAP (2003), Planck (2013). Same sky, sharper evidence. NASA/JPL-Caltech/ESA."],
+  ussher:[W("James_Ussher_by_Sir_Peter_Lely.jpg"),"James Ussher (1581–1656), Archbishop of Armagh. Portrait by Sir Peter Lely. Public domain."],
+  annales:[W("Annales_Veteris_Testamenti_-_title_page.jpg"),"Title page of Ussher’s Annales Veteris Testamenti (1650). Public domain."]
+};
+const fig=k=>`<figure><img src="${IMG[k][0]}" alt="" onerror="this.parentNode.style.display='none'"><figcaption>${IMG[k][1]}</figcaption></figure>`;
+const WORDS=`knower · evidence · justification · certainty · interpretation · truth · perspective · skepticism`;
+const GEN=[["Adam","Seth",130,230],["Seth","Enosh",105,205],["Enosh","Kenan",90,190],["Kenan","Mahalalel",70,170],["Mahalalel","Jared",65,165],["Jared","Enoch",162,162],["Enoch","Methuselah",65,165],["Methuselah","Lamech",187,167],["Lamech","Noah",182,188],["Noah","the Flood (Noah’s age)",600,600]];
+function genTable(){let h=0,g=0;const rows=GEN.map(r=>{h+=r[2];g+=r[3];return `<tr><td>${r[0]} → ${r[1]}</td><td class="n">${r[2]}</td><td><span class="bar h" style="width:${r[2]/3}px"></span> <span class="run">${h}</span></td><td class="n">${r[3]}</td><td><span class="bar g" style="width:${r[3]/3}px"></span> <span class="run">${g}</span></td></tr>`}).join("");
+ return `<table class="gen" id="gtab"><tr><th>FATHER → SON (AGE AT THE BIRTH)</th><th>HEBREW</th><th>RUNNING TOTAL</th><th>GREEK</th><th>RUNNING TOTAL</th></tr>${rows}<tr class="tot"><td>Creation → the Flood</td><td class="n hidden-tot">1,656</td><td class="hidden-tot">years</td><td class="n hidden-tot">2,242</td><td class="hidden-tot">years</td></tr></table>
+ <button class="tbtn" style="margin-top:10px" onclick="document.getElementById('gtab').classList.add('shown')">Add them up</button>`}
 const S=[
 {tag:"Big Knowledge Question",h1:"Which One Changes?",
- body:`<p class="lede">What is the role of skepticism in the pursuit of knowledge?</p>
+ body:`<div class="pair">${fig("adam")}${fig("hudf")}</div>
+ <p class="lede">What is the role of skepticism in the pursuit of knowledge?</p>
  <table class="q"><tr><td>KQ1 · METHODS AND TOOLS</td><td>What makes a claim one the world could prove wrong, and why would a knower want that?</td></tr>
- <tr><td>KQ2 · SCOPE</td><td>What can a method based on testing never reach?</td></tr>
- <tr><td>KQ3 · PERSPECTIVES</td><td>To what extent are faith and reason interdependent?</td></tr></table>
- <div class="card"><p style="font-size:24px"><b>Words to use:</b> knower · evidence · certainty · interpretation · truth · perspective · skepticism</p></div>`,
- ph:[],notes:`Last lesson: Lourdes doubted claims but never that miracles are possible. Today: why does science keep doubting its own origin story, while a religious origin story is kept the same on purpose?`},
+ <tr><td>KQ2 · SCOPE</td><td>What can a method based on testing never reach?</td></tr></table>`,
+ ph:[],notes:`Last lesson: Lourdes doubted claims but never that miracles are possible. Today: two accounts of where everything came from. One keeps changing; one has stayed the same for thousands of years. Which is stronger, and is that even the right question?`},
 {tag:"Commit · notebook",h2:"One sentence",
- body:`<p style="font-size:38px;line-height:1.35">Which is stronger knowledge: an account that has <b>never changed</b>, or one that <b>keeps changing</b>? Why?</p>`,
- ph:[["Think",30],["Write",90],["Share: two or three voices",120]],
- notes:`Don't settle it. Expect both: "never changed = proven / trusted" and "changing = it fixes mistakes". Keep the sentence; we come back to it at the end.`},
+ body:`<p style="font-size:38px;line-height:1.35">Which is stronger knowledge: an account that has <b>never changed</b>, or one that <b>keeps changing</b>? Why?</p><p style="color:var(--muted);font-size:24px;margin-top:20px">Don’t raise your hand yet… think.</p>`,
+ ph:[["Write",120]],
+ notes:`Take two or three voices after the timer. Don't settle it. Expect both: "never changed = proven, trusted" and "changing = it fixes its mistakes". We break this sentence on slide 9.`},
 {tag:"Watch for these today",h2:"Cuts",
  body:`<div class="cuts">
- <div class="cut"><b>Revisable vs. stable</b><span>Changing can be a strength. So can staying the same. It depends on the job.</span></div>
+ <div class="cut"><b>Change vs. stability</b><span>Science’s strength is that it can change. A religious story’s strength may be that it stays the same.</span></div>
  <div class="cut"><b>How vs. why</b><span>Some questions testing can reach. Some it never can.</span></div>
  <div class="cut"><b>The text vs. a reading of it</b><span>A clash may be with one interpretation, not with the text itself.</span></div>
- <div class="cut"><b>Same job, different method</b><span>Both say where we came from. One uses testing; one uses tradition and revelation.</span></div></div>`,
- ph:[["Read the cuts",60]],notes:`A cut splits two ideas that look the same. Students don't have to agree with them. Their job is to spot where each one shows up, and test whether it holds.`},
-{tag:"Reading A · handout front",h2:"Genesis 1:1–2:3",
- body:`<p>Read it once all the way through.</p><p>In your notebook, note:</p><ul><li>How does this account say we know this?</li><li>What question is it answering?</li></ul>`,
- ph:[["Read and note",300]],notes:`Listen for students noticing the structure: six days, "God saw that it was good", the seventh day made holy. That's a clue to the job the text is doing (meaning, value, rest), not only sequence.`},
-{tag:"Reading B · handout back",h2:"The scientific origin story",
- body:`<p>Read it once all the way through.</p><p>In your notebook, note:</p><ul><li>How does this account say we know this?</li><li>What has made it change?</li></ul>`,
- ph:[["Read and note",300]],notes:`Point to the 2-billion-year mistake and the Steady State theory: the account has been wrong and corrected itself. Also: it says it may change again.`},
-{tag:"Both accounts · notebook",h2:"How does each one say we know?",
- body:`<p>For <b>Reading A</b> and <b>Reading B</b>: what is the <b>justification</b>? Where does the knowledge come from, and who checks it?</p>`,
- ph:[["Write",180],["Discuss",120]],
- notes:`Accept any of: A: revelation, scripture, tradition, the community that keeps the text · B: evidence anyone can check, measurements, telescopes, dating, fossils. Cut: same job, different method.`},
+ <div class="cut"><b>Doubting claims vs. doubting the foundations</b><span>Both science and religion doubt a lot. Neither doubts everything.</span></div></div>`,
+ ph:[],notes:`A cut splits two ideas that look the same. Students don't have to agree with these. Their job is to spot where each shows up and test whether it holds.`},
+{tag:"Handout front",h2:"Genesis 1:1–2:3",
+ body:`<div class="split"><div><p>Read it all the way through. In your notebook:</p>
+ <ul><li><b>What does Genesis explain?</b> List as many things as you can: how the world came to be, how humans were made, why humans are different from other animals… what else?</li>
+ <li><b>Does it tell you how we know any of this?</b></li></ul></div>${fig("adam")}</div>`,
+ ph:[["Read and note",300]],
+ notes:`Listen for: how the world was made, in what order · how humans were made, "in God's image" · why humans have dominion over animals · why there is a seventh day of rest · that creation is "good". Interpretive readers will find more: humans' worth, responsibility for the earth, a pattern of work and rest. Key point for slide 6: the text never says how we know. It simply tells.`},
+{tag:"Handout back",h2:"The Big Bang account",
+ body:`<div class="split"><div><p>Read it all the way through. In your notebook:</p>
+ <ul><li><b>What does it explain?</b> Where does the universe come from, according to this account?</li>
+ <li><b>How do we know?</b> Which observations and tools?</li>
+ <li><b>What would make it change?</b></li></ul></div>${fig("hudf")}</div>`,
+ ph:[["Read and note",300]],
+ notes:`Listen for: where the universe, stars, Earth, life and humans came from, and when · we know from observations and tools: telescopes (Hubble, 1929), radio antennas (the leftover heat, 1965), dating rocks, fossils, DNA · it changes with new observations. It already has.`},
+{tag:"Think for yourself · notebook",h2:"Where does each one’s justification come from?",
+ body:`<p>The Big Bang account tells you how we know: observations and tools. <b>Genesis doesn’t.</b> So why would a believer accept it?</p>
+ <div class="card"><p>Think back to the film and to Lourdes. Where did <b>Jorge’s</b> knowledge come from? <b>William’s</b>? Where did the <b>Bishop’s</b> justification come from, and where did the <b>doctors’</b>?</p>
+ <p>Which kinds of justification do Genesis and the Big Bang account each rely on?</p></div>`,
+ ph:[["Write",180]],
+ notes:`Accept any of: Genesis: authority of the text, tradition, revelation, the community that has kept it, faith, trust in the people who passed it on · Big Bang: evidence anyone can check, instruments, measurements, other scientists repeating them. Push back if students land on "religion = Jorge": William was a friar, and Lourdes used doctors. Religion has used both kinds. Cut: same job, different method.`},
 {tag:"Both accounts · notebook",h2:"What would make each one change?",
- body:`<p>What <b>evidence</b> could change Reading B? Has it changed? What could change Reading A? Has it?</p>`,
- ph:[["Write",180],["Discuss",120]],
- notes:`Accept any of: B has changed (2 billion → 13.8; Steady State → Big Bang) and expects to change (expansion-rate disagreement) · A: the text hasn't changed, but readings of it have; some say nothing could change it; some say new interpretations can. Cut: revisable vs. stable, and the text vs. a reading.`},
+ body:`<div class="split"><div><p>The Big Bang account changes with <b>new observations</b>. It already has: from 2 billion years to 13.8, and from “no beginning” to a beginning.</p>
+ <div class="card"><p>Genesis has stayed the same text for thousands of years. Could anything change it? Have the ways people <b>read</b> it changed?</p></div></div>${fig("cmb")}</div>`,
+ ph:[["Write",180]],
+ notes:`Accept any of: the text itself doesn't change, by design · readings have changed (literal days vs. long ages vs. poetry/meaning) · some say nothing could change it, because it isn't based on observation · new evidence changes how some believers read it, not the text. Cut: the text vs. a reading. Picture: same sky, three times, each sharper. That is what scientific change looks like.`},
 {tag:"Both accounts · notebook",h2:"What question is each one answering?",
- body:`<p>Is Reading A answering the same question as Reading B? What does Genesis tell you that the science never does?</p>`,
- ph:[["Write",180],["Discuss",120]],
- notes:`Accept any of: B answers how and when · A answers why, who, what is good, what humans are for, why rest (the seventh day) · some will say A also answers when, if read literally. Cut: how vs. why. Testing can reach only one kind (KQ2).`},
-{tag:"Collision",h2:"“Constantly changing”",
- body:`<p>The Big History course calls the scientific account an <b>origin story</b>, one that is “constantly changing with each new discovery.”</p><div class="card"><p>Does changing make it weaker knowledge or stronger? What would a scientist say <b>certainty</b> means?</p></div>`,
- ph:[["Think",45],["Discuss",180]],
- notes:`Back to the commit. Push: changing means it can be caught out (KQ1, William's horse, falsifiability). But don't let "stable = weak" stand: a religious community keeps its story stable on purpose, because its job is meaning and identity. Is that a lack of skepticism, or a different job? Callback: Lourdes never doubted that miracles are possible.`},
-{tag:"Reading C · handout back",h2:"Ussher: 4004 BC",
- body:`<p>Ussher added up the generations in the Hebrew Bible and got <b>4004 BC</b>. The Greek Septuagint, counted the same way, gives about <b>5500 BC</b>.</p><div class="card"><p>Ussher read Genesis as a <b>timeline</b>. Is that the only way to read it? Who is the conflict really between: science and the text, or science and one <b>interpretation</b> of it?</p></div>`,
- ph:[["Read",90],["Write",120],["Discuss",180]],
- notes:`Accept any of: the clash is with a literal timeline reading · many religious readers don't read Genesis as a date · Ussher was doing something close to science with scripture as data (method vs. domain) · even the text gives two dates depending on the version: who decides which version counts? Guardrail: on the age of the universe, say plainly where the evidence points (13.8 billion years). TOK doesn't rule on God or on what Genesis means.`},
-{tag:"Talk · methods and tools",h2:"What does science doubt?",
- body:`<p>The scientific account keeps doubting itself. Genesis’s readers keep their story the same. Is that because one side is skeptical and the other isn’t, or because they’re doing different jobs?</p>`,
- ph:[["Think",45],["Pair",90],["Class",150]],
- notes:`Accept any of: science builds doubt into its method · religious communities preserve, not test · religion has its own skepticism (Lourdes) aimed at claims, not at the framework · science never doubts some things either (that the world is regular, that evidence must be checkable). Cut: revisable vs. stable; doubt always has a target.`},
+ body:`<p>The Big Bang account answers <b>where</b> the universe came from, <b>how</b> and <b>when</b>.</p>
+ <div class="card"><p>What questions does Genesis answer that the Big Bang account never even asks? Is Genesis answering “when” too?</p></div>`,
+ ph:[["Write",180]],
+ notes:`Accept any of: why there is a world at all · who made it · why humans matter · what humans are for, why they rule over animals · why rest on the seventh day · that the world is good · some say Genesis does answer "when", if read literally (that sets up Ussher). Cut: how vs. why. Testing reaches only one kind (KQ2).`},
+{tag:"Back to your first sentence",h2:"We just broke it",
+ body:`<div class="vs"><div class="col sci"><h3>Science</h3><p>Its strength is that it <b>can change</b>. When new evidence arrives, the account gets better. Never changing would be a weakness.</p></div>
+ <div class="col rel"><h3>Religion</h3><p>Its strength may be that it <b>stays the same</b>. The same story passes meaning from one generation to the next. Changing every decade would be a weakness.</p></div></div>
+ <div class="card"><p>Does your first sentence still hold? Rewrite it so it is true for <b>both</b>.</p></div>`,
+ ph:[],
+ notes:`This is the cut between science and religion. "Stronger" depends on the job. A strong answer: "An account that changes is stronger if its job is to describe the world accurately; an account that stays the same is stronger if its job is to carry meaning." Push: is staying the same a lack of skepticism, or a different job? Callback to Lourdes: skeptical of claims, not of the foundations.`},
+{tag:"Background",h2:"Archbishop James Ussher",
+ body:`<div class="split"><div><p>Ussher (1581–1656) was an Irish archbishop and one of the most respected scholars of his time.</p>
+ <p>He set out to date the creation of the world. His data was the Bible: the ages and generations listed in Genesis, then the later kings, linked to dates historians already knew from Babylonian and Persian records.</p>
+ <p>In <b>1650</b> he published his answer.</p></div>${fig("ussher")}</div>`,
+ ph:[],notes:`Ussher was not a crank: he was a serious scholar using the best methods of his day. Other scholars (including Isaac Newton and Johannes Kepler) also tried to date creation from scripture.`},
+{tag:"How Ussher counted · Genesis 5",h2:"“…and became the father of…”",
+ body:`<p class="verse">“Adam lived one hundred thirty years, and became the father of a son… and named him Seth.” “Seth lived one hundred five years, then became the father of Enosh.” (Genesis 5:3, 5:6. Older translations say “begat.”)</p>
+ ${genTable()}
+ <div class="chain"><span>Creation</span><i>→</i><span>the Flood</span><i>→</i><span>Abraham</span><i>→</i><span>the Exodus</span><i>→</i><span>the kings of Israel</span><i>→</i><span>dates from Babylonian & Persian records</span><i>=</i><span style="border-color:var(--accent);color:var(--accent)">4004 BC</span></div>`,
+ ph:[],
+ notes:`Click "Add them up". Hebrew (Masoretic) text, which Ussher used: 1,656 years from creation to the Flood. Greek (Septuagint): 2,242. Same method, different version of the text: creation lands at 4004 BC or about 5500 BC. Ask: who decides which version counts?`},
+{tag:"Notebook",h2:"A scientific method, applied to scripture",
+ body:`<p>Ussher collected data, added it up, and cross-checked it against history. That looks like a scientific method. But his data was <b>scripture</b>, read as a <b>timeline</b>.</p>
+ <div class="card"><p>Is reading Genesis as a timeline the only way to read it? Who is the conflict really between: science and Genesis, or science and one <b>interpretation</b> of Genesis?</p></div>`,
+ ph:[["Write",180]],
+ notes:`Accept any of: the clash is with a literal timeline reading · many religious readers don't read Genesis as a date · Ussher's method was careful, but his evidence couldn't be checked against the world, only against the text · the text gives two dates depending on the version. Guardrail: on the age of the universe, say plainly where the evidence points (13.8 billion years). TOK doesn't rule on God or on what Genesis means.`},
+{tag:"Talk · skepticism",h2:"What does each never doubt?",
+ body:`<div class="vs"><div class="col sci"><h3>Science doubts…</h3><p>every result, every theory, even its own age of the universe.</p><p><b>But never doubts…?</b></p></div>
+ <div class="col rel"><h3>Religion doubts…</h3><p>most claimed miracles (Lourdes rejects about 99 in 100).</p><p><b>But never doubts…?</b></p></div></div>
+ <div class="card"><p>What does this show about the role of <b>skepticism</b> in the pursuit of knowledge?</p></div>`,
+ ph:[],
+ notes:`Accept any of: science never doubts that evidence must be checkable by others · that the world is regular, so tests can be repeated · that there are natural causes to find · religion never doubts that God exists, that miracles are possible, that the text carries truth. Cut: doubting claims vs. doubting the foundations. Everyone's skepticism has a target, and a floor it stands on.`},
 {tag:"Talk · scope",h2:"What can testing never reach?",
- body:`<p>Which questions in Genesis could a test answer, and which never? What kind of <b>truth</b> is Genesis claiming?</p>`,
- ph:[["Think",45],["Pair",90],["Class",150]],
+ body:`<p>Which questions in Genesis could a test answer? Which never?</p><div class="card"><p>When a believer says Genesis is <b>true</b>, what kind of truth might they mean?</p></div>`,
+ ph:[],
  notes:`Accept any of: dates and order are testable, and on dates the evidence disagrees with a literal reading · "it was good", "made in God's image", "the seventh day is holy" are beyond testing · truth as accuracy vs. truth as meaning. Cut: how vs. why.`},
 {tag:"Before we write",h2:"Are they equally reliable?",
  body:`<p style="font-size:34px">They are both origin stories.</p><div class="card"><p>Are they equally reliable answers to <b>“How old is the universe?”</b></p><p>Are they equally good answers to <b>“Why are we here?”</b></p></div>`,
- ph:[["Discuss",150]],
+ ph:[],
  notes:`Close the relativism trap. "Both are stories, so both are equally valid" is the wrong landing. On the age question, measured evidence points one way. On the why question, testing doesn't reach. Same structure doesn't mean same reliability for every question.`},
-{tag:"Notebook · about 150 words · you choose",h2:"Write",
- body:`<p>Choose <b>one</b>: the “changing” question, the “what can testing never reach” question, or the Ussher question.</p><ul><li>Use one reading as your example.</li><li>Name the framework part: <b>methods and tools</b>, <b>scope</b>, or <b>perspectives</b>.</li><li>Use at least <b>three</b> words to use, and at least <b>one cut</b>.</li><li>Test it: does your answer hold for both readings?</li></ul>`,
+{tag:"Notebook · about 150 words · you choose one question",h2:"Write",
+ body:`<ol style="font-size:23px">
+ <li style="font-size:23px"><b>Change vs. stability:</b> science’s strength is that it can change; a religious story’s may be that it stays the same. Is one more skeptical, or are they doing different jobs?</li>
+ <li style="font-size:23px"><b>Skepticism:</b> what does science never doubt, and what does religion never doubt? What does that show about the role of skepticism?</li>
+ <li style="font-size:23px"><b>Scope:</b> what can testing never reach in Genesis? What kind of truth is Genesis claiming?</li>
+ <li style="font-size:23px"><b>Interpretation:</b> Ussher applied a scientific-style method to scripture. Who is the conflict really between?</li></ol>
+ <div class="card"><p style="font-size:22px"><b>Your answer must:</b> use <b>Genesis, the Big Bang account or Ussher</b> as the example · name the framework part (<b>methods and tools</b>, <b>scope</b> or <b>perspectives</b>) · use and underline at least <b>three</b> of these words:</p><p class="words">${WORDS}</p><p style="font-size:22px">· include <b>one cut</b> from today · end by testing it: <b>does it hold for both accounts?</b></p></div>`,
  ph:[["Write",720]],
- notes:`Grade on whether they test the cut, not on restating it. An answer that argues science vs. religion (who's right) rather than how each knows has drifted out of TOK.`},
-{tag:"Close",h2:"Back to your first sentence",
- body:`<p style="font-size:38px;line-height:1.35">Which is stronger knowledge: an account that has never changed, or one that keeps changing?</p><div class="card"><p>Would you change your answer? What would you add to it?</p></div>`,
- ph:[["Think and share",120]],notes:`Land it: "it depends on the question the account is answering" is a good TOK answer only if they can say which question and why.`}
+ notes:`Grade on whether they test the cut, not on restating it. An answer that argues who is right (science vs. religion) rather than how each knows has drifted out of TOK.`},
+{tag:"Close",h2:"Back to your first sentence, one last time",
+ body:`<p style="font-size:36px;line-height:1.35">Which is stronger knowledge: an account that has never changed, or one that keeps changing?</p><div class="card"><p>What would you say now? What does it depend on?</p></div>`,
+ ph:[],notes:`Land it: "it depends on the question the account is answering" is a good TOK answer only if they can say which question and why.`}
 ];
-let i=0,phase=0,left=0,tick=null,running=false;
+let i=0,left=0,tick=null,running=false;
 const $=id=>document.getElementById(id);
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();setTimeout(()=>{o.stop();a.close()},350)}catch(e){}}
-function drawPhases(){const p=S[i].ph;$("phases").innerHTML=p.length?p.map((x,k)=>`<div class="ph ${k<phase?"done":k===phase?"now":""}">${x[0]} · ${fmt(x[1])}</div>`).join(""):'<div class="ph">No timer</div>';$("clock").textContent=fmt(left);$("clock").classList.toggle("low",running&&left<=15);$("start").textContent=running?"Pause":"Start";}
-function setPhase(k){phase=k;const p=S[i].ph;left=p[k]?p[k][1]:0;drawPhases()}
+function draw(){const p=S[i].ph;$("phases").innerHTML=p.length?`<div class="ph">${p[0][0]} · ${fmt(p[0][1])}</div>`:"";$("clock").textContent=fmt(left);$("clock").classList.toggle("low",running&&left<=15);$("start").textContent=running?"Pause":"Start";}
 function stop(){clearInterval(tick);tick=null;running=false}
-function step(){if(left>0){left--;drawPhases();if(left===0){beep();if(phase<S[i].ph.length-1){setPhase(phase+1)}else{stop();drawPhases()}}}}
-$("start").onclick=()=>{if(!S[i].ph.length)return;if(running){stop()}else{if(left===0)setPhase(phase<S[i].ph.length?phase:0);running=true;tick=setInterval(step,1000)}drawPhases()};
-$("skip").onclick=()=>{if(phase<S[i].ph.length-1)setPhase(phase+1);else{stop();left=0;drawPhases()}};
-$("reset").onclick=()=>{stop();setPhase(0)};
+function reset(){stop();left=S[i].ph.length?S[i].ph[0][1]:0;draw()}
+$("start").onclick=()=>{if(!S[i].ph.length)return;if(running){stop()}else{if(left===0)left=S[i].ph[0][1];running=true;tick=setInterval(()=>{if(left>0){left--;if(left===0){beep();stop()}draw()}},1000)}draw()};
+$("reset").onclick=reset;
 function show(k){stop();i=Math.max(0,Math.min(S.length-1,k));const s=S[i];$("tag").textContent=s.tag;
  $("title").innerHTML=s.h1?`<h1>${s.h1}</h1>`:`<h2>${s.h2}</h2>`;$("body").innerHTML=s.body;
  $("notes").innerHTML=`<h4>TEACHER NOTES</h4>${s.notes||""}`;$("count").textContent=(i+1)+" / "+S.length;
- $("prev").disabled=i===0;$("next").disabled=i===S.length-1;setPhase(0)}
+ document.querySelector("main").classList.toggle("notimer",!s.ph.length);
+ $("prev").disabled=i===0;$("next").disabled=i===S.length-1;reset()}
 $("prev").onclick=()=>show(i-1);$("next").onclick=()=>show(i+1);
 $("nbtn").onclick=()=>$("notes").classList.toggle("on");
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft")show(i-1);if(e.key==="n"||e.key==="N")$("notes").classList.toggle("on");if(e.key===" "){e.preventDefault();$("start").click()}});
