@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess Two-Thirds — TOK Human Sciences L1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4; --paper-2:#ece4d3; --ink:#23201a; --ink-soft:#4a443a;
+    --rule:#c9bda3; --rule-soft:#dbd0ba;
+    --ox:#7a2e35;          /* house oxblood: Round 1 */
+    --hs:#2f6b5e;          /* human-sciences teal: Round 2 */
+    --gold:#b8862b; --shadow:rgba(40,33,22,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{background:var(--paper);
+    background-image:radial-gradient(circle at 18% 12%, rgba(255,255,255,.45), transparent 42%),radial-gradient(circle at 85% 78%, rgba(47,107,94,.06), transparent 55%);
+    color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.1vw,30px);line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+
+  /* slides */
+  .slide{position:absolute;inset:0;padding:4.5vh 6vw 9vh;display:none;flex-direction:column;overflow:auto;}
+  .slide.on{display:flex;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.22em;text-transform:uppercase;color:var(--hs);margin:0 0 .6em;}
+  h1{font-weight:700;font-size:2.6em;line-height:1.02;margin:0 0 .3em;}
+  h2{font-weight:700;font-size:1.75em;line-height:1.1;margin:0 0 .45em;}
+  p{margin:0 0 .6em;}
+  .soft{color:var(--ink-soft);}
+  .big{font-size:1.25em;}
+  .kq{border-left:4px solid var(--ox);padding:.3em 0 .3em .8em;font-style:italic;font-size:1.15em;margin:.4em 0 .8em;}
+  .tags{display:flex;gap:.5em;flex-wrap:wrap;margin:.4em 0;}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hs);color:var(--hs);border-radius:4px;padding:.3em .7em;}
+  .tag.fw{border-color:var(--ox);color:var(--ox);}
+
+  .mode{position:absolute;top:2.4vh;right:2.4vw;font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.16em;text-transform:uppercase;padding:.45em .9em;border-radius:20px;}
+  .mode.we{background:var(--ox);color:var(--paper);}
+  .mode.you{background:var(--hs);color:var(--paper);}
+
+  .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;margin:.4em 0 .8em;}
+  .box{background:#fbf8f0;border:1px solid var(--rule);border-radius:8px;padding:.7em .9em;box-shadow:0 1px 2px var(--shadow);font-size:.85em;}
+  .box h3{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin:0 0 .5em;}
+  .ask{background:rgba(47,107,94,.07);border:1px solid var(--hs);border-radius:8px;padding:.6em .9em;margin:.4em 0;}
+  .ask b{color:var(--hs);}
+  .rules{font-size:1.2em;}
+  .rules li{margin:0 0 .4em;}
+  .example{font-family:"JetBrains Mono",monospace;font-size:.75em;background:#fbf8f0;border:1px dashed var(--rule);border-radius:6px;padding:.6em .9em;display:inline-block;margin:.3em 0 .6em;}
+
+  /* entry */
+  .entry{display:grid;grid-template-columns:minmax(220px,26%) 1fr;gap:2vw;flex:1;min-height:0;}
+  textarea{width:100%;height:24vh;font-family:"JetBrains Mono",monospace;font-size:.7em;padding:.6em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);resize:vertical;}
+  .btn{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.08em;padding:.8em 1.2em;border-radius:6px;cursor:pointer;border:1px solid var(--ox);background:var(--ox);color:var(--paper);margin:.5em .4em 0 0;}
+  .btn.ghost{background:transparent;color:var(--ox);}
+  .btn.teal{background:var(--hs);border-color:var(--hs);}
+  .btn:disabled{opacity:.35;cursor:default;}
+  .note{font-family:"JetBrains Mono",monospace;font-size:.45em;color:var(--ink-soft);margin-top:.6em;}
+  .stats{display:flex;gap:2.2vw;flex-wrap:wrap;margin:.2em 0 .4em;}
+  .stat{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .stat b{display:block;font-size:2.6em;letter-spacing:0;color:var(--ink);}
+  .stat.r1 b{color:var(--ox);} .stat.r2 b{color:var(--hs);} .stat.win b{color:var(--gold);}
+  svg.plot{width:100%;height:auto;max-height:46vh;}
+
+  /* theory chain */
+  .chain{display:flex;align-items:center;gap:1vw;flex-wrap:wrap;margin:.6em 0 1em;}
+  .step{font-family:"JetBrains Mono",monospace;font-size:1.3em;font-weight:700;color:var(--ox);opacity:0;transform:translateY(8px);transition:all .35s;}
+  .step.shown{opacity:1;transform:none;}
+  .arrow{font-family:"JetBrains Mono",monospace;color:var(--rule);font-size:1em;opacity:0;transition:opacity .35s;}
+  .arrow.shown{opacity:1;}
+  .reveal{display:none;} .reveal.shown{display:block;}
+
+  /* world compare */
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:.5em 1em;align-items:center;margin:.6em 0 1em;font-size:.9em;}
+  .bar{height:1.1em;background:var(--rule);border-radius:3px;}
+  .bar.us{background:var(--ox);}
+
+  /* timeline */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin:.4em 0 .6em;}
+  .tl{background:#fbf8f0;border:1px solid var(--rule);border-radius:8px;padding:.6em .8em;font-size:.78em;}
+  .tl .yr{font-family:"JetBrains Mono",monospace;font-size:.75em;font-weight:700;color:var(--ox);letter-spacing:.1em;}
+  .tl.match{border-color:var(--hs);background:rgba(47,107,94,.08);}
+  .tl.broke{border-color:var(--ox);background:rgba(122,46,53,.07);}
+  .gap{font-family:"JetBrains Mono",monospace;font-size:.7em;color:var(--ink-soft);margin-top:.4em;}
+
+  .card{background:#fbf8f0;border:1px solid var(--rule);border-radius:8px;padding:.8em 1em;font-size:.82em;box-shadow:0 1px 2px var(--shadow);}
+  .card table{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:.7em;margin:.4em 0;}
+  .card td,.card th{border-bottom:1px solid var(--rule-soft);padding:.3em .8em;text-align:left;}
+  .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:2vw;}
+  ol.qs{margin:.2em 0;padding-left:1.2em;} ol.qs li{margin:0 0 .45em;}
+  .src{font-family:"JetBrains Mono",monospace;font-size:.42em;color:var(--ink-soft);margin-top:auto;padding-top:1em;}
+  .quote{font-size:1.25em;font-style:italic;margin:.3em 0 .6em;}
+  .cutbox{border:2px solid var(--ox);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .cutbox h3,.breakbox h3{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .breakbox{border:2px solid var(--hs);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .breakbox h3{color:var(--hs);}
+  .cutbox ul,.breakbox ul{margin:0;padding-left:1.1em;} .cutbox li,.breakbox li{margin:0 0 .3em;}
+
+  /* nav + notes */
+  .nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.4vh 2.4vw;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-soft);background:linear-gradient(transparent,var(--paper) 40%);}
+  .nav button{font-family:inherit;font-size:13px;background:none;border:1px solid var(--rule);border-radius:5px;padding:6px 12px;cursor:pointer;color:var(--ink);}
+  .dots{display:flex;gap:6px;} .dots span{width:9px;height:9px;border-radius:50%;background:var(--rule);cursor:pointer;} .dots span.on{background:var(--ox);}
+  #notes{position:fixed;right:1.5vw;bottom:7vh;width:min(520px,44vw);max-height:70vh;overflow:auto;background:#fffdf7;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;line-height:1.35;box-shadow:0 6px 24px var(--shadow);display:none;z-index:10;}
+  #notes.on{display:block;}
+  #notes h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
+  #notes p{margin:0 0 8px;}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" data-mode="we" data-notes="Hand out the survey slips BEFORE this slide (half say 'forbid', half say 'allow', shuffled). Say: 'Quick anonymous class survey I'll use later in the unit. One tick, fold it, pass it in.' Don't explain. Then read the KQ and say: 'Keep this question in your head. We answer it at the end.'">
+  <p class="kicker">TOK · Human Sciences · Lesson 1</p>
+  <h1>Guess Two-Thirds</h1>
+  <p class="kq">When the people being predicted can hear the prediction, what makes a prediction count as knowledge?</p>
+  <div class="tags"><span class="tag">explanation</span><span class="tag">certainty</span><span class="tag">evidence</span><span class="tag">knower</span><span class="tag fw">methods and tools</span><span class="tag fw">scope</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-mode="we" data-notes="Read the three boxes. Then ask the question at the bottom and wait. LISTEN FOR: people lie, get nervous, show off, act for the researcher, learn, change their minds. IF QUIET: 'If I told you I was timing how fast you read, what would you do?' Write PEOPLE REACT on the board and leave it up all lesson.">
+  <p class="kicker">New area of knowledge</p>
+  <h2>What are the human sciences?</h2>
+  <div class="boxes">
+    <div class="box"><h3>What they study</h3>Patterns in how <b>people in general</b> think, act and live together: psychology, economics, sociology, anthropology, political science, human geography. They can gather <b>fresh evidence from living people</b>: ask them, watch them, test them.</div>
+    <div class="box"><h3>Not History</h3>History is its own area of knowledge. It rebuilds <b>particular past events</b> from the traces that survived. Same subject (people), different question, different evidence.</div>
+    <div class="box"><h3>Same gate as science</h3><b>Peer review, publication and replication</b> work here just as in Natural Sciences. Remember bixonimania and Bem: the gate checks how a study was done, not whether it is true.</div>
+  </div>
+  <div class="ask"><b>Ask:</b> The black hole didn't know you were studying it. What changes when the thing you study is a sixteen-year-old?</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-mode="you" data-notes="Read the rules. Point at the example. Then ask the trap question and let them think for a few seconds: 'Should you pick the number you think the class will pick?' (No: you need to go BELOW it, and so does everyone else.) Then silence. Slips: number + one sentence on why. Collect them.">
+  <p class="kicker">Round 1 · silent · alone</p>
+  <h2>The game</h2>
+  <ol class="rules">
+    <li>Write a whole number from <b>0 to 100</b>.</li>
+    <li>We find the class average, then take <b>two-thirds</b> of it. That is the target.</li>
+    <li>Whoever is <b>closest to the target</b> wins.</li>
+  </ol>
+  <div class="example">Example: class average 60 → target is 40 → closest to 40 wins.</div>
+  <p>On your slip: <b>your number</b> and <b>one sentence on why</b> you picked it.</p>
+  <div class="ask"><b>Think first:</b> should you pick the number you think the class will pick?</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-mode="we" data-round="1" data-notes="Type or paste the numbers (any separator) and press Show. Click 'Next reveal' to show: dots → average → target and winner. Give the winner a sweet and read two or three 'why' sentences aloud (no names). ASK: 'What did the winner know that the rest of you didn't?' LISTEN FOR: 'they guessed what WE would guess.' SAY: 'So you weren't picking a number. You were predicting people.'">
+  <p class="kicker">Round 1 · results</p>
+  <div class="entry">
+    <div>
+      <textarea id="in1" placeholder="Type or paste every guess, e.g.&#10;33, 50, 22, 67, 10 ..."></textarea>
+      <button class="btn" onclick="showRound(1)">Show</button><button class="btn ghost" onclick="stepReveal(1)">Next reveal</button>
+      <button class="btn ghost" onclick="clearRound(1)">Clear</button>
+      <div class="note" id="note1"></div>
+    </div>
+    <div>
+      <div class="stats" id="stats1"></div>
+      <div id="plot1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-mode="we" data-notes="Click 'Next step' one number at a time and talk it through: 'Nobody can pick above 100, so the target can't be above 67. So a smart player never goes above 67. If everyone knows that, the target can't be above 44...' Keep going to 0. ONE beat of maths only. Then reveal the questions. LISTEN FOR: the theory assumes everyone is perfectly logical AND expects everyone else to be. PUSH: 'So it's a theory about which people?' (ideal players, not us: the map is not the territory). THEN: 'Was it useful at all? Did it tell us which way smart guesses go?' (yes: downwards).">
+  <p class="kicker">What economists predict</p>
+  <h2>The theory</h2>
+  <div class="chain" id="chain"></div>
+  <button class="btn" onclick="chainStep()">Next step</button>
+  <div class="reveal" id="theoryQs" style="margin-top:.8em">
+    <p class="big">The theory says perfect players all pick <b>0</b>.</p>
+    <div class="ask"><b>Ask:</b> Did anyone pick 0? Did they win? So is the theory wrong, or is it about different people?</div>
+    <div class="ask"><b>Ask:</b> Was the theory useful at all? What did it get right about this room?</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-mode="you" data-notes="Same rules. They now know the theory. FIRST they write their prediction of the class average, THEN their number. Collect.">
+  <p class="kicker">Round 2 · silent · alone</p>
+  <h2>Play again</h2>
+  <ol class="rules">
+    <li>Same rules: closest to <b>two-thirds of the class average</b> wins.</li>
+    <li>First write: <b>what will the class average be?</b></li>
+    <li>Then write your number.</li>
+  </ol>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-mode="we" data-round="2" data-notes="Enter Round 2 and press Show. Round 1 stays on the plot in oxblood; Round 2 is teal. Usually lower. ASK: 'The rules didn't change. What did?' LISTEN FOR: 'we learned the theory / we saw last round.' SAY, and write on the board: THE THEORY GOT TRUER BECAUSE YOU LEARNED IT. This is the moment the lesson is built around. Then: 'Gravity doesn't change because you studied it. People do.'">
+  <p class="kicker">Round 2 · results</p>
+  <div class="entry">
+    <div>
+      <textarea id="in2" placeholder="Round 2 guesses"></textarea>
+      <button class="btn teal" onclick="showRound(2)">Show</button><button class="btn ghost" onclick="stepReveal(2)">Next reveal</button>
+      <button class="btn ghost" onclick="clearRound(2)">Clear</button>
+      <div class="note" id="note2"></div>
+    </div>
+    <div>
+      <div class="stats" id="stats2"></div>
+      <div id="plot2"></div>
+    </div>
+  </div>
+  <div class="ask"><b>Ask:</b> The rules didn't change. What did?</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-mode="we" data-notes="Our Round 1 average fills in automatically. ASK: 'Is one class good evidence?' LISTEN FOR: it's small, but it lands near much bigger studies. SAY: 'That's replication, the same gate as in science.' Keep this short (3 min); cut it if behind.">
+  <p class="kicker">Our class vs the world</p>
+  <h2>We just ran a real study</h2>
+  <div class="bars" id="bars"></div>
+  <p class="soft">With repeated play, guesses fall toward 0.</p>
+  <div class="ask"><b>Ask:</b> Is one class good evidence? What would you need before calling our result knowledge?</div>
+  <p class="src">Nagel's lab experiments (1995): first-round average about 36. Politiken newspaper contest, Denmark: 19,196 players, average about 33.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-mode="we" data-notes="FRONT-LOAD FIRST (1 min): 'A share is a tiny piece of a company. Its price goes up and down every day. An option is a ticket: it lets you buy a share LATER at a price fixed TODAY. If the share price rises, the ticket is valuable. If it falls, the ticket is worthless. So: how much should the ticket cost?' Then click through the four boxes. ASK the three questions. LISTEN FOR: the formula changed the market; it was 'true' in 1978 because traders used it; the crash showed the market had only been following the formula. Link: 'That's Round 1 and Round 2 with real money.'">
+  <p class="kicker">Real case 1 · economics</p>
+  <h2>The formula that came true</h2>
+  <p class="soft">An <b>option</b> is a ticket to buy a share <b>later</b> at a price fixed <b>today</b>. In 1973 two economists, Black and Scholes, published a formula for what the ticket should cost.</p>
+  <div class="timeline">
+    <div class="tl reveal" id="tl1"><div class="yr">1973</div>The formula is published. An options exchange opens in Chicago. Real prices don't match: one trader finds them "maybe 30–40 percent" too high.<div class="gap">gap: big</div></div>
+    <div class="tl reveal" id="tl2"><div class="yr">1975</div>Fischer Black sells monthly sheets of the formula's prices. Traders carry them, rolled up, onto the trading floor and trade by them.</div>
+    <div class="tl match reveal" id="tl3"><div class="yr">1976–78</div>Real prices match the formula to within about <b>2%</b>. An economist calls it "the most successful theory … in all of economics."<div class="gap">gap: tiny</div></div>
+    <div class="tl broke reveal" id="tl4"><div class="yr">1987</div>The stock market crashes. The match breaks, and it has never fully come back.<div class="gap">gap: back</div></div>
+  </div>
+  <button class="btn" onclick="tlStep()">Next</button>
+  <div class="reveal" id="tlQs">
+    <div class="ask"><b>Ask:</b> Did the formula <i>describe</i> the market, or <i>change</i> it?</div>
+    <div class="ask"><b>Ask:</b> Was it true in 1973? In 1978? In 1988? What does your answer say about certainty in the human sciences?</div>
+  </div>
+  <p class="src">Source: Donald MacKenzie, An Engine, Not a Camera (MIT Press, 2006). Rubinstein's test of Chicago prices, Aug 1976–Aug 1978. Ross (1987) quoted there.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-mode="you" data-notes="GROUPS OF 3, 10 minutes. They read the card (also on their sheet) and answer the three questions in talk. Circulate. Then click 'Show what came next' and take answers to question 4. LISTEN FOR on Q1: the teacher (expectations changed how they taught), not the researcher or the test. Q2: 7 bloomers in grade 1 is a tiny number. Q4: the prediction only worked when teachers didn't already know the children: the timing is part of what the finding can claim. Callback for L4: you can't re-run this without lying to teachers.">
+  <p class="kicker">Real case 2 · psychology · groups of three</p>
+  <h2>The teachers' prediction</h2>
+  <div class="cols">
+    <div class="card">
+      <p><b>Oak School, California, 1960s.</b> Researchers Rosenthal and Jacobson gave every child a test they called the "Harvard Test of Inflected Acquisition." They told teachers it found children who were about to <b>"bloom"</b>.</p>
+      <p>The test was really an ordinary IQ test. The "bloomers" (about 1 in 5) were picked <b>at random</b>. A year later, everyone was tested again.</p>
+      <table>
+        <tr><th>IQ gain after 1 year</th><th>"bloomers"</th><th>others</th></tr>
+        <tr><td>whole school (grades 1–6)</td><td>+12.2</td><td>+8.4</td></tr>
+        <tr><td>grade 1 (7 bloomers)</td><td>+27.4</td><td>+12.0</td></tr>
+        <tr><td>grade 2 (12 bloomers)</td><td>+16.5</td><td>+7.0</td></tr>
+      </table>
+    </div>
+    <div>
+      <ol class="qs">
+        <li>Who made the prediction come true: the researchers, the teachers, or the children?</li>
+        <li>How sure should a knower be? Look at <b>how many</b> children are behind each number.</li>
+        <li>How is this like Round 2 of our game? How is it different?</li>
+      </ol>
+      <button class="btn teal" onclick="document.getElementById('pygNext').classList.add('shown')">Show what came next</button>
+      <div class="reveal ask" id="pygNext" style="font-size:.8em"><b>What came next:</b> critics attacked the scoring (some starting scores were impossibly low). Later reviews found the effect real but usually small, and close to zero when teachers had already known the children for more than two weeks. No one can re-run the study exactly: it means lying to teachers.<br><br><b>4.</b> What does the finding still show, and what can't it show?</div>
+    </div>
+  </div>
+  <p class="src">Rosenthal &amp; Jacobson, "Pygmalion in the Classroom" (1968), Table 1. Thorndike's review (1968). Raudenbush, meta-analysis of 18 experiments (1984).</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-mode="we" data-notes="Quick, whole class. ASK the first, then the second. LISTEN FOR: rain can't hear the forecast; the bank's customers can, so they pull their money out and the bank fails (the prediction makes itself TRUE). PUSH: 'Can a prediction make itself FALSE?' (A traffic app says a road is clear, everyone takes it, it jams.) Write on the board: A PREDICTION ABOUT PEOPLE CAN CHANGE WHAT IT PREDICTS.">
+  <p class="kicker">The cut</p>
+  <h2>Two forecasts</h2>
+  <div class="boxes" style="grid-template-columns:1fr 1fr">
+    <div class="box big">A weather forecaster says it will <b>rain</b> tomorrow. Can the forecast change whether it rains?</div>
+    <div class="box big">An economist on TV says a <b>bank</b> is about to fail. Can the forecast change whether the bank fails?</div>
+  </div>
+  <div class="ask"><b>Ask:</b> What does a knower studying people have to deal with that a knower studying weather doesn't?</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-mode="we" data-notes="CUT THIS FIRST IF BEHIND. ASK: 'Were they short of data, or short of something else?' Accept 'evidence' or 'method' answers if argued. Don't let it become a lesson on what caused the 2008 crisis.">
+  <p class="kicker">London School of Economics · November 2008</p>
+  <h2>The Queen's question</h2>
+  <p class="quote">"Why did nobody notice it?"</p>
+  <p>The British Academy's reply, July 2009, blamed:</p>
+  <p class="quote">"a failure of the collective imagination of many bright people."</p>
+  <div class="ask"><b>Ask:</b> Were the economists short of data, or short of something else? Where does the letter say their knowledge stopped?</div>
+  <p class="src">Letter from Besley and Hennessy to the Queen, 22 July 2009.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-mode="you" data-notes="12 minutes, notebooks. Finish for homework if behind. Point out the cuts box: they don't have to invent a cut, they can pick one they saw happen today.">
+  <p class="kicker">Write · notebooks · one paragraph</p>
+  <h2>Your turn</h2>
+  <div class="cols">
+    <div>
+      <p>Choose <b>one</b> question from today, or <b>one</b> cut you saw happen. Then:</p>
+      <ol class="qs">
+        <li>Use the game, the formula, or the teachers' study as your example.</li>
+        <li>Name the framework part: <b>scope</b> or <b>methods and tools</b>.</li>
+        <li>Use three terms by name: knower, evidence, explanation, certainty.</li>
+        <li><b>Make</b> a claim about knowledge, <b>back</b> it, <b>break</b> it with a break question, <b>cut</b> it: where does it hold, and where doesn't it?</li>
+      </ol>
+    </div>
+    <div>
+      <div class="cutbox"><h3>Cuts to watch for</h3><ul>
+        <li><b>Useful vs true:</b> a model can get the direction right without being true of this room.</li>
+        <li><b>Heard vs unheard:</b> rain can't hear the forecast; people can.</li>
+        <li><b>Before vs after people learn it:</b> the theory got truer once it was taught.</li>
+        <li><b>The model vs the people:</b> the map is not the territory.</li>
+      </ul></div>
+      <div class="breakbox" style="margin-top:.6em"><h3>Break questions</h3><ul>
+        <li>Who was studied?</li><li>Did they know, or could they learn?</li><li>What does the number stand for?</li><li>Who decided it was allowed?</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-mode="we" data-notes="Ask one student to answer the KQ aloud. Then read the closing line and leave it on screen.">
+  <p class="kicker">Back to the question</p>
+  <p class="kq">When the people being predicted can hear the prediction, what makes a prediction count as knowledge?</p>
+  <h2 class="reveal" id="closing">In the human sciences, a prediction can become truer, or falser, because people heard it.</h2>
+  <button class="btn" onclick="document.getElementById('closing').classList.add('shown')">Show the claim</button>
+</section>
+
+<div id="notes"><h4>Teacher notes · press N to hide</h4><div id="notesBody"></div></div>
+<div class="nav">
+  <button onclick="go(cur-1)">← Back</button>
+  <div class="dots" id="dots"></div>
+  <span><span id="count"></span> · <button onclick="toggleNotes()">Notes (N)</button></span>
+  <button onclick="go(cur+1)">Next →</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const KEY='tok-hs-g23-v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.r1=state.r1||''; state.r2=state.r2||''; state.slide=state.slide||0;
+const revealLevel={1:3,2:3};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+
+// mode badges + dots
+slides.forEach((s,i)=>{
+  const m=s.dataset.mode; const b=document.createElement('div');
+  b.className='mode '+m; b.textContent=m==='we'?'Together':'Your turn'; s.appendChild(b);
+  const d=document.createElement('span'); d.onclick=()=>go(i); document.getElementById('dots').appendChild(d);
+});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('notesBody').innerHTML='<p>'+(slides[cur].dataset.notes||'')+'</p>';
+  state.slide=cur; save();
+  if(slides[cur].id==='') {}
+  if(cur===7) renderBars();
+}
+function toggleNotes(){document.getElementById('notes').classList.toggle('on');}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+  if(e.key==='n'||e.key==='N')toggleNotes();
+});
+
+// parsing + stats
+function parse(txt){
+  const raw=(txt.match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+  const ok=raw.filter(n=>Number.isInteger(n)&&n>=0&&n<=100);
+  return {nums:ok,bad:raw.length-ok.length};
+}
+function calc(nums){
+  if(!nums.length)return null;
+  const avg=nums.reduce((a,b)=>a+b,0)/nums.length;
+  const target=avg*2/3;
+  const best=Math.min(...nums.map(n=>Math.abs(n-target)));
+  const winners=[...new Set(nums.filter(n=>Math.abs(n-target)===best))];
+  return {avg,target,winners,n:nums.length};
+}
+const fmt=x=>(Math.round(x*10)/10).toString();
+
+function plotSVG(rounds,level){
+  // rounds: [{nums,color,res}] ; level 1 dots, 2 +average, 3 +target & winners
+  const W=1000,H=360,L=40,R=40,base=290,r=9;
+  const x=v=>L+(W-L-R)*v/100;
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<line x1="${L}" y1="${base+14}" x2="${W-R}" y2="${base+14}" stroke="#c9bda3" stroke-width="2"/>`;
+  for(let t=0;t<=100;t+=10){s+=`<line x1="${x(t)}" y1="${base+10}" x2="${x(t)}" y2="${base+20}" stroke="#c9bda3" stroke-width="2"/><text x="${x(t)}" y="${base+44}" text-anchor="middle" font-family="JetBrains Mono" font-size="18" fill="#4a443a">${t}</text>`;}
+  const stackCount={};
+  rounds.forEach((rd,ri)=>{
+    rd.nums.slice().sort((a,b)=>a-b).forEach(n=>{
+      const k=n; stackCount[k]=(stackCount[k]||0)+1;
+      const cy=base-(stackCount[k]-1)*(2*r+3);
+      const win=level>=3&&rd.res&&rd.res.winners.includes(n)&&rd.highlight;
+      s+=`<circle cx="${x(n)}" cy="${cy}" r="${r}" fill="${rd.color}" fill-opacity="${rd.fade?0.28:0.9}" ${win?'stroke="#b8862b" stroke-width="5"':''}/>`;
+    });
+  });
+  rounds.forEach(rd=>{
+    if(!rd.res||rd.fade)return;
+    if(level>=2){s+=`<line x1="${x(rd.res.avg)}" y1="30" x2="${x(rd.res.avg)}" y2="${base+14}" stroke="${rd.color}" stroke-width="3" stroke-dasharray="8 6"/><text x="${x(rd.res.avg)}" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="18" fill="${rd.color}">average ${fmt(rd.res.avg)}</text>`;}
+    if(level>=3){s+=`<line x1="${x(rd.res.target)}" y1="60" x2="${x(rd.res.target)}" y2="${base+14}" stroke="#b8862b" stroke-width="4"/><text x="${x(rd.res.target)}" y="54" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#b8862b">target ${fmt(rd.res.target)}</text>`;}
+  });
+  return s+'</svg>';
+}
+function statsHTML(round,level){
+  const p1=parse(state.r1),p2=parse(state.r2);
+  const res=round===1?calc(p1.nums):calc(p2.nums);
+  if(!res)return '';
+  const cls=round===1?'r1':'r2';
+  let h=`<div class="stat">players<b>${res.n}</b></div>`;
+  if(level>=2)h+=`<div class="stat ${cls}">average<b>${fmt(res.avg)}</b></div>`;
+  if(level>=3)h+=`<div class="stat win">target (⅔)<b>${fmt(res.target)}</b></div><div class="stat win">winning number<b>${res.winners.join(' & ')}</b></div>`;
+  if(round===2&&level>=2){const r1=calc(p1.nums); if(r1)h+=`<div class="stat r1">Round 1 average<b>${fmt(r1.avg)}</b></div>`;}
+  return h;
+}
+function render(round){
+  const p1=parse(state.r1),p2=parse(state.r2);
+  const lvl=revealLevel[round];
+  let rounds;
+  if(round===1) rounds=[{nums:p1.nums,color:'#7a2e35',res:calc(p1.nums),highlight:true}];
+  else rounds=[{nums:p1.nums,color:'#7a2e35',res:calc(p1.nums),fade:true},{nums:p2.nums,color:'#2f6b5e',res:calc(p2.nums),highlight:true}];
+  const p=round===1?p1:p2;
+  document.getElementById('plot'+round).innerHTML=p.nums.length?plotSVG(rounds,lvl):'';
+  document.getElementById('stats'+round).innerHTML=statsHTML(round,lvl);
+  document.getElementById('note'+round).textContent=p.nums.length?(p.nums.length+' guesses read'+(p.bad?` · ${p.bad} ignored (not a whole number 0–100)`:'')):'';
+}
+function showRound(round){
+  state['r'+round]=document.getElementById('in'+round).value; save();
+  revealLevel[round]=1; render(round);
+}
+function stepReveal(round){revealLevel[round]=Math.min(3,revealLevel[round]+1); render(round);}
+function clearRound(round){state['r'+round]='';document.getElementById('in'+round).value='';save();render(round);}
+
+// theory chain
+const chainVals=[100,67,44,30,20,13,9,6,4,3,2,1,0];
+let chainI=0;
+(function(){const c=document.getElementById('chain');chainVals.forEach((v,i)=>{if(i){const a=document.createElement('span');a.className='arrow';a.textContent='→';c.appendChild(a);}const s=document.createElement('span');s.className='step';s.textContent=v;c.appendChild(s);});})();
+function chainStep(){
+  const steps=document.querySelectorAll('#chain .step'),arrows=document.querySelectorAll('#chain .arrow');
+  if(chainI<steps.length){steps[chainI].classList.add('shown');if(chainI>0)arrows[chainI-1].classList.add('shown');chainI++;}
+  else document.getElementById('theoryQs').classList.add('shown');
+}
+
+// world bars
+function renderBars(){
+  const r1=calc(parse(state.r1).nums);
+  const rows=[['Nagel lab groups',36,''],['Politiken readers (19,196)',33,''],['Our class, Round 1',r1?r1.avg:null,'us']];
+  document.getElementById('bars').innerHTML=rows.map(([l,v,c])=>`<span>${l}</span><div><div class="bar ${c}" style="width:${v==null?0:v}%"></div></div><span class="mono">${v==null?'—':(c?fmt(v):'≈'+v)}</span>`).join('');
+}
+
+// timeline
+let tlI=0;
+function tlStep(){tlI++; if(tlI<=4)document.getElementById('tl'+tlI).classList.add('shown'); else document.getElementById('tlQs').classList.add('shown');}
+
+// restore
+document.getElementById('in1').value=state.r1; document.getElementById('in2').value=state.r2;
+render(1); render(2);
+go(Math.min(state.slide,slides.length-1));
+</script>
+</body>
+</html>
