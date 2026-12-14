@@ -23,16 +23,17 @@
     <p class="why">A wide collection of sources shows you the shape of your topic: the themes that keep coming back, the arguments that matter, and the gaps. You'll probably collect more sources than you cite. That's normal. In step 9 you'll choose the most useful sources and annotate them (write a short note that sums up and judges each one).</p>
 
     <h2>How many sources?</h2>
-    <p>The IB doesn't set a number of sources. Different subjects need very different amounts of reading, so the targets below depend on your subject. The targets come from an analysis of strong EEs in each subject group: the bibliographies of the IB's sample essays that earned a B or higher.</p>
+    <p>The IB doesn't set a number of sources. Different subjects need very different amounts of reading, so the targets below depend on your subject. This is the same source chart as in step 3.</p>
     <div class="tablewrap"><table class="info targets">
-      <thead><tr><th>Subject</th><th>Collect (step 7)</th><th>Annotate (step 9)</th><th>What counts</th></tr></thead>
+      <thead><tr><th>Subject</th><th>Background (step 3)</th><th>Current (step 4)</th><th>Methods (step 6)</th><th>Primary texts or artworks</th><th>Collect (step 7)</th><th>Keep and annotate (step 9)</th></tr></thead>
       <tbody>
-        <tr data-group="big"><th>Biology, Chemistry, Physics, Business Management, Global Politics, Psychology, interdisciplinary essays</th><td>25</td><td>12</td><td>Scholarly articles, books, reports and data.</td></tr>
-        <tr data-group="va"><th>Visual Arts</th><td>20</td><td>10</td><td>Includes the 3 or 4 artworks your essay analyses (your primary sources).</td></tr>
-        <tr data-group="lang"><th>Language A, Language B</th><td>15</td><td>8</td><td>Includes your primary text or texts: the novel, play, poems, films or songs you analyse.</td></tr>
-        <tr data-group="math"><th>Mathematics</th><td>10</td><td>6</td><td>Textbooks, papers and reliable mathematical references.</td></tr>
+        <tr data-group="big"><th>Biology, Chemistry, Physics, Business Management, Global Politics, Psychology, interdisciplinary essays</th><td>8</td><td>13</td><td>4</td><td>&ndash;</td><td><b>25</b></td><td><b>12</b></td></tr>
+        <tr data-group="va"><th>Visual Arts</th><td>8</td><td>7</td><td>3</td><td>4</td><td><b>22</b></td><td><b>10</b></td></tr>
+        <tr data-group="lang"><th>Language A, Language B</th><td>8</td><td>6</td><td>2</td><td>2</td><td><b>18</b></td><td><b>8</b></td></tr>
+        <tr data-group="math"><th>Mathematics</th><td>5</td><td>4</td><td>3</td><td>&ndash;</td><td><b>12</b></td><td><b>6</b></td></tr>
       </tbody></table></div>
     <p class="small muted targets-note" hidden>Your subject from step 1 is highlighted.</p>
+    <p>The <b>Keep and annotate</b> numbers come from an analysis of strong EEs in each subject group: the bibliographies of the IB's sample essays that earned a B or higher. You collect more than that now, mostly background reading. Before you annotate in step 9, you'll archive the sources you won't use.</p>
     <ul>
       <li><b>Language A and Language B:</b> your novel, play, poems, films or songs are your primary sources. Reading your primary texts closely, more than once, is the biggest part of your research. That's why you need fewer other sources. Record your primary texts in SourceBook too. They count towards your total.</li>
       <li><b>Visual Arts:</b> the artworks you analyse are your primary sources, and they count towards your total.</li>
@@ -41,18 +42,18 @@
 
 
     <h2>Organise your themes in SourceBook</h2>
-    <p>You already have four themes from steps 3 to 6. Keep them, and add a new theme for each pattern that appears. Language A, Language B and Visual Arts students: add a fifth theme for the works you'll analyse, called "Primary texts" or "Artworks".</p>
+    <p>You already have themes from steps 3 to 6: Open / background, Current and Methods, plus Historical if you used step 5. Keep them, and add a new theme for each pattern that appears. Language A, Language B and Visual Arts students: add a fifth theme for the works you'll analyse, called "Primary texts" or "Artworks".</p>
     <div class="kv">
       <div class="panel"><h3>Open / background</h3><p>From step 3. Background and key terms.</p></div>
       <div class="panel"><h3>Current</h3><p>From step 4. Recent research and debate.</p></div>
-      <div class="panel"><h3>Historical</h3><p>From step 5. Foundational work.</p></div>
+      <div class="panel"><h3>Historical</h3><p>From step 5, if you used it. Foundational work.</p></div>
       <div class="panel"><h3>Methods</h3><p>From step 6. How your question could be answered.</p></div>
     </div>
     <p>For every source, check that SourceBook has a full citation in your chosen style. Add a one-line note on why the source matters.</p>
 
     <h2>Check your collection</h2>
     <ul>
-      <li><b>Spread:</b> no single theme should hold more than about half your sources.</li>
+      <li><b>Balance:</b> your Current and Methods sources together should outnumber your background sources. Background sources are for learning; most get archived later.</li>
       <li><b>Quality:</b> a good share of your sources should be scholarly: peer-reviewed articles (checked by other experts before publication), academic books, or data from reputable organisations.</li>
       <li><b>Perspectives:</b> do your sources disagree with each other anywhere? If every source says the same thing, look for the other side.</li>
       <li><b>Records:</b> every source has a complete citation in your chosen style.</li>
@@ -79,6 +80,8 @@
   if(!g) return;
   document.querySelectorAll('table.targets tr[data-group="'+g+'"]').forEach(function(r){ r.classList.add("mine"); });
   document.querySelectorAll(".targets-note").forEach(function(x){ x.hidden=false; });
+  var plan = {"big": {"background": 8, "current": 13, "methods": 4, "primary": 0, "collect": 25, "annotate": 12}, "va": {"background": 8, "current": 7, "methods": 3, "primary": 4, "collect": 22, "annotate": 10}, "lang": {"background": 8, "current": 6, "methods": 2, "primary": 2, "collect": 18, "annotate": 8}, "math": {"background": 5, "current": 4, "methods": 3, "primary": 0, "collect": 12, "annotate": 6}}[g];
+  document.querySelectorAll(".srcn[data-src]").forEach(function(x){ var v = plan[x.getAttribute("data-src")]; if(v) x.textContent = v; });
 })();
 EETools.define({
  "id": "step-7",
@@ -135,8 +138,8 @@ EETools.define({
       "n_methods",
       "n_primary"
      ],
-     "target": function(){ var t={"big": 25, "va": 20, "lang": 15, "math": 10}; return t[(function(){ var p=EETools.read("step-1","pathway")||""; if(p==="Interdisciplinary (two subjects)") return "big"; if(p!=="Subject-focused (one subject)") return ""; var s=EETools.read("step-1","subject")||""; if(!s) return ""; if(s==="Language A"||s==="Language B") return "lang"; if(s==="Visual Arts") return "va"; if(s==="Mathematics") return "math"; return "big"; })()]||0; },
-     "warnShare": 0.5
+     "target": function(){ var t={"big": 25, "va": 22, "lang": 18, "math": 12}; return t[(function(){ var p=EETools.read("step-1","pathway")||""; if(p==="Interdisciplinary (two subjects)") return "big"; if(p!=="Subject-focused (one subject)") return ""; var s=EETools.read("step-1","subject")||""; if(!s) return ""; if(s==="Language A"||s==="Language B") return "lang"; if(s==="Visual Arts") return "va"; if(s==="Mathematics") return "math"; return "big"; })()]||0; },
+     "warnShare": 0.6
     }
    ]
   },
@@ -195,7 +198,7 @@ EETools.define({
      "items": [
       "I have reached the source target for my subject in SourceBook (see the table above).",
       "Every source has a full citation in my chosen style and a one-line note.",
-      "No single theme holds more than about half my sources.",
+      "My Current and Methods sources together outnumber my background sources.",
       "My answers to this thinking tool are in my RRS."
      ]
     }

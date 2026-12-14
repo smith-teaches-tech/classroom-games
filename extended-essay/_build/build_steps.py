@@ -69,10 +69,23 @@ PREFILLS = {
 SOURCE_GROUPS = [
  # (data-group, subjects, collect, annotate, what counts)
  ("big",  "Biology, Chemistry, Physics, Business Management, Global Politics, Psychology, interdisciplinary essays", 25, 12, "Scholarly articles, books, reports and data."),
- ("va",   "Visual Arts", 20, 10, "Includes the 3 or 4 artworks your essay analyses (your primary sources)."),
- ("lang", "Language A, Language B", 15, 8, "Includes your primary text or texts: the novel, play, poems, films or songs you analyse."),
- ("math", "Mathematics", 10, 6, "Textbooks, papers and reliable mathematical references."),
+ ("va",   "Visual Arts", 22, 10, "Includes the 3 or 4 artworks your essay analyses (your primary sources)."),
+ ("lang", "Language A, Language B", 18, 8, "Includes your primary text or texts: the novel, play, poems, films or songs you analyse."),
+ ("math", "Mathematics", 12, 6, "Textbooks, papers and reliable mathematical references."),
 ]
+# Source plan (14 Dec 2026): collect more now, keep fewer later. Background, Current, Methods, Primary add up to the
+# collect target. Background sources are archived before annotating, so Current + Methods cover the annotate target.
+# Historical sources (step 5) are optional and have no target.
+SOURCE_PLAN = {
+ "big":  dict(background=8, current=13, methods=4, primary=0),
+ "va":   dict(background=8, current=7,  methods=3, primary=4),
+ "lang": dict(background=8, current=6,  methods=2, primary=2),
+ "math": dict(background=5, current=4,  methods=3, primary=0),
+}
+for _g, _s, _c, _a, _w in SOURCE_GROUPS:
+    _p = SOURCE_PLAN[_g]
+    assert _p["background"] + _p["current"] + _p["methods"] + _p["primary"] == _c, _g
+    assert _p["current"] + _p["methods"] >= _a, _g
 # Which source group the student is in, from their step 1 answers ("" = not chosen yet).
 GROUP_FN = ('function(){ var p=EETools.read("step-1","pathway")||""; if(p==="Interdisciplinary (two subjects)") return "big"; '
             'if(p!=="Subject-focused (one subject)") return ""; var s=EETools.read("step-1","subject")||""; if(!s) return ""; '
@@ -86,12 +99,26 @@ GROUP_SCRIPT = """/* highlight the source target for the subject chosen in step 
   if(!g) return;
   document.querySelectorAll('table.targets tr[data-group="'+g+'"]').forEach(function(r){ r.classList.add("mine"); });
   document.querySelectorAll(".targets-note").forEach(function(x){ x.hidden=false; });
-})();""" % GROUP_FN
+  var plan = %s[g];
+  document.querySelectorAll(".srcn[data-src]").forEach(function(x){ var v = plan[x.getAttribute("data-src")]; if(v) x.textContent = v; });
+})();""" % (GROUP_FN, json.dumps({g: dict(SOURCE_PLAN[g], collect=c, annotate=a) for g,_,c,a,_ in SOURCE_GROUPS}))
 
 def targets_table():
     rows = "\n".join('        <tr data-group="%s"><th>%s</th><td>%d</td><td>%d</td><td>%s</td></tr>' % (g, html.escape(s), c, a, html.escape(w)) for g,s,c,a,w in SOURCE_GROUPS)
     return """    <div class="tablewrap"><table class="info targets">
       <thead><tr><th>Subject</th><th>Collect (step 7)</th><th>Annotate (step 9)</th><th>What counts</th></tr></thead>
+      <tbody>
+%s
+      </tbody></table></div>
+    <p class="small muted targets-note" hidden>Your subject from step 1 is highlighted.</p>""" % rows
+
+def source_chart():
+    def n(v): return str(v) if v else "&ndash;"
+    rows = "\n".join('        <tr data-group="%s"><th>%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><b>%d</b></td><td><b>%d</b></td></tr>' % (
+        g, html.escape(s), n(SOURCE_PLAN[g]["background"]), n(SOURCE_PLAN[g]["current"]), n(SOURCE_PLAN[g]["methods"]),
+        n(SOURCE_PLAN[g]["primary"]), c, a) for g,s,c,a,_ in SOURCE_GROUPS)
+    return """    <div class="tablewrap"><table class="info targets">
+      <thead><tr><th>Subject</th><th>Background (step 3)</th><th>Current (step 4)</th><th>Methods (step 6)</th><th>Primary texts or artworks</th><th>Collect (step 7)</th><th>Keep and annotate (step 9)</th></tr></thead>
       <tbody>
 %s
       </tbody></table></div>
@@ -321,6 +348,11 @@ STEPS.append(dict(
     <p class="why">Scholarly (academic) articles assume you already know the basics. Open sources are free, general and easy to read. They give you the basics quickly, so the harder reading in steps 4 to 6 makes sense.</p>
     <p>Open sources are for <b>orientation</b>: finding your way around your topic. You'll rarely cite open sources much in your final essay. They point you towards the sources you will cite.</p>
 
+    <h2>Your source plan</h2>
+    <p>This chart shows how many sources to aim for from now until your annotated bibliography. You collect more now and keep fewer later. Most of your background sources get archived before you annotate in step 9, because they're for learning your topic, not for citing.</p>
+""" + source_chart() + """
+    <p>Historical sources (step 5) are optional, so they aren't in the chart. If you use them, they count towards your Collect total.</p>
+
     <h2>Where to look</h2>
     <ul>
       <li><b>Encyclopedias:</b> Encyclopaedia Britannica, subject encyclopedias, the Stanford Encyclopedia of Philosophy for ideas and theories.</li>
@@ -341,7 +373,7 @@ STEPS.append(dict(
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Read 8 to 12 open sources on your broad topic. Save each one in SourceBook with its full citation in your chosen style. Put it in a theme called <b>Open / background</b>.</li>
+      <li>Read about <span class="srcn" data-src="background">8</span> open sources on your broad topic, or more if you need them. This is the time to read widely. Save each one in SourceBook with its full citation in your chosen style. Put it in a theme called <b>Open / background</b>.</li>
       <li>Make a glossary (a list of terms and their meanings) of the key terms in your topic, in your own words.</li>
       <li>Note the names that keep appearing: people, organisations, places and events.</li>
       <li>Write down the questions that start to form as you read.</li>
@@ -349,6 +381,7 @@ STEPS.append(dict(
     <p class="note">No SourceBook yet? Add the <a href="https://chromewebstore.google.com/detail/papertrail-sourcebook/dkehcgadjoopjgknfcepakemkjalneca" target="_blank" rel="noopener">PaperTrail SourceBook extension</a> to Chrome and watch the short <a href="https://www.youtube.com/watch?v=yvbWgz_-iiM" target="_blank" rel="noopener">how-to video</a>. Step 2 explains how to set up your project.</p>
     <p class="src-note">Source: IB <i>Extended essay guide</i> (first assessment 2027), "Researching the extended essay" (preliminary investigation) and "Writing your extended essay" (citation and referencing).</p>
 """,
+ script=GROUP_SCRIPT,
  tool=dict(id="step-3", stepLabel="Step 3 · Open sources", title="What did the open sources tell me?",
   sections=[
    {"heading":"Key terms","prompts":[
@@ -361,7 +394,7 @@ STEPS.append(dict(
      {"id":"worst","type":"long","label":"Which source did I decide not to trust, and why?","rows":2}]},
    {"heading":"Questions forming","prompts":[
      {"id":"questions","type":"long","label":"Questions I now have about my topic. Start them with how, why or to what extent.","rows":4}]},
-   checklist(["I have saved 8 to 12 open sources in SourceBook, in the Open / background theme.",
+   checklist(["I have saved my open sources in SourceBook, in the Open / background theme (see the source chart).",
               "Each source has a full citation in my chosen style.",
               "I have a glossary of key terms.",
               "My answers to this thinking tool are in my RRS."])
@@ -381,7 +414,7 @@ STEPS.append(dict(
     <h2>Where to look</h2>
     <ul>
       <li><b>Google Scholar:</b> search your key terms from step 3. Then use <b>Since</b> in the left-hand menu to show only recent years. Click <b>Cited by</b> under a useful article to find newer work that builds on that article.</li>
-      <li><b>School library databases:</b> ask the librarian which databases ASD students can use, and how to log in from home.</li>
+      <li><b>School library databases:</b> Gale In Context (Global Issues and Opposing Viewpoints), EBSCOhost and Britannica School. The links are on the <a href="https://sites.google.com/isg.edu.sa/isg-hub/asd-home/library-resources" target="_blank" rel="noopener">ISG Hub library page</a>. The passwords are in the librarian's <a href="https://docs.google.com/document/d/1qMwmeb3joQhAP74R9oA5dcx_HeJO7Hua8b6inY1k7TQ/edit" target="_blank" rel="noopener">ASD Databases Access Information</a> doc (open it with your school account). Use each database's Cite button, and save its permanent link, not the address in your browser bar.</li>
       <li><b>Reports and data:</b> recent reports from organisations such as the World Bank, OECD, United Nations agencies and government departments, and their data portals.</li>
       <li><b>Quality journalism:</b> recent long articles and analysis. These articles often name the researchers involved, so look up those researchers' work.</li>
     </ul>
@@ -396,12 +429,13 @@ STEPS.append(dict(
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Find about 10 current sources. Save each in SourceBook with its citation, in a theme called <b>Current</b>.</li>
+      <li>Find current sources. Aim for <span class="srcn" data-src="current">the number in the source chart (step 3)</span>. Save each in SourceBook with its citation, in a theme called <b>Current</b>.</li>
       <li>For each source, note the position it takes or the finding it reports.</li>
       <li>Map the debate: who agrees with whom, and where do they disagree?</li>
     </ol>
     <p class="src-note">Source: IB <i>Extended essay guide</i> (first assessment 2027), "Researching the extended essay" (preliminary investigation: "What has already been written about this topic? Is there a range of views or perspectives?").</p>
 """,
+ script=GROUP_SCRIPT,
  tool=dict(id="step-4", stepLabel="Step 4 · Current sources", title="Mapping the current debate",
   sections=[
    {"heading":"Positions","prompts":[
@@ -412,7 +446,7 @@ STEPS.append(dict(
      {"id":"new","type":"long","label":"What's new? Look for something that has only been studied or reported recently.","rows":3}]},
    {"heading":"Questions forming","prompts":[
      {"id":"questions","type":"long","label":"Which questions are still unanswered, or argued about, in the current sources?","rows":3}]},
-   checklist(["I have saved about 10 current sources in SourceBook, in the Current theme.",
+   checklist(["I have saved my current sources in SourceBook, in the Current theme (see the source chart in step 3).",
               "I have used Google Scholar's Since filter and Cited by links.",
               "I can name at least one disagreement in my topic.",
               "My answers to this thinking tool are in my RRS."])
@@ -421,10 +455,11 @@ STEPS.append(dict(
 
 # ───────────────────────── STEP 5 ─────────────────────────
 STEPS.append(dict(
- n=5, crumb="Step 5", title="Historical sources: how we got here",
- desc="Trace the history of thinking on your EE topic: foundational works, earlier debates and what changed.",
- lede="Trace how thinking on your topic developed: the foundational (early and important) work, the old debates, and what changed people's minds.",
+ n=5, crumb="Step 5", title="Historical sources: only if you need them",
+ desc="Optional: trace the history of thinking on your EE topic, if your topic only makes sense with its history.",
+ lede="This step is optional. Use it if your topic only makes sense once you know its history: the foundational (early and important) work, the old debates, and what changed people's minds.",
  body="""
+    <p class="note"><b>Do you need this step?</b> Often yes for Global Politics and Business Management (where a theory came from), Language A and Language B (how a text was received) and Visual Arts (the movements behind a work). Often no for Biology, Chemistry, Physics, Psychology and Mathematics: the foundational work usually turns up in your current and method sources anyway. If you don't need it, go straight to step 6.</p>
     <h2>Why this step matters</h2>
     <p class="why">Current research builds on older work. If you know the history of your topic, you can see why today's researchers ask the questions they ask. You can also spot assumptions that nobody has tested for a while.</p>
 
@@ -446,7 +481,7 @@ STEPS.append(dict(
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Find about 10 historical sources. Save each in SourceBook with its citation, in a theme called <b>Historical</b>.</li>
+      <li>Find a few historical sources (3 to 5 is plenty). Save each in SourceBook with its citation, in a theme called <b>Historical</b>. They count towards your Collect total in step 7.</li>
       <li>Build a short timeline of how ideas about your topic changed.</li>
       <li>Note one older idea that current sources now challenge.</li>
     </ol>
@@ -461,7 +496,7 @@ STEPS.append(dict(
      {"id":"changed","type":"long","label":"What changed their minds? New evidence, new methods, new events or new perspectives?","rows":3},
      {"id":"cited","type":"long","label":"Which older authors or works keep being cited by current sources?","rows":2},
      {"id":"challenge","type":"long","label":"One older idea that current sources now challenge:","rows":2}]},
-   checklist(["I have saved about 10 historical sources in SourceBook, in the Historical theme.",
+   checklist(["I have saved a few historical sources in SourceBook, in the Historical theme.",
               "I have a timeline of how ideas about my topic developed.",
               "My answers to this thinking tool are in my RRS."])
   ])
@@ -469,19 +504,19 @@ STEPS.append(dict(
 
 # ───────────────────────── STEP 6 ─────────────────────────
 METHODS_ROWS = [
- ("Language A","Close analysis of your primary text(s): language, structure, literary devices and their effects.","The novels, poems, plays, films (screenplay) or other texts you analyse.","Literary criticism, studies of the author or genre, journal articles, literary theory. A review of existing criticism is required."),
- ("Language B","Analysis of texts originally written or spoken in the target language. You can study them as literature, as examples of language use, or as cultural artefacts.","Texts or cultural artefacts originally in the target language.","Academic writing about the texts, the language or the culture. A good range of secondary sources is essential."),
- ("Visual Arts","Formal analysis of artworks combined with contextual analysis (historical, social, cultural). Mostly qualitative (based on words and interpretation rather than numbers).","Artworks, artists' statements, letters, diaries, interviews.","Art history and criticism, exhibition catalogues, scholarly articles."),
- ("Biology, Chemistry, Physics","An experiment with controlled variables and a standardized method. Or analysis of secondary data that used similar standardized methods and controls.","Data you collect in the lab or field.","Peer-reviewed publications and databases. ASD expects science EEs to be built on primary (experimental) data. The IB allows science essays based on secondary data, but workshop guidance says these essays rarely reach the top bands."),
- ("Business Management","A case study of a real organisation, analysed with business tools and concepts.","Interviews and surveys (for example with managers, staff or customers), company documents.","Academic articles, company reports, industry analysis, quality journalism."),
- ("Global Politics","A literature review (a summary of what has been written) on the main political concepts, then analysis of one or more cases.","Speeches, policies, treaties, official documents; your own data where appropriate.","Academic writing on the concepts and cases. Primary data can add to this academic writing."),
- ("Psychology","A review of literature: an analysis of peer-reviewed research. You operationalise your main idea (give the idea a measurable set of criteria), then weigh studies that support and challenge your argument.","None. Collecting primary data isn't allowed in a Psychology EE.","Peer-reviewed research: studies published in academic journals, linked to psychological theory."),
- ("Mathematics","Theoretical: exploring mathematics beyond the syllabus. Practical: using mathematics to model or analyse an issue or a data set.","Data you collect or obtain (for practical essays).","Mathematical texts and articles. A review of the literature is required."),
- ("Interdisciplinary","Methods from both of your subjects, chosen so you can combine them.","Whatever counts as primary in each of your two subjects.","Secondary research in both subjects."),
+ ("Language A","Close analysis of your primary text(s): language, structure, literary devices and their effects.","The novels, poems, plays, films (screenplay) or other texts you analyse.","Literary criticism, studies of the author or genre, journal articles, literary theory. A review of existing criticism is required.","A critical lens or approach (for example, feminist or postcolonial criticism), or critics who analyse texts like yours. Your method can stay implied in the essay."),
+ ("Language B","Analysis of texts originally written or spoken in the target language. You can study them as literature, as examples of language use, or as cultural artefacts.","Texts or cultural artefacts originally in the target language.","Academic writing about the texts, the language or the culture. A good range of secondary sources is essential.","Work that shows how to analyse your kind of text: literary, linguistic or cultural."),
+ ("Visual Arts","Formal analysis of artworks combined with contextual analysis (historical, social, cultural). Mostly qualitative (based on words and interpretation rather than numbers).","Artworks, artists' statements, letters, diaries, interviews.","Art history and criticism, exhibition catalogues, scholarly articles.","Writing on how to analyse art (formal and contextual analysis), artist interviews, exhibition catalogues."),
+ ("Biology, Chemistry, Physics","An experiment with controlled variables and a standardized method. Or analysis of secondary data that used similar standardized methods and controls.","Data you collect in the lab or field.","Peer-reviewed publications and databases. ASD expects science EEs to be built on primary (experimental) data. The IB allows science essays based on secondary data, but workshop guidance says these essays rarely reach the top bands.","Published experiments or lab protocols close to the one you plan to run."),
+ ("Business Management","A case study of a real organisation, analysed with business tools and concepts.","Interviews and surveys (for example with managers, staff or customers), company documents.","Academic articles, company reports, industry analysis, quality journalism.","The business tool you'll apply (for example, SWOT or Porter's five forces), and where your company data will come from."),
+ ("Global Politics","A literature review (a summary of what has been written) on the main political concepts, then analysis of one or more cases.","Speeches, policies, treaties, official documents; your own data where appropriate.","Academic writing on the concepts and cases. Primary data can add to this academic writing.","The theory or concept you'll use as a lens, and where your case data will come from."),
+ ("Psychology","A review of literature: an analysis of peer-reviewed research. You operationalise your main idea (give the idea a measurable set of criteria), then weigh studies that support and challenge your argument.","None. Collecting primary data isn't allowed in a Psychology EE.","Peer-reviewed research: studies published in academic journals, linked to psychological theory.","Studies whose methods you'll evaluate, plus review articles or meta-analyses (studies that combine the results of many studies)."),
+ ("Mathematics","Theoretical: exploring mathematics beyond the syllabus. Practical: using mathematics to model or analyse an issue or a data set.","Data you collect or obtain (for practical essays).","Mathematical texts and articles. A review of the literature is required.","The textbook chapter or paper that explains the technique you'll use."),
+ ("Interdisciplinary","Methods from both of your subjects, chosen so you can combine them.","Whatever counts as primary in each of your two subjects.","Secondary research in both subjects.","At least one method source from each of your two subjects."),
 ]
 rows_html = "\n".join(
-  '        <tr data-subject="%s"><th>%s</th><td>%s</td><td>%s</td><td>%s</td></tr>' % (html.escape(s), html.escape(s), html.escape(a), html.escape(b), html.escape(c))
-  for s,a,b,c in METHODS_ROWS)
+  '        <tr data-subject="%s"><th>%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (html.escape(s), html.escape(s), html.escape(a), html.escape(b), html.escape(c), html.escape(m))
+  for s,a,b,c,m in METHODS_ROWS)
 
 STEPS.append(dict(
  n=6, crumb="Step 6", title="Research methods in your subject",
@@ -495,7 +530,7 @@ STEPS.append(dict(
     <h2>Methods by subject</h2>
     <p id="mine-note" class="small muted" hidden></p>
     <div class="tablewrap"><table class="info" id="methods">
-      <thead><tr><th>Subject</th><th>Typical approach</th><th>Primary sources</th><th>Secondary sources</th></tr></thead>
+      <thead><tr><th>Subject</th><th>Typical approach</th><th>Primary sources</th><th>Secondary sources</th><th>Method sources to look for</th></tr></thead>
       <tbody>
 """ + rows_html + """
       </tbody></table></div>
@@ -510,11 +545,12 @@ STEPS.append(dict(
     <ol class="do">
       <li>Read the row for your subject in the table above.</li>
       <li>Read two sample essays in your subject: how did each student answer their question, and what did the examiner say about the method?</li>
-      <li>Find about 10 sources about methods. These can be articles on your topic that show a method you could use, or guides to a method. Save them in SourceBook in a theme called <b>Methods</b>.</li>
+      <li>Find method sources: sources that show how your question could be answered in your subject. The last column of the table says what to look for. Aim for <span class="srcn" data-src="methods">the number in the source chart (step 3)</span>. Save them in SourceBook in a theme called <b>Methods</b>.</li>
     </ol>
     <p class="src-note">Source: IB <i>Extended essay guide</i> (first assessment 2027), "Generic guidance" (primary and secondary sources) and "Subject-specific guidance" for each subject.</p>
 """,
- script="""/* highlight the subject chosen in step 1 */
+ script=GROUP_SCRIPT + """
+/* highlight the subject chosen in step 1 */
 (function(){
   var path = EETools.read("step-1","pathway") || "";
   var s = path==="Interdisciplinary (two subjects)" ? "Interdisciplinary (two subjects)" : (path==="Subject-focused (one subject)" ? (EETools.read("step-1","subject")||"") : "");
@@ -545,7 +581,7 @@ STEPS.append(dict(
      {"id":"practical","type":"long","label":"What would each method need? Think about equipment, access to people, texts, data and time. Is each method realistic at school?","rows":3}]},
    checklist(["I have read the methods row for my subject.",
               "I have read two sample essays in my subject.",
-              "I have saved about 10 methods sources in SourceBook, in the Methods theme.",
+              "I have saved my method sources in SourceBook, in the Methods theme (see the source chart in step 3).",
               "My answers to this thinking tool are in my RRS."])
   ])
 ))
@@ -560,8 +596,9 @@ STEPS.append(dict(
     <p class="why">A wide collection of sources shows you the shape of your topic: the themes that keep coming back, the arguments that matter, and the gaps. You'll probably collect more sources than you cite. That's normal. In step 9 you'll choose the most useful sources and annotate them (write a short note that sums up and judges each one).</p>
 
     <h2>How many sources?</h2>
-    <p>The IB doesn't set a number of sources. Different subjects need very different amounts of reading, so the targets below depend on your subject. The targets come from an analysis of strong EEs in each subject group: the bibliographies of the IB's sample essays that earned a B or higher.</p>
-""" + targets_table() + """
+    <p>The IB doesn't set a number of sources. Different subjects need very different amounts of reading, so the targets below depend on your subject. This is the same source chart as in step 3.</p>
+""" + source_chart() + """
+    <p>The <b>Keep and annotate</b> numbers come from an analysis of strong EEs in each subject group: the bibliographies of the IB's sample essays that earned a B or higher. You collect more than that now, mostly background reading. Before you annotate in step 9, you'll archive the sources you won't use.</p>
     <ul>
       <li><b>Language A and Language B:</b> your novel, play, poems, films or songs are your primary sources. Reading your primary texts closely, more than once, is the biggest part of your research. That's why you need fewer other sources. Record your primary texts in SourceBook too. They count towards your total.</li>
       <li><b>Visual Arts:</b> the artworks you analyse are your primary sources, and they count towards your total.</li>
@@ -570,18 +607,18 @@ STEPS.append(dict(
 """+"""
 
     <h2>Organise your themes in SourceBook</h2>
-    <p>You already have four themes from steps 3 to 6. Keep them, and add a new theme for each pattern that appears. Language A, Language B and Visual Arts students: add a fifth theme for the works you'll analyse, called "Primary texts" or "Artworks".</p>
+    <p>You already have themes from steps 3 to 6: Open / background, Current and Methods, plus Historical if you used step 5. Keep them, and add a new theme for each pattern that appears. Language A, Language B and Visual Arts students: add a fifth theme for the works you'll analyse, called "Primary texts" or "Artworks".</p>
     <div class="kv">
       <div class="panel"><h3>Open / background</h3><p>From step 3. Background and key terms.</p></div>
       <div class="panel"><h3>Current</h3><p>From step 4. Recent research and debate.</p></div>
-      <div class="panel"><h3>Historical</h3><p>From step 5. Foundational work.</p></div>
+      <div class="panel"><h3>Historical</h3><p>From step 5, if you used it. Foundational work.</p></div>
       <div class="panel"><h3>Methods</h3><p>From step 6. How your question could be answered.</p></div>
     </div>
     <p>For every source, check that SourceBook has a full citation in your chosen style. Add a one-line note on why the source matters.</p>
 
     <h2>Check your collection</h2>
     <ul>
-      <li><b>Spread:</b> no single theme should hold more than about half your sources.</li>
+      <li><b>Balance:</b> your Current and Methods sources together should outnumber your background sources. Background sources are for learning; most get archived later.</li>
       <li><b>Quality:</b> a good share of your sources should be scholarly: peer-reviewed articles (checked by other experts before publication), academic books, or data from reputable organisations.</li>
       <li><b>Perspectives:</b> do your sources disagree with each other anywhere? If every source says the same thing, look for the other side.</li>
       <li><b>Records:</b> every source has a complete citation in your chosen style.</li>
@@ -600,7 +637,7 @@ STEPS.append(dict(
      {"id":"n_hist","type":"number","label":"Historical","min":0,"max":99},
      {"id":"n_methods","type":"number","label":"Methods","min":0,"max":99},
      {"id":"n_primary","type":"number","label":"Primary texts or artworks (Language A, Language B, Visual Arts)","min":0,"max":99},
-     {"id":"total","type":"total","label":"Total sources:","of":["n_open","n_current","n_hist","n_methods","n_primary"],"target":"__TARGET_COLLECT__","warnShare":0.5}]},
+     {"id":"total","type":"total","label":"Total sources:","of":["n_open","n_current","n_hist","n_methods","n_primary"],"target":"__TARGET_COLLECT__","warnShare":0.6}]},
    {"heading":"Patterns","prompts":[
      {"id":"themes","type":"long","label":"Themes that keep coming up across my sources:","rows":3},
      {"id":"top5","type":"table","label":"The five sources I keep going back to","columns":["Source (author, year)","Why I keep going back to it"],"rows":5,"max":5},
@@ -610,7 +647,7 @@ STEPS.append(dict(
      {"id":"really","type":"long","label":"In one or two sentences: what is my topic really about now?","rows":3}]},
    checklist(["I have reached the source target for my subject in SourceBook (see the table above).",
               "Every source has a full citation in my chosen style and a one-line note.",
-              "No single theme holds more than about half my sources.",
+              "My Current and Methods sources together outnumber my background sources.",
               "My answers to this thinking tool are in my RRS."])
   ])
 ))
@@ -688,18 +725,21 @@ STEPS.append(dict(
     <p class="why">An annotated bibliography is a list of sources with a short paragraph about each one. Writing one makes you understand each source well enough to explain and judge it in your own words. Putting your best sources side by side also shows you where the research runs out. That's where your own question belongs.</p>
     <p>The IB's support material says your research question "should be sufficiently original that you are making a genuine contribution to knowledge in that field". It also says gaps in what secondary research can tell you are "often a cue that primary research is needed".</p>
 
+    <h2>First, narrow your collection</h2>
+    <p>In SourceBook, archive your background sources and any source you're unlikely to use. <b>Archive them. Don't delete them.</b> Archived sources keep a record of your research, which your supervisor may ask about in your reflection sessions, and they're still there if you need them later.</p>
+
     <h2>Choose the sources to annotate</h2>
-    <p>The number of sources to annotate depends on your subject. These targets come from the same analysis of strong EEs as in step 7:</p>
-""" + targets_table() + """
+    <p>The number of sources to annotate is in the <b>Keep and annotate</b> column. These numbers come from the same analysis of strong EEs as in step 7:</p>
+""" + source_chart() + """
     <p>Language A, Language B and Visual Arts students: annotate <b>secondary</b> sources: criticism, context, theory, interviews. Your primary texts or artworks are what you analyse in the essay itself.</p>
     <p>Go back to SourceBook. Choose the sources that help most with your broad question from step 8. Look for:</p>
     <ul>
       <li><b>Relevance:</b> the source speaks directly to your broad question, not just your broad topic.</li>
       <li><b>Quality:</b> mostly scholarly sources: peer-reviewed articles, academic books, reputable data.</li>
       <li><b>Different perspectives:</b> sources that disagree, and sources from different places, time periods, schools of thought or methods.</li>
-      <li><b>Method:</b> at least a few sources that show a method you might use (from step 6).</li>
+      <li><b>Method:</b> at least one method source (from step 6) that shows how you might answer your question.</li>
     </ul>
-    <p>Write the annotation for each source you choose in SourceBook's <b>annotated bibliography</b>. Keep the rest of your sources. You may need them later.</p>
+    <p>Write the annotation for each source you choose in SourceBook's <b>annotated bibliography</b>.</p>
 
     <h2>What an annotation contains</h2>
     <p>Each entry starts with the full citation in your chosen style (APA or MLA). Then write a paragraph of about 100 to 150 words, in your own words, that covers:</p>

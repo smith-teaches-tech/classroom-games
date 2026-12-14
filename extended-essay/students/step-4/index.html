@@ -26,7 +26,7 @@
     <h2>Where to look</h2>
     <ul>
       <li><b>Google Scholar:</b> search your key terms from step 3. Then use <b>Since</b> in the left-hand menu to show only recent years. Click <b>Cited by</b> under a useful article to find newer work that builds on that article.</li>
-      <li><b>School library databases:</b> ask the librarian which databases ASD students can use, and how to log in from home.</li>
+      <li><b>School library databases:</b> Gale In Context (Global Issues and Opposing Viewpoints), EBSCOhost and Britannica School. The links are on the <a href="https://sites.google.com/isg.edu.sa/isg-hub/asd-home/library-resources" target="_blank" rel="noopener">ISG Hub library page</a>. The passwords are in the librarian's <a href="https://docs.google.com/document/d/1qMwmeb3joQhAP74R9oA5dcx_HeJO7Hua8b6inY1k7TQ/edit" target="_blank" rel="noopener">ASD Databases Access Information</a> doc (open it with your school account). Use each database's Cite button, and save its permanent link, not the address in your browser bar.</li>
       <li><b>Reports and data:</b> recent reports from organisations such as the World Bank, OECD, United Nations agencies and government departments, and their data portals.</li>
       <li><b>Quality journalism:</b> recent long articles and analysis. These articles often name the researchers involved, so look up those researchers' work.</li>
     </ul>
@@ -41,7 +41,7 @@
 
     <h2>What to do</h2>
     <ol class="do">
-      <li>Find about 10 current sources. Save each in SourceBook with its citation, in a theme called <b>Current</b>.</li>
+      <li>Find current sources. Aim for <span class="srcn" data-src="current">the number in the source chart (step 3)</span>. Save each in SourceBook with its citation, in a theme called <b>Current</b>.</li>
       <li>For each source, note the position it takes or the finding it reports.</li>
       <li>Map the debate: who agrees with whom, and where do they disagree?</li>
     </ol>
@@ -58,7 +58,15 @@
 <script src="../../shared/step-nav.js"></script>
 <script src="../../shared/thinking-tools.js"></script>
 <script>
-
+/* highlight the source target for the subject chosen in step 1 */
+(function(){
+  var g = (function(){ var p=EETools.read("step-1","pathway")||""; if(p==="Interdisciplinary (two subjects)") return "big"; if(p!=="Subject-focused (one subject)") return ""; var s=EETools.read("step-1","subject")||""; if(!s) return ""; if(s==="Language A"||s==="Language B") return "lang"; if(s==="Visual Arts") return "va"; if(s==="Mathematics") return "math"; return "big"; })();
+  if(!g) return;
+  document.querySelectorAll('table.targets tr[data-group="'+g+'"]').forEach(function(r){ r.classList.add("mine"); });
+  document.querySelectorAll(".targets-note").forEach(function(x){ x.hidden=false; });
+  var plan = {"big": {"background": 8, "current": 13, "methods": 4, "primary": 0, "collect": 25, "annotate": 12}, "va": {"background": 8, "current": 7, "methods": 3, "primary": 4, "collect": 22, "annotate": 10}, "lang": {"background": 8, "current": 6, "methods": 2, "primary": 2, "collect": 18, "annotate": 8}, "math": {"background": 5, "current": 4, "methods": 3, "primary": 0, "collect": 12, "annotate": 6}}[g];
+  document.querySelectorAll(".srcn[data-src]").forEach(function(x){ var v = plan[x.getAttribute("data-src")]; if(v) x.textContent = v; });
+})();
 EETools.define({
  "id": "step-4",
  "stepLabel": "Step 4 · Current sources",
@@ -123,7 +131,7 @@ EETools.define({
      "type": "checklist",
      "label": "Tick each one when it is true.",
      "items": [
-      "I have saved about 10 current sources in SourceBook, in the Current theme.",
+      "I have saved my current sources in SourceBook, in the Current theme (see the source chart in step 3).",
       "I have used Google Scholar's Since filter and Cited by links.",
       "I can name at least one disagreement in my topic.",
       "My answers to this thinking tool are in my RRS."

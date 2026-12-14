@@ -16,7 +16,7 @@ window.EE_STEPS = [
   {n:2,  phase:"explore", live:true,  title:"Choose your citation style: APA or MLA",       blurb:"Decide on a style before you collect any sources."},
   {n:3,  phase:"explore", live:true,  title:"Open sources: get the background",             blurb:"Use encyclopedias, trusted news sites and organisations to learn the main terms of your topic."},
   {n:4,  phase:"explore", live:true,  title:"Current sources: what is being said now",      blurb:"Find recent research and debate on your topic."},
-  {n:5,  phase:"explore", live:true,  title:"Historical sources: how we got here",          blurb:"Early, important work on your topic, and how ideas about your topic have changed."},
+  {n:5,  phase:"explore", live:true,  title:"Historical sources: only if you need them",  blurb:"Optional. Early, important work on your topic, for topics that only make sense with their history."},
   {n:6,  phase:"explore", live:true,  title:"Research methods in your subject",             blurb:"How researchers in your subject answer questions."},
   {n:7,  phase:"explore", live:true,  title:"Collect your sources in SourceBook",            blurb:"Reach the source target for your subject, sort your sources into themes, and see what your topic is really about."},
 

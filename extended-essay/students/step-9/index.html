@@ -23,15 +23,18 @@
     <p class="why">An annotated bibliography is a list of sources with a short paragraph about each one. Writing one makes you understand each source well enough to explain and judge it in your own words. Putting your best sources side by side also shows you where the research runs out. That's where your own question belongs.</p>
     <p>The IB's support material says your research question "should be sufficiently original that you are making a genuine contribution to knowledge in that field". It also says gaps in what secondary research can tell you are "often a cue that primary research is needed".</p>
 
+    <h2>First, narrow your collection</h2>
+    <p>In SourceBook, archive your background sources and any source you're unlikely to use. <b>Archive them. Don't delete them.</b> Archived sources keep a record of your research, which your supervisor may ask about in your reflection sessions, and they're still there if you need them later.</p>
+
     <h2>Choose the sources to annotate</h2>
-    <p>The number of sources to annotate depends on your subject. These targets come from the same analysis of strong EEs as in step 7:</p>
+    <p>The number of sources to annotate is in the <b>Keep and annotate</b> column. These numbers come from the same analysis of strong EEs as in step 7:</p>
     <div class="tablewrap"><table class="info targets">
-      <thead><tr><th>Subject</th><th>Collect (step 7)</th><th>Annotate (step 9)</th><th>What counts</th></tr></thead>
+      <thead><tr><th>Subject</th><th>Background (step 3)</th><th>Current (step 4)</th><th>Methods (step 6)</th><th>Primary texts or artworks</th><th>Collect (step 7)</th><th>Keep and annotate (step 9)</th></tr></thead>
       <tbody>
-        <tr data-group="big"><th>Biology, Chemistry, Physics, Business Management, Global Politics, Psychology, interdisciplinary essays</th><td>25</td><td>12</td><td>Scholarly articles, books, reports and data.</td></tr>
-        <tr data-group="va"><th>Visual Arts</th><td>20</td><td>10</td><td>Includes the 3 or 4 artworks your essay analyses (your primary sources).</td></tr>
-        <tr data-group="lang"><th>Language A, Language B</th><td>15</td><td>8</td><td>Includes your primary text or texts: the novel, play, poems, films or songs you analyse.</td></tr>
-        <tr data-group="math"><th>Mathematics</th><td>10</td><td>6</td><td>Textbooks, papers and reliable mathematical references.</td></tr>
+        <tr data-group="big"><th>Biology, Chemistry, Physics, Business Management, Global Politics, Psychology, interdisciplinary essays</th><td>8</td><td>13</td><td>4</td><td>&ndash;</td><td><b>25</b></td><td><b>12</b></td></tr>
+        <tr data-group="va"><th>Visual Arts</th><td>8</td><td>7</td><td>3</td><td>4</td><td><b>22</b></td><td><b>10</b></td></tr>
+        <tr data-group="lang"><th>Language A, Language B</th><td>8</td><td>6</td><td>2</td><td>2</td><td><b>18</b></td><td><b>8</b></td></tr>
+        <tr data-group="math"><th>Mathematics</th><td>5</td><td>4</td><td>3</td><td>&ndash;</td><td><b>12</b></td><td><b>6</b></td></tr>
       </tbody></table></div>
     <p class="small muted targets-note" hidden>Your subject from step 1 is highlighted.</p>
     <p>Language A, Language B and Visual Arts students: annotate <b>secondary</b> sources: criticism, context, theory, interviews. Your primary texts or artworks are what you analyse in the essay itself.</p>
@@ -40,9 +43,9 @@
       <li><b>Relevance:</b> the source speaks directly to your broad question, not just your broad topic.</li>
       <li><b>Quality:</b> mostly scholarly sources: peer-reviewed articles, academic books, reputable data.</li>
       <li><b>Different perspectives:</b> sources that disagree, and sources from different places, time periods, schools of thought or methods.</li>
-      <li><b>Method:</b> at least a few sources that show a method you might use (from step 6).</li>
+      <li><b>Method:</b> at least one method source (from step 6) that shows how you might answer your question.</li>
     </ul>
-    <p>Write the annotation for each source you choose in SourceBook's <b>annotated bibliography</b>. Keep the rest of your sources. You may need them later.</p>
+    <p>Write the annotation for each source you choose in SourceBook's <b>annotated bibliography</b>.</p>
 
     <h2>What an annotation contains</h2>
     <p>Each entry starts with the full citation in your chosen style (APA or MLA). Then write a paragraph of about 100 to 150 words, in your own words, that covers:</p>
@@ -85,6 +88,8 @@
   if(!g) return;
   document.querySelectorAll('table.targets tr[data-group="'+g+'"]').forEach(function(r){ r.classList.add("mine"); });
   document.querySelectorAll(".targets-note").forEach(function(x){ x.hidden=false; });
+  var plan = {"big": {"background": 8, "current": 13, "methods": 4, "primary": 0, "collect": 25, "annotate": 12}, "va": {"background": 8, "current": 7, "methods": 3, "primary": 4, "collect": 22, "annotate": 10}, "lang": {"background": 8, "current": 6, "methods": 2, "primary": 2, "collect": 18, "annotate": 8}, "math": {"background": 5, "current": 4, "methods": 3, "primary": 0, "collect": 12, "annotate": 6}}[g];
+  document.querySelectorAll(".srcn[data-src]").forEach(function(x){ var v = plan[x.getAttribute("data-src")]; if(v) x.textContent = v; });
 })();
 EETools.define({
  "id": "step-9",
