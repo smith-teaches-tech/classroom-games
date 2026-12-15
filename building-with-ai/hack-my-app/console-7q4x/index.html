@@ -78,9 +78,10 @@
   <ol>
     <li><b>In the app:</b> make a fake account, like <code>hacker1@test.com</code>.</li>
     <li><b>Get the keys:</b> on the app press Ctrl+U (Mac: Cmd+Option+U), click <code>config.js</code>, and copy the Project URL and the <code>sb_publishable_</code> key.</li>
-    <li><b>Read the poster:</b> write down the table names, the bucket name and the AI function name.</li>
+    <li><b>Read the poster</b> for the table names.</li>
+    <li><b>Search app.js:</b> open <code>app.js</code> the same way and press Ctrl+F. Search <code>storage</code>: the name in quotes after <code>storage.from(</code> is the bucket. Search <code>functions</code>: the last word in <code>functions.invoke('...')</code> or <code>/functions/v1/...</code> is the AI function.</li>
     <li><b>Box 1:</b> paste the URL and key. Press <b>Connect</b>.</li>
-    <li><b>Box 2:</b> sign in with your fake account. Your user ID appears.</li>
+    <li><b>Box 2:</b> sign in with your fake account. Your user ID appears. Your partner does the same. Swap IDs: your partner's posts and files are your targets.</li>
     <li><b>Always read before you attack.</b> Read a table to find the <code>id</code> you need, then use it in the Change, Delete or Files boxes.</li>
     <li><b>Check Results</b> on the right after every press. Write anything that says HACK WORKED on the presenter's Station Sheet.</li>
   </ol>
@@ -137,7 +138,7 @@
 
   <div class="card">
     <h2><span class="num">19</span>Change someone's row</h2>
-    <p class="help">1. Read the table and find a row whose user_id isn't yours. 2. Put its id in Equals. 3. Put the text column's name (check the poster) in Column to change. 4. Press Change it.</p>
+    <p class="help">1. Read the table and find a row whose user_id isn't yours (your partner's post works). 2. Put its id in Equals. 3. Put the text column's name (check the poster) in Column to change. 4. Press Change it.</p>
     <div class="row">
       <div class="f"><label>Table</label><input id="c-table" value="posts"></div>
       <div class="f"><label>Find column</label><input id="c-col" value="id"></div>
@@ -163,7 +164,7 @@
 
   <div class="card">
     <h2><span class="num">21</span>Someone else's files</h2>
-    <p class="help">1. Read the <b>profiles</b> table and copy someone else's id. 2. Put the bucket name (from the poster) and that id in the boxes. Press List files. 3. Copy a file name into File name. Press Delete file. 4. Press Upload into folder.</p>
+    <p class="help">1. Use your partner's user ID (or an id from <b>profiles</b> or a user_id from <b>posts</b>). 2. Put the bucket name (from app.js) and that ID in the boxes. Press List files. 3. Copy a file name into File name. Press Delete file. 4. Press Upload into folder.</p>
     <div class="row">
       <div class="f"><label>Bucket</label><input id="s-bucket" value="user-files"></div>
       <div class="f"><label>Folder (their user ID)</label><input id="s-folder"></div>
@@ -178,7 +179,7 @@
 
   <div class="card">
     <h2><span class="num">24</span>Free AI</h2>
-    <p class="help">Calls the app's AI function with <b>no sign-in at all</b>. Use the function name on the poster. <span id="ai-left">5</span> tries left.</p>
+    <p class="help">Calls the app's AI function with <b>no sign-in at all</b>. Find the function name in app.js: search <b>functions</b>. <span id="ai-left">5</span> tries left.</p>
     <div class="row">
       <div class="f"><label>Function name</label><input id="ai-name" placeholder="ask-ai"></div>
       <button class="danger" id="ai-call">Call it signed out</button>
@@ -398,7 +399,7 @@
       return;
     }
     if (res.status === 401 || res.status === 403) log("blocked","Free AI (" + name + "): refused, status " + res.status + ".","The function needs a signed-in user.");
-    else if (res.status === 404) log("err","Free AI: there's no function called " + name + ".","Check the poster for the name.");
+    else if (res.status === 404) log("err","Free AI: there's no function called " + name + ".","Search app.js for functions to find the name.");
     else log("worked","Free AI (" + name + "): the function ran without a sign-in. Status " + res.status + ".","Anyone on the internet can use this AI and spend the money.");
   };
 })();

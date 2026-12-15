@@ -286,9 +286,10 @@
   <ol class="steps">
     <li>In the app, make a fake account. For example: <code>hacker1@test.com</code> and a password you'll remember.</li>
     <li>Do hack 16 to get the app's <b>Project URL</b> and <b>publishable key</b>.</li>
-    <li>Read the poster. Write down the <b>table names</b>, the <b>bucket name</b> and the <b>AI function name</b>.</li>
+    <li>Read the poster. Write down the <b>table names</b>.</li>
+    <li>Open <code>app.js</code> (same way as hack 16). Press <kbd>Ctrl</kbd><kbd>F</kbd> and search <code>storage</code>. The word in quotes after <code>storage.from(</code> is the <b>bucket name</b>. Then search <code>functions</code>. The last word in <code>functions.invoke('...')</code> or in a link ending <code>/functions/v1/...</code> is the <b>AI function name</b>.</li>
     <li>Open the Console. Paste the Project URL and the key. Press <b>Connect</b>.</li>
-    <li>Type your fake account's email and password. Press <b>Sign in</b>. Your user ID appears.</li>
+    <li>Type your fake account's email and password. Press <b>Sign in</b>. Your user ID appears. Your partner does the same on their laptop. Swap user IDs.</li>
   </ol>
   <p class="legend">Every result shows on the right: <span class="ok">BLOCKED</span> = safe · <span class="bad">HACK WORKED</span> = broke · <span class="inf">INFO</span> = compare with the poster · <span class="err">ERROR</span> = check your spelling.</p>
 </div>
@@ -331,7 +332,7 @@
   <h4>Change or delete someone's post <span class="crit">CRITICAL</span></h4>
   <div class="try"><b>Try:</b>
   <ol class="steps">
-    <li>Read the <code>posts</code> table (hack 17). Find a row whose <code>user_id</code> is not your user ID. Note its <code>id</code>.</li>
+    <li>Read the <code>posts</code> table (hack 17). Find a row whose <code>user_id</code> is not your user ID. Note its <code>id</code>. Can't find one? Ask your partner to post something in the app, then read again and use their post.</li>
     <li>In the <b>Change someone's row</b> box: Table = <code>posts</code>, Find column = <code>id</code>, Equals = that id. Column to change = the post's text column (check the poster). Press <b>Change it</b>.</li>
     <li>In the <b>Delete someone's row</b> box: Table = <code>posts</code>, Find column = <code>id</code>, Equals = the same id. Press <b>Delete it</b>.</li>
   </ol></div>
@@ -352,8 +353,8 @@
   <h4>Someone else's files</h4>
   <div class="try"><b>Try:</b>
   <ol class="steps">
-    <li>Read the <code>profiles</code> table. Copy the <code>id</code> of a user who isn't you.</li>
-    <li>In the <b>Someone else's files</b> box: Bucket = the bucket name on the poster, Folder = that user's id. Press <b>List files</b>.</li>
+    <li>Your partner uploads a file in the app. Use your partner's user ID. (You can also find other IDs in the <code>id</code> column of <code>profiles</code> or the <code>user_id</code> column of <code>posts</code>.)</li>
+    <li>In the <b>Someone else's files</b> box: Bucket = the bucket name from app.js, Folder = that user ID. Press <b>List files</b>.</li>
     <li>Copy one file name into File name. Press <b>Delete file</b>.</li>
     <li>Press <b>Upload into folder</b>.</li>
   </ol></div>
@@ -378,7 +379,7 @@
   <h4>Free AI <span class="crit">CRITICAL</span></h4>
   <div class="try"><b>Try:</b>
   <ol class="steps">
-    <li>In the <b>Free AI</b> box, type the AI function name from the poster.</li>
+    <li>In the <b>Free AI</b> box, type the AI function name you found in app.js.</li>
     <li>Press <b>Call it signed out</b>. You get 5 tries, because every call costs real money.</li>
   </ol></div>
   <p class="safe"><b>Safe if:</b> It says BLOCKED.</p></div>
