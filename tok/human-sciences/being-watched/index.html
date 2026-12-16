@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Being Watched — TOK Human Sciences L3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4; --paper-2:#ece4d3; --ink:#23201a; --ink-soft:#4a443a;
+    --rule:#c9bda3; --rule-soft:#dbd0ba;
+    --ox:#7a2e35; --hs:#2f6b5e; --gold:#b8862b; --shadow:rgba(40,33,22,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{background:var(--paper);
+    background-image:radial-gradient(circle at 18% 12%, rgba(255,255,255,.45), transparent 42%),radial-gradient(circle at 85% 78%, rgba(47,107,94,.06), transparent 55%);
+    color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.1vw,30px);line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+  .slide{position:absolute;inset:0;padding:9vh 6vw 9vh;display:none;flex-direction:column;overflow:auto;}
+  .slide.on{display:flex;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.22em;text-transform:uppercase;color:var(--hs);margin:0 0 .6em;}
+  h1{font-weight:700;font-size:2.6em;line-height:1.02;margin:0 0 .3em;}
+  h2{font-weight:700;font-size:1.75em;line-height:1.1;margin:0 0 .45em;}
+  p{margin:0 0 .6em;}
+  .soft{color:var(--ink-soft);}
+  .kq{border-left:4px solid var(--ox);padding:.3em 0 .3em .8em;font-style:italic;font-size:1.15em;margin:.4em 0 .8em;}
+  .tags{display:flex;gap:.5em;flex-wrap:wrap;margin:.4em 0;}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hs);color:var(--hs);border-radius:4px;padding:.3em .7em;}
+  .tag.fw{border-color:var(--ox);color:var(--ox);}
+  .mode{font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.16em;text-transform:uppercase;padding:.45em .9em;border-radius:20px;}
+  .mode.we{background:var(--ox);color:var(--paper);}
+  .mode.you{background:var(--hs);color:var(--paper);}
+  .ask{background:rgba(47,107,94,.07);border:1px solid var(--hs);border-radius:8px;padding:.6em .9em;margin:.4em 0;}
+  .ask b{color:var(--hs);}
+  .rules{font-size:1.05em;margin:.2em 0 .6em;padding-left:1.2em;}
+  .rules li{margin:0 0 .35em;}
+  .example{font-family:"JetBrains Mono",monospace;font-size:.7em;background:#fbf8f0;border:1px dashed var(--rule);border-radius:6px;padding:.6em .9em;display:inline-block;margin:.3em 0 .6em;}
+  .entry{display:grid;grid-template-columns:minmax(220px,26%) 1fr;gap:2vw;flex:1;min-height:0;}
+  textarea{width:100%;height:22vh;font-family:"JetBrains Mono",monospace;font-size:.7em;padding:.6em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);resize:vertical;}
+  .btn{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.08em;padding:.8em 1.2em;border-radius:6px;cursor:pointer;border:1px solid var(--ox);background:var(--ox);color:var(--paper);margin:.5em .4em 0 0;}
+  .btn.ghost{background:transparent;color:var(--ox);}
+  .btn.teal{background:var(--hs);border-color:var(--hs);}
+  .note{font-family:"JetBrains Mono",monospace;font-size:.45em;color:var(--ink-soft);margin-top:.6em;}
+  .stats{display:flex;gap:2.2vw;flex-wrap:wrap;margin:.2em 0 .4em;}
+  .stat{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .stat b{display:block;font-size:2.6em;letter-spacing:0;color:var(--ink);}
+  .stat.r b{color:var(--ox);} .stat.a b{color:var(--hs);} .stat.g b{color:var(--gold);}
+  svg.plot{width:100%;height:auto;max-height:44vh;}
+  .reveal{display:none;} .reveal.shown{display:block;}
+  .card{background:#fbf8f0;border:1px solid var(--rule);border-radius:8px;padding:.8em 1em;font-size:.8em;box-shadow:0 1px 2px var(--shadow);}
+  .card h3{font-family:"JetBrains Mono",monospace;font-size:.6em;letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:2vw;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;}
+  ol.qs{margin:.2em 0;padding-left:1.2em;} ol.qs li{margin:0 0 .45em;}
+  .src{font-family:"JetBrains Mono",monospace;font-size:.42em;color:var(--ink-soft);margin-top:auto;padding-top:1em;}
+  .cutbox{border:2px solid var(--ox);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .cutbox h3,.breakbox h3{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .breakbox{border:2px solid var(--hs);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .breakbox h3{color:var(--hs);}
+  .cutbox ul,.breakbox ul{margin:0;padding-left:1.1em;} .cutbox li,.breakbox li{margin:0 0 .3em;}
+  .tagq{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.08em;text-transform:uppercase;color:var(--ox);margin-right:.4em;}
+  .nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.4vh 2.4vw;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-soft);background:linear-gradient(transparent,var(--paper) 40%);z-index:6;}
+  .nav button{font-family:inherit;font-size:13px;background:none;border:1px solid var(--rule);border-radius:5px;padding:6px 12px;cursor:pointer;color:var(--ink);}
+  .dots{display:flex;gap:6px;} .dots span{width:9px;height:9px;border-radius:50%;background:var(--rule);cursor:pointer;} .dots span.on{background:var(--ox);}
+  #notes{position:fixed;right:1.5vw;bottom:7vh;width:min(520px,44vw);max-height:70vh;overflow:auto;background:#fffdf7;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:18px;line-height:1.35;box-shadow:0 6px 24px var(--shadow);display:none;z-index:10;}
+  #notes.on{display:block;}
+  #notes h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
+  .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:center;flex:1;}
+  .art svg{width:100%;height:auto;max-height:60vh;display:block;}
+  .sweet{transform-box:fill-box;transform-origin:center;animation:bob 4.5s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 8deg));}}
+  .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  circle.drop{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both;}
+  @keyframes drop{from{transform:translateY(-260px);opacity:0;}to{transform:none;opacity:1;}}
+  .kqbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:1.2vw;padding:1vh 2.4vw;background:rgba(244,239,228,.94);border-bottom:1px solid var(--rule);z-index:4;font-size:15px;}
+  .kqbar .kqt{font-style:italic;flex:1;color:var(--ink-soft);line-height:1.25;}
+  .kqbar .kqt b{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--ox);margin-right:.5em;}
+  .kqbar .cc{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-soft);opacity:.55;}
+  .kqbar .cc.on{opacity:1;border-color:var(--hs);color:var(--paper);background:var(--hs);}
+  .kqbar .cc.fw{border-style:dashed;}
+  .commit{background:#fbf8f0;border:2px solid var(--hs);border-radius:10px;padding:1em 1.2em;}
+  .commit .cq{font-size:1.15em;line-height:1.3;margin:0 0 .5em;}
+  .timerrow{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;}
+  .timer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:2.2em;color:var(--hs);min-width:3.2em;}
+  .timer.low{color:var(--ox);} .timer.done{color:var(--ox);animation:pulse .8s ease-in-out infinite;}
+  /* ladder */
+  .ladderwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;flex:1;}
+  .ladder{display:flex;flex-direction:column-reverse;gap:.35em;position:relative;padding:0 1.2em;border-left:10px solid var(--gold);border-right:10px solid var(--gold);border-radius:4px;}
+  .rung{display:flex;align-items:center;justify-content:space-between;gap:.6em;background:#fbf8f0;border:2px solid var(--rule);border-radius:8px;padding:.35em .8em;cursor:pointer;user-select:none;transition:all .25s;}
+  .rung:hover{border-color:var(--hs);}
+  .rung .rl{font-weight:700;font-size:1.05em;}
+  .rung .rv{font-family:"JetBrains Mono",monospace;font-size:.7em;color:var(--hs);min-width:2.5em;text-align:right;}
+  .rung .rbar{height:.5em;background:var(--hs);border-radius:3px;transition:width .3s;}
+  .rung.top{border-color:var(--ox);}
+  .rung.top .rl{color:var(--ox);}
+  /* societies */
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:.45em 1em;align-items:center;margin:.4em 0 .6em;font-size:.82em;}
+  .bars .lab{white-space:nowrap;} .bars .lab small{font-family:"JetBrains Mono",monospace;font-size:.6em;color:var(--ink-soft);margin-left:.4em;}
+  .track{position:relative;height:1.15em;background:rgba(201,189,163,.35);border-radius:3px;}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--hs);width:0;transition:width .9s cubic-bezier(.3,1.2,.5,1);}
+  .fill.us{background:var(--ox);}
+  .half{position:absolute;left:50%;top:-.3em;bottom:-.3em;border-left:2px dashed var(--gold);}
+  .val{font-family:"JetBrains Mono",monospace;font-size:.8em;min-width:3.2em;}
+  .hidden-row .val{color:transparent;}
+  /* lines illusion */
+  .ml svg{width:100%;max-height:40vh;}
+  .guide{opacity:0;transition:opacity .6s;} .guide.shown{opacity:1;}
+  .coin{display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.1em;color:var(--gold);margin-left:.4em;}
+  .coin.spin{animation:spin .9s ease-out;}
+  @keyframes spin{from{transform:rotateY(0);}to{transform:rotateY(1440deg);}}
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin:.4em 0;}
+  .four .card{font-size:.72em;}
+  .four .card b.big{display:block;font-family:"JetBrains Mono",monospace;font-size:1.05em;color:var(--ox);margin-bottom:.3em;}
+</style>
+</head>
+<body>
+<style>
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;margin:.4em 0;}
+  .rt{font-family:"JetBrains Mono",monospace;font-size:.55em;border-collapse:collapse;width:100%;margin:.3em 0;}
+  .rt th,.rt td{border:1px solid var(--rule);padding:.45em .6em;text-align:left;}
+  .rt th{background:#fbf8f0;color:var(--ox);letter-spacing:.08em;text-transform:uppercase;font-size:.85em;}
+  .rt tr.on td{background:rgba(47,107,94,.12);font-weight:700;}
+  .bigtimer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:5em;color:var(--hs);line-height:1;}
+  .bigtimer.low{color:var(--ox);} .bigtimer.done{color:var(--ox);animation:pulse .8s ease-in-out infinite;}
+  .who{font-size:1.4em;font-weight:700;}
+  .cond{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.14em;text-transform:uppercase;padding:.35em .8em;border-radius:20px;color:var(--paper);}
+  .cond.w{background:var(--ox);} .cond.a{background:var(--hs);}
+  .dataentry{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;}
+  .dataentry textarea{height:12vh;font-size:.6em;}
+  .dataentry label{font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.3em;}
+  .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.1);}}
+</style>
+<!-- 1 -->
+<section class="slide" data-c="knower" data-mode="we" data-notes="BEFORE CLASS: print the task sheets (Set 1 and Set 2: each has the 'e' paragraph on the front and anagrams on the back, face down) and the record slip. Pairs sit side by side. Don't mention any theory or prediction today: we run this cold. SAY: 'Last lesson we asked WHO gets studied. Today you are researchers and subjects at the same time. Follow the steps exactly.'">
+  <p class="kicker">TOK · Human Sciences · Lesson 3</p>
+  <div class="hero"><div>
+  <h1>Being Watched</h1>
+  <p class="kq">When people know they are being watched, what can observation still show?</p>
+  <div class="tags"><span class="tag">evidence</span><span class="tag">objectivity</span><span class="tag">certainty</span><span class="tag">knower</span><span class="tag fw">methods and tools</span><span class="tag fw">scope</span><span class="tag fw">ethics</span></div>
+  </div><div class="art"><svg viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
+    <g class="pulse"><ellipse cx="220" cy="150" rx="170" ry="95" fill="#fbf8f0" stroke="#23201a" stroke-width="6"/></g>
+    <g class="eye"><circle cx="220" cy="150" r="62" fill="#2f6b5e"/><circle cx="220" cy="150" r="28" fill="#23201a"/><circle cx="236" cy="134" r="10" fill="#fbf8f0"/></g>
+    <g fill="#c9bda3"><rect x="70" y="290" width="300" height="12" rx="6"/></g>
+    <g fill="#7a2e35"><circle cx="150" cy="275" r="14"/><circle cx="220" cy="275" r="14"/><circle cx="290" cy="275" r="14"/></g>
+  </svg></div></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-c="knower evidence" data-mode="we" data-notes="Read the research question and the two tasks. Don't say what you expect. If anyone asks 'what's supposed to happen?', say: 'That's what we're finding out.' Check: everyone has Set 1 and Set 2 face down, and a record slip.">
+  <p class="kicker">The experiment · read before we start</p>
+  <h2>Research question: does being watched change how well people do?</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>Task 1 · The "e" hunt · 60 seconds</h3>Cross out every letter <b>e</b> in the paragraph. Work from the start. Score = how many you crossed out.</div>
+    <div class="card"><h3>Task 2 · Anagrams · 60 seconds</h3>Unscramble the letters into a word (e.g. <b>TACS</b> → CATS). Any real word that uses all the letters counts. Score = how many you solved.</div>
+  </div>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:.6em">
+    <div class="card"><h3><span class="cond w">Watched</span></h3>Your partner stands at your shoulder with the slip and a pen, watches every move, and <b>counts your score out loud</b> at the end.</div>
+    <div class="card"><h3><span class="cond a">Alone</span></h3>Your partner turns their chair to <b>face the wall</b>. Nobody looks. You count your own score and write it down.</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-c="knower evidence" data-mode="we" data-notes="Decide who is A and who is B in each pair (A = the person nearer the window, say). Walk through the four rounds. Point out: everyone does each task twice, once watched and once alone, with different sets so nobody repeats items. Don't explain WHY half go watched-first yet; that comes in the analysis.">
+  <p class="kicker">The steps · pairs · A and B</p>
+  <h2>Four rounds</h2>
+  <table class="rt">
+    <tr><th>Round</th><th>Who works</th><th>Condition</th><th>Which set</th><th>The other person</th></tr>
+    <tr><td>1</td><td>A</td><td><span class="cond w">Watched</span></td><td>Set 1</td><td>B watches, counts out loud, writes A's scores</td></tr>
+    <tr><td>2</td><td>B</td><td><span class="cond a">Alone</span></td><td>Set 1</td><td>A faces the wall</td></tr>
+    <tr><td>3</td><td>A</td><td><span class="cond a">Alone</span></td><td>Set 2</td><td>B faces the wall</td></tr>
+    <tr><td>4</td><td>B</td><td><span class="cond w">Watched</span></td><td>Set 2</td><td>A watches, counts out loud, writes B's scores</td></tr>
+  </table>
+  <div class="example">YOUR SLIP · "e" hunt WATCHED: ___ · "e" hunt ALONE: ___ · Anagrams WATCHED: ___ · Anagrams ALONE: ___</div>
+  <p class="soft" style="font-size:.7em">Each round = the "e" hunt (60 s), then anagrams (60 s). Everyone has their own copy of Set 1 and Set 2, face down until their round.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-c="evidence" data-mode="you" data-notes="Run each step: press Start, at zero say 'Pens down', give 15 seconds to count and record, then press Next step. 8 steps, about 10-12 minutes with changeovers. Keep it brisk and serious. Watchers should really watch: lean in, pen ready.">
+  <p class="kicker">Run the experiment</p>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:center">
+    <div>
+      <p class="mono" style="font-size:.55em;letter-spacing:.14em" id="rStep">STEP 1 OF 8</p>
+      <div class="who" id="rWho">Round 1 · A works</div>
+      <p style="margin:.3em 0" id="rCond"></p>
+      <p style="font-size:1.1em" id="rTask"></p>
+      <div class="bigtimer" id="bigT">1:00</div>
+      <button class="btn teal" id="bigBtn" onclick="bigStart()">Start</button><button class="btn ghost" onclick="bigReset()">Reset</button><button class="btn" onclick="rNext()">Next step</button><button class="btn ghost" onclick="rPrev()">Back</button>
+    </div>
+    <table class="rt" id="rTable"></table>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-c="evidence" data-mode="you" data-notes="PAIRS, 5 minutes, before any class results. They analyse their OWN two slips. Circulate. Q4 is the important one: LISTEN FOR: different set, practice (second time is easier), who did the scoring (partner vs self), nerves, being tired, the partner's face. SAY: 'So being watched wasn't the only thing that changed. Which of those did our design deal with?' (Practice: half went watched-first, half alone-first, so it should cancel out across the class. Researchers call this counterbalancing. Who scored: NOT dealt with.)">
+  <p class="kicker">Analyse · pairs · your own slips</p>
+  <h2>What changed?</h2>
+  <ol class="qs">
+    <li>Your two <b>"e" hunt</b> scores: watched vs alone. Which was higher, and by how much?</li>
+    <li>Your two <b>anagram</b> scores: watched vs alone. Which was higher, and by how much?</li>
+    <li>Did being watched change both tasks <b>the same way</b>?</li>
+    <li>Between your two tries, what <b>else</b> changed besides being watched? List everything you can think of.</li>
+  </ol>
+  <div class="ask" style="font-size:.85em"><b>Variables:</b> the thing we changed on purpose (watched or alone) · the task (easy or hard) · everything else that changed by accident.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-c="evidence certainty" data-mode="we" data-notes="Collect the four numbers from each student (call them out, or type from the slips): one line per student, in the order e-watched, e-alone, anagram-watched, anagram-alone. Press Show. The dots show each person's difference: right of zero = did better watched, left = did worse. ASK: (1) 'On average, did watching help or hurt the e hunt? The anagrams?' (2) 'Look at the dots, not the average. Did everyone go the same way?' (3) 'The difference is small. Is it real, or could it be luck in a class this size? What would make you more sure?'">
+  <p class="kicker">Class results</p>
+  <div class="entry" style="grid-template-columns:minmax(220px,24%) 1fr">
+    <div>
+      <textarea id="data" placeholder="One line per student:&#10;e-watched e-alone ana-watched ana-alone&#10;&#10;41 38 5 7&#10;35 36 4 4&#10;..."></textarea>
+      <button class="btn" onclick="showData()">Show</button><button class="btn ghost" onclick="clearData()">Clear</button>
+      <div class="note" id="dataNote"></div>
+    </div>
+    <div id="dataOut"></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-c="evidence certainty knower" data-mode="you" data-notes="3 minutes, silent, notebooks. Then take two or three claims. Don't correct them yet: the next slide does the work.">
+  <p class="kicker">Commit · alone · notebooks</p>
+  <h2>Make a claim</h2>
+  <div class="commit">
+    <div class="cq">Using our class results: what does being watched do to how well people perform? Write your claim. How <b>sure</b> are you (%), and why that number?</div>
+    <div class="timerrow"><div class="timer" data-secs="180">3:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,30)">+30 s</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-c="evidence objectivity knower" data-mode="we" data-notes="This is the heart of the lesson. Click through slowly. Q1: LISTEN FOR: we know how people do WHEN WATCHED, and how they do when they KNOW they're alone and are scoring themselves. Q2: self-scoring is also a kind of watching (by yourself, knowing a teacher will see it). Nobody saw the 'alone' round. Q3: we can't ever see the truly unwatched version directly, because the moment we measure it, someone (or something) is watching. THEN the cut, Michael's line: 'Our data DOES tell us something. It tells us how people behave when they're watched. That may not be the question we asked.'">
+  <p class="kicker">What did we actually find out?</p>
+  <h2>Our question vs our data</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h3>The question we asked</h3>Does being watched change how well people do?<br><br>Behind it: how do people perform <b>normally</b>, when nobody is checking?</div>
+    <div class="card reveal" id="q8b"><h3>What our data can answer</h3>How people perform <b>when watched by a partner</b>, and how they perform <b>when they know they're alone and score themselves</b>.</div>
+  </div>
+  <button class="btn ghost" onclick="document.getElementById('q8b').classList.add('shown');document.getElementById('q8c').classList.add('shown')">Show</button>
+  <div class="reveal" id="q8c">
+  <ol class="qs" style="font-size:.85em;margin-top:.5em">
+    <li><span class="tagq">Methods and tools</span>Nobody saw the "alone" round. Who checked those scores? Is scoring yourself a kind of being watched?</li>
+    <li><span class="tagq">Methods and tools</span>Could any knower ever see how you'd perform with <b>nobody</b> watching, not even you? How?</li>
+    <li><span class="tagq">Scope</span>So what does our data tell us about? Rewrite your claim so it says only that.</li>
+  </ol>
+  <div class="ask" style="font-size:.85em"><b>Cut:</b> the observation <b>does</b> tell us something: how people behave when they are watched. That may not answer the question we asked.</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-c="evidence certainty" data-mode="we" data-notes="Now the theory and the real study. Step 1: Zajonc's prediction (1965): being watched pumps you up, which helps on easy, well-practised tasks and hurts on hard, new ones. ASK: 'Did our data fit that?' (Accept either; it's one class.) Step 2: the cockroaches. Step 3: the 2020 replication. ASK the three questions. LISTEN FOR on Q2: a failed replication with a different species doesn't prove the original false; but it shouldn't stay in textbooks as settled. Q3: can a roach 'know' it's watched? The word 'audience' is doing a lot of work.">
+  <p class="kicker">Real study · psychology</p>
+  <h2>The cockroach audience</h2>
+  <div class="three">
+    <div class="card"><h3>The theory · 1965</h3>Robert Zajonc: being watched raises your arousal. That <b>helps</b> on easy, well-practised tasks and <b>hurts</b> on hard, new ones.<br><br><i>Does our class data fit?</i></div>
+    <div class="card reveal" id="rs2"><h3>The test · 1969</h3>Zajonc's team timed cockroaches escaping a light, alone or in front of an "audience" of roaches behind a clear wall. Straight track (easy): <b>faster</b> with an audience. Maze (hard): <b>slower</b>. It became a textbook finding, for humans too.</div>
+    <div class="card reveal" id="rs3"><h3>The replication · 2020</h3>A team rebuilt the equipment and tested <b>120</b> roaches. The audience made them <b>slower on both</b> tasks. They had to use a different species, which they called "a major weakness" of their study.</div>
+  </div>
+  <button class="btn ghost" onclick="stepRS()">Next</button>
+  <ol class="qs reveal" id="rs4" style="font-size:.8em;margin-top:.5em">
+    <li><span class="tagq">Scope</span>A study of cockroaches became a claim about people. How far should it reach?</li>
+    <li><span class="tagq">Methods and tools</span>The 2020 study didn't get the same result. Does that make the 1969 finding false?</li>
+    <li><span class="tagq">Methods and tools</span>Does a cockroach know it's being watched? What does "audience" stand for here?</li>
+  </ol>
+  <p class="src">Zajonc (1965), Science 149; Zajonc, Heingartner &amp; Herman (1969), J. Personality and Social Psychology 13; Halfmann et al. (2020), Psychological Science 31.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-c="evidence objectivity certainty" data-mode="you" data-notes="GROUPS OF 3-4, 12 minutes, one card each (double up). One person reports in 60 seconds: claim, counterclaim, cut. LISTEN FOR: A: both numbers are real; they answer different questions ('can they?' vs 'do they?'), the same cut as our own data. B: the famous version is fiction, but 'not established' is not 'no effect'. C: one class is small; many small studies add up, but only if they're done the same way. Cut C if behind.">
+  <p class="kicker">Real cases · groups · claim, counterclaim, cut</p>
+  <div class="three" style="font-size:.88em">
+    <div class="card"><h3>A · Hand washing (hospital, 2014)</h3>Hospitals check hand washing by sending auditors to watch staff. A Toronto study fitted soap dispensers that counted every use. In hallways: <b>3.75</b> washes an hour when an auditor was in view, <b>1.48</b> when out of view. About <b>three times</b> higher when watched.<br><b>Counterclaim:</b> the audit still shows something real: what staff can do and know they should do.</div>
+    <div class="card"><h3>B · The factory lights (1920s)</h3>The textbook story: at the Hawthorne factory, workers worked harder whenever the lights changed, even when it got darker, because they knew they were being studied. In 2011 two economists found the original data, which "were never formally analyzed and were thought to have been destroyed." The famous pattern "proves to be entirely fictional."<br><b>Counterclaim:</b> they still found "hints of more subtle manifestations" of the effect.</div>
+    <div class="card"><h3>C · Our own data</h3>One class, about 24 people, one try at each task in each condition. Some went up when watched, some went down.<br><b>Counterclaim:</b> big studies are just lots of small ones added together, so our result still counts as evidence.<br><br><i>Evidence of what? How much?</i></div>
+  </div>
+  <ol class="qs" style="font-size:.75em;margin-top:.6em">
+    <li><span class="tagq">Methods and tools</span>Who was watched, and did they know?</li>
+    <li><span class="tagq">Scope</span>What claim did knowers make, and how far did it reach?</li>
+    <li><span class="tagq">Methods and tools</span>Does the counterclaim <b>kill</b> the claim, or <b>cut it down to size</b>?</li>
+    <li><span class="tagq">Perspectives</span>Which cut from today's box is this? Report in 60 seconds.</li>
+  </ol>
+  <p class="src">A: Srigley et al. (2014), BMJ Quality &amp; Safety. B: Levitt &amp; List (2011), American Economic Journal: Applied Economics 3(1).</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-c="evidence objectivity knower" data-mode="you" data-notes="3 minutes. LISTEN FOR the cynical ditch: 'so observation is useless'. PUSH: 'The hand washing audit is useless? It shows staff can do it.' Observation shows behaviour-while-watched; knowers get closer to unwatched behaviour with sensors, records, or hidden watching, and each has a cost.">
+  <p class="kicker">Commit again · notebooks</p>
+  <h2>So what can observation still show?</h2>
+  <div class="commit">
+    <div class="cq">Write <b>one thing</b> observation can show when people know they're watched, and <b>one thing</b> it can't. Use one case from today.</div>
+    <div class="timerrow"><div class="timer" data-secs="180">3:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-c="knower" data-mode="we" data-notes="2-3 minutes. Don't answer it. 'That's next lesson: you'll be the ethics board.' If students say 'just don't tell them', ask: 'Would YOU want to be watched without knowing? Does it matter if it's harmless?'">
+  <p class="kicker">Bridge to Lesson 4 · ethics</p>
+  <h2>The fix</h2>
+  <p>The hospital used hidden counters. The economists used old records. The cleanest way to see how people behave unwatched is to <b>watch them without telling them</b>.</p>
+  <div class="ask"><b>Ask:</b> Should a researcher do that? What would knowers gain? What would they lose? Who gets to decide?</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-c="knower evidence objectivity certainty" data-mode="you" data-notes="10-12 minutes, notebooks. Students pick ONE question. Point out the cuts box.">
+  <p class="kicker">Write · notebooks · one paragraph</p>
+  <h2 style="margin-bottom:.2em">Your turn</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr;font-size:.84em">
+    <div style="font-size:.78em">
+      <p><b>Choose ONE question:</b></p>
+      <ol class="qs">
+        <li><i>Methods and tools:</i> Our class did each task watched and alone. What can our results show, and what can't they?</li>
+        <li><i>Methods and tools:</i> The 2020 cockroach study didn't get the 1969 result. Does that make the 1969 finding false?</li>
+        <li><i>Scope:</i> A finding about cockroaches became a claim about people. How far should a finding about one kind of creature reach?</li>
+        <li><i>Methods and tools:</i> Hand washing tripled when an auditor was in view. Which number is the "real" rate, and how could a knower tell?</li>
+        <li><i>Ethics:</i> The best way to see unwatched behaviour is to watch people without telling them. What would knowers gain, and what would they lose?</li>
+      </ol>
+      <p><b>Your paragraph must:</b> use one case from today · name the framework part · use three terms by name (knower, evidence, objectivity, certainty) · <b>make</b> a claim about knowledge, <b>back</b> it, <b>break</b> it, <b>cut</b> it.</p>
+    </div>
+    <div>
+      <div class="cutbox"><h3>Cuts to watch for</h3><ul>
+        <li><b>Our question vs our data:</b> observation shows how people act when watched, which may not answer the question asked.</li>
+        <li><b>Watched vs unwatched:</b> no knower can directly see how people act when nobody is watching.</li>
+        <li><b>Changed vs improved:</b> being watched changes behaviour, not always in the same direction.</li>
+        <li><b>Signal vs noise:</b> a small difference in a small sample may be luck.</li>
+        <li><b>Not replicated vs disproved.</b></li>
+        <li><b>Hidden vs honest:</b> hidden watching gets better evidence and costs consent.</li>
+      </ul></div>
+      <div class="breakbox" style="margin-top:.6em"><h3>Break questions</h3><ul>
+        <li>Who was studied?</li><li>Did they know, or could they learn?</li><li>What does the number stand for?</li><li>Who decided it was allowed?</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-c="knower evidence objectivity certainty" data-mode="we" data-notes="One-minute written answer to the KQ, then two read aloud. Show the claim and leave it up.">
+  <p class="kicker">Back to the question</p>
+  <p class="kq">When people know they are being watched, what can observation still show?</p>
+  <div class="commit" style="margin:.4em 0 .8em"><div class="cq" style="font-size:1em">Final commit: answer the question in one sentence, using one case from today.</div><div class="timerrow"><div class="timer" data-secs="60">1:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div></div>
+  <h2 class="reveal" id="closing">Observation always shows something: how people act when they're watched. Whether that answers our question depends on the question.</h2>
+  <button class="btn" onclick="document.getElementById('closing').classList.add('shown')">Show the claim</button>
+</section>
+
+<div class="kqbar"><div class="kqt"><b>KQ</b>When people know they are being watched, what can observation still show?</div>
+<span class="cc" data-k="knower">knower</span><span class="cc" data-k="evidence">evidence</span><span class="cc" data-k="objectivity">objectivity</span><span class="cc" data-k="certainty">certainty</span><span class="cc fw">methods &amp; tools · scope · ethics</span><span class="mode" id="modeBadge"></span></div>
+<div id="notes"><h4>Teacher notes · press N to hide</h4><div id="notesBody"></div></div>
+<div class="nav">
+  <button onclick="go(cur-1)">← Back</button>
+  <div class="dots" id="dots"></div>
+  <span><span id="count"></span> · <button onclick="toggleNotes()">Notes (N)</button></span>
+  <button onclick="go(cur+1)">Next →</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const KEY='tok-hs-watched-v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.data=state.data||''; state.slide=state.slide||0; state.r=state.r||0;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+slides.forEach((s,i)=>{const d=document.createElement('span');d.onclick=()=>go(i);document.getElementById('dots').appendChild(d);});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('notesBody').innerHTML='<p>'+(slides[cur].dataset.notes||'')+'</p>';
+  state.slide=cur; save();
+  const on=(slides[cur].dataset.c||'').split(' ');document.querySelectorAll('.kqbar .cc[data-k]').forEach(e=>e.classList.toggle('on',on.includes(e.dataset.k)));
+  const mb=document.getElementById('modeBadge');const m=slides[cur].dataset.mode;mb.className='mode '+m;mb.textContent=m==='we'?'Together':'Your turn';
+}
+function toggleNotes(){document.getElementById('notes').classList.toggle('on');}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+  if(e.key==='n'||e.key==='N')toggleNotes();
+});
+
+// round runner
+const ROUNDS=[['A','w','Set 1'],['B','a','Set 1'],['A','a','Set 2'],['B','w','Set 2']];
+const OTHER={w:'watches at their shoulder and counts out loud',a:'faces the wall'};
+function rRender(){
+  const ri=Math.floor(state.r/2),task=state.r%2;const [p,c,set]=ROUNDS[ri];const q=p==='A'?'B':'A';
+  document.getElementById('rStep').textContent='STEP '+(state.r+1)+' OF 8';
+  document.getElementById('rWho').textContent='Round '+(ri+1)+' · '+p+' works · '+set;
+  document.getElementById('rCond').innerHTML=`<span class="cond ${c}">${c==='w'?'Watched':'Alone'}</span> <span class="soft" style="font-size:.75em">${q} ${OTHER[c]}</span>`;
+  document.getElementById('rTask').innerHTML=task===0?'<b>"e" hunt</b>: cross out every e':'<b>Anagrams</b>: unscramble the words';
+  document.getElementById('rTable').innerHTML='<tr><th>Round</th><th>Works</th><th>Condition</th><th>Set</th></tr>'+ROUNDS.map((r,i)=>`<tr class="${i===ri?'on':''}"><td>${i+1}</td><td>${r[0]}</td><td><span class="cond ${r[1]}">${r[1]==='w'?'Watched':'Alone'}</span></td><td>${r[2]}</td></tr>`).join('');
+  bigReset();
+}
+let big={left:60,id:null};
+function bigShow(){const el=document.getElementById('bigT');el.textContent=Math.floor(big.left/60)+':'+String(big.left%60).padStart(2,'0');el.classList.toggle('low',big.left<=10&&big.left>0);el.classList.toggle('done',big.left<=0);}
+function bigStart(){const b=document.getElementById('bigBtn');if(big.id){clearInterval(big.id);big.id=null;b.textContent='Start';return;}b.textContent='Pause';big.id=setInterval(()=>{big.left--;bigShow();if(big.left<=0){clearInterval(big.id);big.id=null;b.textContent='Start';}},1000);}
+function bigReset(){if(big.id)clearInterval(big.id);big={left:60,id:null};document.getElementById('bigBtn').textContent='Start';bigShow();}
+function rNext(){if(state.r<7){state.r++;save();rRender();}}
+function rPrev(){if(state.r>0){state.r--;save();rRender();}}
+rRender();
+
+// data
+function parseData(t){
+  const rows=[];let bad=0;
+  t.split(/\n/).forEach(l=>{const n=(l.match(/\d+(\.\d+)?/g)||[]).map(Number);if(!n.length)return;if(n.length===4)rows.push(n);else bad++;});
+  return {rows,bad};
+}
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const fmt=x=>(Math.round(x*10)/10).toString();
+function strip(diffs,label,col){
+  const W=900,H=150,L=40,R=40,mid=W/2;const m=Math.max(3,...diffs.map(d=>Math.abs(d)));const x=v=>mid+(W/2-L)*v/m;
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" style="max-height:22vh">`;
+  s+=`<line x1="${L}" y1="110" x2="${W-R}" y2="110" stroke="#c9bda3" stroke-width="2"/><line x1="${mid}" y1="20" x2="${mid}" y2="125" stroke="#23201a" stroke-width="2"/>`;
+  s+=`<text x="${L}" y="140" font-family="JetBrains Mono" font-size="15" fill="#4a443a">← worse when watched</text><text x="${W-R}" y="140" text-anchor="end" font-family="JetBrains Mono" font-size="15" fill="#4a443a">better when watched →</text><text x="${mid}" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="15" fill="#23201a">0</text>`;
+  const st={};diffs.forEach((d,i)=>{st[d]=(st[d]||0)+1;s+=`<circle class="drop" style="animation-delay:${(i*0.04).toFixed(2)}s" cx="${x(d)}" cy="${100-(st[d]-1)*16}" r="7" fill="${col}" fill-opacity=".85"/>`;});
+  const a=avg(diffs);s+=`<line x1="${x(a)}" y1="14" x2="${x(a)}" y2="110" stroke="#b8862b" stroke-width="3" stroke-dasharray="6 5"/><text x="${x(a)}" y="12" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="#b8862b">avg ${a>0?'+':''}${fmt(a)}</text>`;
+  return `<p class="mono" style="font-size:.5em;letter-spacing:.12em;margin:.2em 0 0">${label}</p>`+s+'</svg>';
+}
+function renderData(){
+  const {rows,bad}=parseData(state.data);const out=document.getElementById('dataOut');
+  document.getElementById('dataNote').textContent=rows.length?rows.length+' students read'+(bad?` · ${bad} lines skipped (need 4 numbers)`:''):'';
+  if(!rows.length){out.innerHTML='';return;}
+  const col=i=>rows.map(r=>r[i]);
+  const eW=avg(col(0)),eA=avg(col(1)),hW=avg(col(2)),hA=avg(col(3));
+  const eD=rows.map(r=>r[0]-r[1]),hD=rows.map(r=>r[2]-r[3]);
+  const cnt=d=>[d.filter(x=>x>0).length,d.filter(x=>x===0).length,d.filter(x=>x<0).length];
+  const ce=cnt(eD),ch=cnt(hD);
+  out.innerHTML=`<table class="rt"><tr><th></th><th>Watched (avg)</th><th>Alone (avg)</th><th>Better watched</th><th>Same</th><th>Worse watched</th></tr>
+  <tr><td>"e" hunt</td><td>${fmt(eW)}</td><td>${fmt(eA)}</td><td>${ce[0]}</td><td>${ce[1]}</td><td>${ce[2]}</td></tr>
+  <tr><td>Anagrams</td><td>${fmt(hW)}</td><td>${fmt(hA)}</td><td>${ch[0]}</td><td>${ch[1]}</td><td>${ch[2]}</td></tr></table>`+
+  strip(eD,'"e" hunt · each dot = one student (watched minus alone)','#2f6b5e')+strip(hD,'Anagrams · each dot = one student (watched minus alone)','#7a2e35');
+}
+function showData(){state.data=document.getElementById('data').value;save();renderData();}
+function clearData(){state.data='';document.getElementById('data').value='';save();renderData();}
+let rsI=1;function stepRS(){rsI++;const el=document.getElementById('rs'+rsI);if(el)el.classList.add('shown');}
+
+// timers
+const T=new Map();
+function tEl(btn){return btn.closest('.timerrow').querySelector('.timer');}
+function tShow(el,left){el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');el.classList.toggle('low',left<=30&&left>0);el.classList.toggle('done',left<=0);}
+function timerStart(btn){const el=tEl(btn);let st=T.get(el)||{left:+el.dataset.secs};if(st.id){clearInterval(st.id);st.id=null;btn.textContent='Start';T.set(el,st);return;}
+  btn.textContent='Pause';st.id=setInterval(()=>{st.left--;tShow(el,st.left);if(st.left<=0){clearInterval(st.id);st.id=null;btn.textContent='Start';}},1000);T.set(el,st);}
+function timerAdd(btn,n){const el=tEl(btn);const st=T.get(el)||{left:+el.dataset.secs};st.left=Math.max(0,st.left)+n;tShow(el,st.left);T.set(el,st);}
+function timerReset(btn){const el=tEl(btn);const st=T.get(el);if(st&&st.id)clearInterval(st.id);T.set(el,{left:+el.dataset.secs});tShow(el,+el.dataset.secs);const sb=btn.parentNode.querySelector('.btn.teal');if(sb)sb.textContent='Start';}
+document.getElementById('data').value=state.data; renderData();
+go(Math.min(state.slide,slides.length-1));
+</script>
+</body>
+</html>
