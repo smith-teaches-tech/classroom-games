@@ -113,6 +113,7 @@ button{font-family:inherit;cursor:pointer}
 .next.show{display:inline-block}
 .rules{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;font-size:.8rem;color:var(--dim)}
 .rules span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.2rem .5rem}
+.rules span{display:none}.rules.open span{display:inline}.rules.open button{display:none}
 .rules code{font-family:'Space Grotesk';color:var(--turn);font-weight:700}
 .prog{display:flex;gap:.3rem}
 .prog i{width:.9rem;height:.4rem;border-radius:3px;background:var(--line)}
@@ -170,13 +171,12 @@ button{font-family:inherit;cursor:pointer}
 <div class="wrap" id="menu">
   <div class="hero">
     <h1>Chain <span class="c">Reaction</span></h1>
-    <p>Every claim needs a line of reasoning that goes <b style="color:var(--down)">down</b>, not sideways. Pick the sentence that pushes the idea deeper, then join it with the right punctuation and transition. Go sideways and the chain <b style="color:var(--side)">snaps</b>.</p>
+    <p>Every claim needs a line of reasoning that goes <b style="color:var(--down)">down</b>, not sideways. Pick the sentence that pushes the idea deeper, then join it with the right punctuation and transition. Go sideways, or turn to the other side before the commentary is finished, and the chain <b style="color:var(--side)">snaps</b>.</p>
     <div class="legend">
       <span class="tag t-down">↓ Down: therefore · as a result · so</span>
       <span class="tag t-exp">→ Explain: colon · dash · in other words</span>
-      <span class="tag t-conc">↺ Concede: admittedly · granted</span>
-      <span class="tag t-turn">↻ Turn: however · still · yet</span>
       <span class="tag t-side">⇢ Sideways: moreover · also</span>
+      <span class="tag t-conc">↺ Pivot too soon: conceding before the line is done</span>
     </div>
   </div>
   <div class="modes">
@@ -210,7 +210,7 @@ button{font-family:inherit;cursor:pointer}
     <ol>
       <li><b>Split the room</b> into 2–4 teams and pick the number below. Turns rotate automatically: one team per link.</li>
       <li><b>Read the chain aloud.</b> The team on the clock gets <b>30 seconds</b> to talk it over, then shouts its pick. You click it (or press 1–4).</li>
-      <li><b>Each link has two steps</b>, worth 1 point each: pick the sentence that goes deeper, then pick the correctly punctuated joint. A full link = 2 points. Going sideways or repeating = 0 and the chain snaps.</li>
+      <li><b>Each link has two steps</b>, worth 1 point each: pick the sentence that goes deeper, then pick the correctly punctuated joint. A full link = 2 points. Going sideways, pivoting to a concession too soon, leaping to an unearned conclusion, or repeating = 0 and the chain snaps. The wrong options are all on topic, so teams have to argue it out.</li>
       <li><b>Wrong answer? Steal!</b> The next team gets one shot at the remaining options for 1 point. The scoreboard at the top keeps track automatically.</li>
       <li><b>Timing:</b> warm-up 90 seconds, then 3 claims is about 15 minutes, 4 is about 20.</li>
       <li><b>After each claim</b>, read the finished paragraph together and hit the "Talk about it" question. Start with the 90-second warm-up as a whole class.</li>
@@ -291,109 +291,165 @@ button{font-family:inherit;cursor:pointer}
 const CLAIMS = [
  {name:"Cereal Is Soup", claim:"Cereal is a soup.", links:[
   {rel:"exp", s:"It has solid ingredients floating in a liquid, it is served in a bowl, and it is eaten with a spoon.",
-   side:"Cereal comes in hundreds of brightly colored shapes.", rest:"Cereal really is a kind of soup."},
-  {rel:"conc", s:"Some purists insist that a true soup must be served hot.",
-   side:"Many people eat cereal for dinner when they are too tired to cook.", rest:"The bowl, the spoon, and the liquid all say soup."},
-  {rel:"turn", s:"Gazpacho is served ice-cold, and nobody calls it a salad.",
-   side:"Milk is an excellent source of calcium.", rest:"Most soups, after all, are hot."},
-  {rel:"down", s:"The temperature rule collapses, and cereal takes its rightful place on the soup menu.",
-   side:"Some cereals even turn the milk chocolate-flavored.", rest:"Gazpacho is a cold soup."}
+   side:"Cereal is also eaten at any time of day, from an early breakfast to a late-night snack.",
+   leap:"Restaurants should be required to list cereal in the soup section of their menus.",
+   pivot:"Some purists insist that a true soup must be served hot."},
+  {rel:"down", s:"The only thing keeping cereal off the soup list is habit, not logic.",
+   side:"Cereal can be made with oat milk, almond milk, or even yogurt instead.",
+   rest:"Floating solids, a bowl, and a spoon are exactly what define a soup.",
+   pivot:"Most people would never think of calling their breakfast soup."},
+  {rel:"exp", s:"We call it breakfast because of when we eat it, but timing describes a meal, not a dish.",
+   side:"Many soups, like chicken noodle, are eaten for comfort, just as cereal often is.",
+   leap:"Every food eaten in the morning, including eggs and toast, could be called soup.",
+   pivot:"Critics point out that soup is usually savory, while cereal is almost always sweet."},
+  {rel:"down", s:"Once we sort food by what it is rather than when we eat it, cereal earns its place on the soup menu.",
+   side:"Breakfast is often called the most important meal of the day by nutrition experts.",
+   rest:"Breakfast and lunch are names for times of day, not names for types of food.",
+   pivot:"Soup lovers might still object that cereal has no real broth at all."}
  ]},
  {name:"A Hot Dog Is a Sandwich", claim:"A hot dog is a sandwich.", links:[
   {rel:"exp", s:"It is a filling held inside bread, which is the only rule a sandwich has ever had.",
-   side:"Hot dogs are especially popular at baseball games.", rest:"Calling a hot dog a sandwich is simply accurate."},
-  {rel:"down", s:"If we deny the hot dog its sandwich status, we must also kick out the sub, the hoagie, and the po'boy.",
-   side:"Mustard is the most popular hot dog topping in America.", rest:"The hot dog has bread and a filling."},
-  {rel:"conc", s:"The hot dog bun is attached at a hinge, unlike two separate slices.",
-   side:"Some people prefer turkey dogs to beef ones.", rest:"Subs and hoagies are sandwiches too."},
-  {rel:"turn", s:"A hinge is a design choice, not a change in identity, just as a book with a binding is still a book.",
-   side:"Hot dog eating contests are held every Fourth of July.", rest:"The bun really is connected on one side."}
+   side:"Hot dogs are sold at nearly every ballpark, sandwich shop, and gas station in America.",
+   leap:"Hot dogs should be added to the sandwich menu of every restaurant in the country.",
+   pivot:"The hot dog bun is attached at a hinge, while a classic sandwich uses two separate slices."},
+  {rel:"down", s:"If we deny the hot dog sandwich status, we must also kick out the sub, the hoagie, and the po'boy.",
+   side:"The bread used for hot dogs is also softer and sweeter than most sandwich bread.",
+   rest:"Bread wrapped around a filling is the one feature that every sandwich has in common.",
+   pivot:"Most restaurants list hot dogs separately from the sandwiches on their menus."},
+  {rel:"exp", s:"Every one of those is a single hinged roll wrapped around a filling, exactly like a hot dog.",
+   side:"Subs and hoagies are usually eaten for lunch, which is when most hot dogs are eaten too.",
+   leap:"Since subs are sandwiches, the hot dog must be the most important sandwich of all.",
+   pivot:"Many people simply feel that a hot dog belongs in a category of its own."},
+  {rel:"down", s:"The hot dog question is really a test of whether our definitions mean anything at all.",
+   side:"Some hot dog buns are even sliced from the top instead of from the side.",
+   rest:"Subs, hoagies, and po'boys all share the hot dog's basic design.",
+   pivot:"Food experts disagree, and some say the shape of the bread matters most."}
  ]},
  {name:"Pineapple Belongs on Pizza", claim:"Pineapple belongs on pizza.", links:[
   {rel:"exp", s:"Its sweetness cuts straight through the salt of the ham and cheese.",
-   side:"Pineapples take about two years to grow.", rest:"Pineapple is a great pizza topping."},
+   side:"Pineapple is also packed with vitamin C, which makes pizza slightly healthier.",
+   leap:"Every pizza restaurant should offer pineapple as a default topping.",
+   pivot:"Many Italian chefs have called the combination an insult to their tradition."},
   {rel:"down", s:"Every bite has contrast, the same principle behind salted caramel and sweet-and-sour chicken.",
-   side:"Pizza is the most ordered food on Friday nights.", rest:"The pineapple is sweet and the ham is salty."},
-  {rel:"conc", s:"Italian chefs have called the combination an insult to their tradition.",
-   side:"Some people put anchovies on their pizza.", rest:"Contrast is what makes flavors exciting."},
-  {rel:"turn", s:"Tradition describes where a food began, not where it is allowed to go, and tomatoes themselves were once newcomers to Italy.",
-   side:"Italy is also famous for its gelato.", rest:"Italian chefs really do dislike pineapple."}
+   side:"Ham is one of the most popular pizza toppings in the United States, with or without fruit.",
+   rest:"The sweet fruit balances out the salty meat and cheese sitting underneath it.",
+   pivot:"Plenty of people pick the pineapple off before they take a single bite."},
+  {rel:"exp", s:"Salt makes sweetness taste brighter, and sweetness keeps salt from overwhelming the tongue.",
+   side:"Pineapple also caramelizes in a hot oven, which adds a slightly smoky flavor.",
+   leap:"Contrast, then, is the only thing that really matters in cooking.",
+   pivot:"Some people argue that fruit simply doesn't belong in a hot, savory dish."},
+  {rel:"down", s:"Rejecting pineapple means rejecting one of the oldest tricks in cooking, not just one topping.",
+   side:"Italian food has many regional styles, from Neapolitan to Roman to Sicilian.",
+   rest:"Sweet and salty flavors each make the other one taste stronger.",
+   pivot:"Tradition-minded chefs say pizza should stay the way it was first made."}
  ]},
  {name:"Mandatory Nap Period", claim:"High schools should schedule a mandatory nap period.", links:[
   {rel:"exp", s:"Teenagers' body clocks shift later, so most students arrive at school short on sleep.",
-   side:"Many schools are also adding more vending machines.", rest:"A nap period would be a smart addition to the school day."},
+   side:"Many students also skip breakfast, which leaves them hungry before second period.",
+   leap:"Schools should start at noon and let students sleep for as long as they need.",
+   pivot:"Critics argue that twenty minutes of sleep is twenty minutes of lost instruction."},
   {rel:"down", s:"Tired students remember less of what they are taught, no matter how good the lesson is.",
-   side:"Some students like to sleep with a fan running.", rest:"Students are not getting enough sleep."},
-  {rel:"conc", s:"Critics argue that twenty minutes of sleep is twenty minutes of lost instruction.",
-   side:"Cafeteria food is another common student complaint.", rest:"Sleep affects memory."},
-  {rel:"turn", s:"A lesson taught to a half-asleep room is lost anyway, so the nap actually wins back learning time.",
-   side:"Some countries have longer summer breaks than the United States.", rest:"Critics do worry about lost class time."}
+   side:"Many teenagers also stay up late scrolling on their phones in the dark.",
+   rest:"Biology pushes teenagers to fall asleep and wake up later than adults do.",
+   pivot:"Some parents worry that students would just goof off during a nap period."},
+  {rel:"exp", s:"Sleep is when the brain files new information into long-term memory, so a tired brain has nowhere to store the lesson.",
+   side:"A short nap can also improve mood and lower stress for the rest of the day.",
+   leap:"Sleep deprivation is the real cause of nearly every bad grade in the building.",
+   pivot:"Not every student would actually be able to fall asleep in a bright classroom."},
+  {rel:"down", s:"A nap period would not be a break from learning but the thing that makes the rest of the day stick.",
+   side:"Some districts have already experimented with pushing back their start times.",
+   rest:"Memory depends on sleep, which is why tired students forget so much.",
+   pivot:"Finding a quiet space for hundreds of sleeping students would be a challenge."}
  ]},
  {name:"Ban the Snooze Button", claim:"The snooze button does more harm than good.", links:[
   {rel:"exp", s:"It promises extra rest but delivers nine minutes of broken, low-quality sleep.",
-   side:"Most phones come with dozens of alarm sounds.", rest:"Hitting snooze is a bad habit."},
+   side:"Most phones also let users choose from dozens of different alarm sounds.",
+   leap:"Phone makers should be banned from including a snooze button at all.",
+   pivot:"Snoozing does feel wonderful in the moment."},
   {rel:"down", s:"People who snooze often wake up groggier than if they had simply gotten up.",
-   side:"Some people set their clocks five minutes fast.", rest:"Snooze sleep is not good sleep."},
-  {rel:"conc", s:"Snoozing feels wonderful in the moment.",
-   side:"Coffee sales peak in the early morning.", rest:"Grogginess is a common result of snoozing."},
-  {rel:"turn", s:"A feeling that lasts nine minutes is a poor trade for a morning spent in a fog.",
-   side:"Many people also dislike Mondays.", rest:"Snoozing really does feel good."}
+   side:"Many people also set several alarms in a row to make sure they wake up.",
+   rest:"Those extra nine minutes are interrupted, shallow, and not truly restful.",
+   pivot:"Some people claim they genuinely need those extra minutes to feel human."},
+  {rel:"exp", s:"Each alarm drags the brain out of deep sleep, and nine minutes is not enough time to sink back in.",
+   side:"Grogginess can also be caused by dehydration or a late dinner.",
+   leap:"Snoozing is more dangerous than skipping sleep entirely.",
+   pivot:"A few studies suggest that snoozing may not affect everyone equally."},
+  {rel:"down", s:"The button that promises a gentler morning actually guarantees a rougher one.",
+   side:"Plenty of people also love staying in bed late on the weekends.",
+   rest:"The brain cannot sink back into deep sleep in just nine minutes.",
+   pivot:"Many people would rather feel groggy than face the alarm right away."}
  ]},
  {name:"Water Is Not Wet", claim:"Water itself is not wet.", links:[
-  {rel:"exp", s:"Wetness is what happens when a liquid clings to something else.",
-   side:"Water covers about 71 percent of the Earth's surface.", rest:"Water does not have the property of wetness."},
+  {rel:"exp", s:"Wetness is what happens when a liquid clings to the surface of something else.",
+   side:"Water also covers about 71 percent of the Earth's surface.",
+   leap:"Scientists should stop using the word \"wet\" to describe water at all.",
+   pivot:"Common sense says that anything you can splash around must be wet."},
   {rel:"down", s:"Water can make a towel, a dog, or a sidewalk wet, but it cannot make itself wet.",
-   side:"Some people drink eight glasses of water a day.", rest:"Wetness involves a liquid touching something."},
-  {rel:"conc", s:"Common sense says that anything you can splash must be wet.",
-   side:"Ice is just frozen water.", rest:"Water cannot wet itself."},
-  {rel:"turn", s:"Fire is not burned and a knife is not cut, so the thing that causes a quality does not have to have it.",
-   side:"Firefighters use water to put out fires.", rest:"Water is very splashy."}
+   side:"Other liquids, like oil and juice, can cling to surfaces in the same way.",
+   rest:"A surface becomes wet only when some liquid sticks to it.",
+   pivot:"Most people would laugh at the idea that water isn't wet."},
+  {rel:"exp", s:"Wetness needs both a liquid and a surface for it to cling to, and water alone is only one of them.",
+   side:"Water also feels cold on the skin because it carries heat away.",
+   leap:"Wetness is not a real physical property at all.",
+   pivot:"Some scientists define wetness differently, as simply being made of liquid."},
+  {rel:"down", s:"Calling water wet confuses the cause of a quality with the thing that has it.",
+   side:"Splashing is also one of the most fun ways to play with water.",
+   rest:"A liquid by itself is missing the surface it needs to make anything wet.",
+   pivot:"Everyday language treats water and wetness as basically the same thing."}
  ]}
 ];
 
 const REL = {
  exp:{tag:"t-exp",cls:"exp",label:"→ Explain",
-   why:"It explains or specifies the sentence before it, which tells the reader exactly what you mean.",
-   right:[[": ","A colon says \"here's what I mean.\" Perfect when the second part explains the first."],
-          [" — ","A dash works like a louder colon: here comes the explanation."],
-          ["; in other words, ","Semicolon + transition + comma joins two full sentences correctly."],
-          ["; that is, ","Semicolon + transition + comma joins two full sentences correctly."]],
-   wrong:[[", ","Comma splice! A comma alone can't hold two complete sentences together."],
-          ["; however, ","Wrong logic. \"However\" signals a turn, but this sentence explains."],
-          ["; moreover, ","Sideways! \"Moreover\" just adds. This sentence explains, so the line goes deeper."],
-          [" in other words ","Run-on. Two full sentences need a semicolon or period, and the transition needs a comma."]]},
+   why:"It explains what the last sentence means, so the reader sees exactly why it's true.",
+   words:["in other words","that is","specifically"], wrongW:["therefore","moreover","however"],
+   wwhy:{therefore:"Backwards! \"Therefore\" would make this the RESULT of the last sentence, but it's actually the explanation."},
+   ok:"and the transition signals an explanation."},
  down:{tag:"t-down",cls:"down",label:"↓ Down",
-   why:"It shows what follows from the sentence before it. That's the line going deeper.",
-   right:[["; therefore, ","Semicolon + transition + comma: textbook."],
-          ["; consequently, ","Semicolon + transition + comma: textbook."],
-          [". As a result, ","Period + capital + transition + comma. Clean and correct."],
-          [", so ","Comma + coordinating conjunction (FANBOYS) can join two sentences."],
-          ["; as a result, ","Semicolon + transition + comma: textbook."]],
-   wrong:[[", therefore, ","Comma splice! \"Therefore\" is not a conjunction, so you need a semicolon or period before it."],
-          ["; however, ","Wrong logic. This sentence is a result, not a turn."],
-          ["; moreover, ","Sideways! \"Moreover\" just piles on. This sentence is a consequence."],
-          ["; therefore ","Missing comma. Semicolon + transition needs a comma after the transition."]]},
+   why:"It shows what follows from the last sentence. That's the line going deeper.",
+   words:["therefore","consequently","as a result","thus"], wrongW:["moreover","however","similarly"],
+   wwhy:{}, ok:"and the transition signals a result."},
  conc:{tag:"t-conc",cls:"conc",label:"↺ Concede",
-   why:"It admits the other side has a point, which sets up the push back and makes the argument stronger.",
-   right:[["; admittedly, ","Semicolon + transition + comma, and \"admittedly\" signals a concession."],
-          [". Granted, ","Period + capital + transition + comma. \"Granted\" signals a concession."],
-          [". Of course, ","Period + capital + transition + comma. \"Of course\" signals a concession."]],
-   wrong:[[", admittedly, ","Comma splice! A transition word can't glue two sentences together with just commas."],
-          ["; therefore, ","Wrong logic. The objection doesn't follow from your point; you're admitting it."],
-          ["; moreover, ","Wrong logic. \"Moreover\" adds support, but this sentence is the other side."],
-          [": ","A colon promises an explanation of what came before. This is a concession."]]},
+   why:"It admits the other side has a point, which sets up the push-back and makes the argument stronger.",
+   words:["admittedly","granted","of course","to be fair"], wrongW:["therefore","moreover","similarly"],
+   wwhy:{moreover:"\"Moreover\" adds support for your side, but this sentence gives the OTHER side a point."},
+   ok:"and the transition signals a concession."},
  turn:{tag:"t-turn",cls:"turn",label:"↻ Turn",
    why:"It pushes back against the concession and steers the line back toward the claim.",
-   right:[["; however, ","Semicolon + transition + comma: textbook turn."],
-          [". Still, ","Period + capital + transition + comma."],
-          [", but ","Comma + coordinating conjunction (FANBOYS) can join two sentences."],
-          ["; nevertheless, ","Semicolon + transition + comma: textbook turn."],
-          [". Yet ","Period + \"Yet.\" As a conjunction it needs no comma after it."]],
-   wrong:[[", however, ","Comma splice! \"However\" is not a conjunction, so it needs a semicolon or period before it."],
-          ["; therefore, ","Wrong logic. You're pushing back, not drawing a conclusion."],
-          ["; moreover, ","Sideways! \"Moreover\" adds to the objection instead of answering it."],
-          ["; however ","Missing comma. Semicolon + transition needs a comma after the transition."]]}
+   words:["however","nevertheless","still","even so"], wrongW:["therefore","moreover","in fact"],
+   wwhy:{moreover:"\"Moreover\" would add to the objection instead of answering it."},
+   ok:"and the transition signals a push-back."}
 };
+const WORDWHY={
+ therefore:"\"Therefore\" signals a result, but this sentence doesn't follow from the last one.",
+ moreover:"\"Moreover\" just adds another point: the sideways move.",
+ however:"\"However\" signals a turn, but this sentence doesn't push against the last one.",
+ similarly:"\"Similarly\" signals a parallel example, but this sentence isn't a comparison.",
+ "in fact":"\"In fact\" intensifies the last point, but this sentence pushes back against it."
+};
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function fmtJ(p,w,comma){return p==='.'?`. ${cap(w)}${comma?', ':' '}`:`; ${w}${comma?', ':' '}`}
+function genPunc(rel){
+  const R=REL[rel];
+  const lw=w=>R.wwhy[w]||WORDWHY[w];
+  if(rel==='exp'&&Math.random()<0.3){
+    return [{j:": ",ok:true,why:"A colon says \"here's what I mean,\" which is perfect when the second sentence explains the first."},
+      {j:", ",ok:false,why:"Comma splice! A comma alone can't join two complete sentences."},
+      {j:"; therefore, ",ok:false,why:lw('therefore')},
+      {j:", therefore, ",ok:false,why:"Comma splice, and the logic is backwards: "+lw('therefore')}];
+  }
+  // 2x2 design: {right word, wrong word} x {correct punctuation, one punctuation error}
+  // so no single word or mark gives the answer away by appearing more often.
+  const w=pick(R.words), x=pick(R.wrongW), p=Math.random()<.6?';':'.';
+  const err=Math.random()<.5?'splice':'nocomma';
+  const bad=word=>err==='splice'?`, ${word}, `:fmtJ(p,word,false);
+  const badWhy=word=>err==='splice'?`Comma splice! "${word}" is not a conjunction, so two complete sentences need a semicolon or period before it.`:`Missing comma. A transition like "${word}" needs a comma after it.`;
+  const out=[{j:fmtJ(p,w,true),ok:true,why:`${p===';'?'Semicolon':'Period'} + transition + comma, ${R.ok}`},
+   {j:bad(w),ok:false,why:badWhy(w)+' (Right transition, wrong punctuation.)'},
+   {j:fmtJ(p,x,true),ok:false,why:lw(x)+' (Right punctuation, wrong logic.)'},
+   {j:bad(x),ok:false,why:badWhy(x)+' And the logic is wrong too: '+lw(x)}];
+  return out;
+}
 
 const WARM = [
  ["The cafeteria ran out of chicken nuggets by 11:30.","The lunch line turned into a riot of heartbroken freshmen.","down"],
@@ -495,23 +551,24 @@ function turnLabel(stealT){
 function askMove(){
   const c=claim(), L=c.links[G.li];
   G.phase='move'; G.steal=false;
-  G.opts=shuffle([{t:L.s,k:'right'},{t:L.side,k:'side'},{t:L.rest,k:'rest'}]);
+  G.opts=shuffle([{t:L.s,k:'right'},{t:L.side,k:'side'},{t:L.pivot,k:'pivot'},L.leap?{t:L.leap,k:'leap'}:{t:L.rest,k:'rest'}]);
   $('stepname').textContent=`Link ${G.li+1} of ${c.links.length} · Step 1: The move`;
   turnLabel();
-  $('qtitle').textContent='Which sentence takes the line deeper?';
-  $('qsub').textContent='Look at the last link in the chain. Which next sentence builds on it, instead of wandering sideways or repeating?';
+  $('qtitle').textContent='Which sentence builds on the LAST link?';
+  $('qsub').textContent='They all sound on topic. Only one grows directly out of the last sentence. The others add a parallel point, pivot to the other side before the reasoning is finished, leap to an unearned conclusion, or repeat the last link.';
   $('opts').innerHTML=G.opts.map((o,i)=>`<button class="opt" onclick="chooseMove(${i})"><span class="k">${i+1}</span><span>${esc(o.t)}</span></button>`).join('');
   $('rules').innerHTML='';
   hideFb();
 }
+function LABEL(k,R){return k==='right'?`<span class="tag ${R.tag} lab">${R.label}</span>`:k==='side'?`<span class="tag t-side lab">⇢ Sideways</span>`:k==='leap'?`<span class="tag t-turn lab">⤴ Leap</span>`:k==='pivot'?`<span class="tag t-conc lab">↺ Pivots too soon</span>`:`<span class="tag t-rest lab">⟲ Repeats</span>`}
 function chooseMove(i){
   if(G.phase!=='move')return;
   const c=claim(),L=c.links[G.li],R=REL[L.rel],o=G.opts[i];
-  const whatOf=k=>k==='side'?'That one went <b>sideways</b>: it\'s a new, unrelated point. A "moreover" sentence like that leaves the last idea unfinished.':'That one just <b>repeats</b> what the chain already said. The line spins its wheels instead of moving.';
+  const whatOf=k=>k==='pivot'?'That one <b>pivots too soon</b>. It jumps to the other side before the line of reasoning is finished. AP readers want the commentary developed first: what it means, why it\'s true, and why it matters. A concession here abandons the argument halfway, just like "moreover."':k==='leap'?'That one <b>leaps</b>. It sounds like a conclusion, but it either overreaches or skips steps the chain hasn\'t earned yet. A "therefore" would be a lie there.':k==='side'?'That one went <b>sideways</b>. It\'s on topic, but it adds a parallel point instead of building on the last link. You\'d have to glue it on with "moreover."':'That one just <b>repeats</b> what the chain already said. The line spins its wheels instead of moving.';
   if(teams>1&&!G.steal&&o.k!=='right'){
     G.steal=true; streak=0; renderScore();
     const b=$('opts').children[i]; b.disabled=true; b.classList.add('wrong');
-    b.insertAdjacentHTML('beforeend',o.k==='side'?`<span class="tag t-side lab">⇢ Sideways</span>`:`<span class="tag t-rest lab">⟲ Repeats</span>`);
+    b.insertAdjacentHTML('beforeend',LABEL(o.k));
     fb(false,'SNAP!',`${whatOf(o.k)}<br><b style="color:var(--gold)">Team ${TN[nextTeam()]}, steal it for 1 point!</b>`);
     banner('SNAP!','var(--side)'); $('chainpanel').classList.remove('shake');void $('chainpanel').offsetWidth;$('chainpanel').classList.add('shake');
     turnLabel(nextTeam()); return;
@@ -521,7 +578,7 @@ function chooseMove(i){
   const stealing=G.steal, team=stealing?nextTeam():cur;
   const btns=[...$('opts').children];
   btns.forEach((b,bi)=>{b.disabled=true;const k=G.opts[bi].k;
-    const lab=k==='right'?`<span class="tag ${R.tag} lab">${R.label}</span>`:k==='side'?`<span class="tag t-side lab">⇢ Sideways</span>`:`<span class="tag t-rest lab">⟲ Repeats</span>`;
+    const lab=LABEL(k,R);
     if(!b.querySelector('.lab'))b.insertAdjacentHTML('beforeend',lab);
     if(k==='right')b.classList.add('right'); else if(bi===i)b.classList.add('wrong');});
   const ok=o.k==='right';
@@ -547,18 +604,17 @@ function askPunc(){
   const c=claim(),L=c.links[G.li],R=REL[L.rel];
   G.phase='punc'; G.steal=false; turnLabel();
   const prev=G.li===0?c.claim:c.links[G.li-1].s;
-  const r=pick(R.right), w=shuffle(R.wrong).slice(0,3);
-  G.popts=shuffle([{j:r[0],why:r[1],ok:true},...w.map(x=>({j:x[0],why:x[1],ok:false}))]);
+  G.popts=shuffle(genPunc(L.rel));
   $('stepname').textContent=`Link ${G.li+1} of ${c.links.length} · Step 2: The joint`;
   $('qtitle').textContent='Which joint is punctuated correctly?';
   const tail=prev.replace(/\.$/,'').split(' ').slice(-5).join(' ');
-  $('qsub').innerHTML=`Join the last link to the new one. This move is a <span class="tag ${R.tag}">${R.label}</span>, so the transition has to match the logic <i>and</i> the punctuation.`;
+  $('qsub').innerHTML=`Figure out how the new sentence relates to the last one, then pick the joint that gets the logic <i>and</i> the punctuation right. Look closely: some differ by a single mark.`;
   const head=s=>s.split(' ').slice(0,6).join(' ');
   $('opts').innerHTML=G.popts.map((o,i)=>{
     const nxt=joinText(o.j,L.s);
     return `<button class="opt" onclick="choosePunc(${i})"><span class="k">${i+1}</span><span>…${esc(tail)}<span class="punc">${esc(o.j)}</span>${esc(head(nxt))}…</span></button>`}).join('');
-  $('rules').innerHTML=`<span><code>; however,</code> semicolon + transition + comma</span><span><code>. However,</code> period + transition + comma</span><span><code>, so</code> comma + FANBOYS</span><span><code>:</code> here's what I mean</span><span><code>, however,</code> = comma splice</span>`;
-  renderChain(`<div class="joint"><span class="ring"></span><span class="j">?</span></div><div class="link ${R.cls}"><span class="tag ${R.tag}">${R.label}</span>${esc(L.s)}</div>`);
+  $('rules').innerHTML=`<button class="ghost" onclick="this.parentNode.classList.add('open')">Need a hint? Show the rules</button><span><code>; however,</code> semicolon + transition + comma</span><span><code>. However,</code> period + transition + comma</span><span><code>, so</code> comma + FANBOYS</span><span><code>:</code> here's what I mean</span><span><code>, however,</code> = comma splice</span>`;
+  renderChain(`<div class="joint"><span class="ring"></span><span class="j">?</span></div><div class="link" style="border-style:dashed">${esc(L.s)}</div>`);
   hideFb();
 }
 function choosePunc(i){
@@ -607,7 +663,7 @@ function finish(){
   $('finaltitle').textContent=c.name;
   $('finalpara').innerHTML=h;
   $('finalstats').innerHTML=`<div class="stat"><b>${G.moveRight}/4</b><span>Deep moves</span></div><div class="stat"><b>${G.puncRight}/4</b><span>Clean joints</span></div><div class="stat"><b>+${G.pts}</b><span>Points (of 8)</span></div>`;
-  $('discuss').innerHTML=`<b>Talk about it:</b> Where does the paragraph <b style="color:var(--conc)">concede</b> and then <b style="color:var(--turn)">turn</b>? Why does admitting the other side make the claim stronger? Now try it: replace one transition with <i>"moreover"</i> and read it again. What breaks?`;
+  $('discuss').innerHTML=`<b>Talk about it:</b> Notice there's no concession yet. Every link is commentary. Which link explains <i>why</i> the claim is true? Which one says <i>why it matters</i>? Now that the line is fully developed, where could a concession go, and what would the push-back say? Try swapping one transition for <i>"moreover"</i> and read it again. What breaks?`;
   const pos=G.plan.indexOf(G.ci);
   $('nextclaim').textContent=G.all&&pos<G.plan.length-1?`Next claim (${pos+2} of ${G.plan.length}) →`:(G.all?'Final scores →':'Pick another claim →');
   show('final');
@@ -623,7 +679,7 @@ function showFinalScores(){
    scores.slice(0,teams).map((v,t)=>`<div class="stat"><b>${v}</b><span>Team ${TN[t]}</span></div>`).join('');
   const top=Math.max(...scores.slice(0,teams)), winners=[...TN.slice(0,teams)].filter((_,t)=>scores[t]===top);
   $('finalpara').innerHTML=teams>1?(winners.length>1?`It's a tie between Team ${winners.join(' and Team ')}! 🤝`:`🏆 Team ${winners[0]} wins the chain!`):`🏆 ${G.plan.length} chains built. Down, not sideways.`;
-  $('discuss').innerHTML='<b>Exit ticket:</b> Write your own 3-link chain for a silly claim (is a Pop-Tart a ravioli? is a straw one hole or two?). Use one <b style="color:var(--down)">down</b> transition with a semicolon, one <b style="color:var(--conc)">concession</b>, and one <b style="color:var(--turn)">turn</b>.';
+  $('discuss').innerHTML='<b>Exit ticket:</b> Write your own 4-link chain for a silly claim (is a Pop-Tart a ravioli? is a straw one hole or two?). Write the commentary first: one link that explains why it is true and one that says why it matters, each joined with a semicolon + transition. Only then add a <b style="color:var(--conc)">concession</b> and a <b style="color:var(--turn)">push-back</b>.';
   $('nextclaim').textContent='Back to menu';
   G.all=false; G.ci=-1;
   show('final');
