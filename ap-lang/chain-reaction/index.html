@@ -25,11 +25,11 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1200px;margin:0 auto;padding:1.2rem 1.5rem 3rem}
 
 /* top bar */
-.top{display:flex;align-items:center;gap:1rem;padding:.7rem 1.5rem;background:rgba(0,0,0,.25);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.7rem 1.5rem;background:rgba(0,0,0,.25);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
 .top .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;cursor:pointer}
 .top .brand span{color:var(--down)}
 .top .sp{flex:1}
-.score{display:flex;gap:.6rem;align-items:center}
+.score{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-weight:700;font-size:.95rem;display:flex;gap:.4rem;align-items:center}
 .pill.team{cursor:default;transition:all .2s}
 .pill.team.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(253,224,71,.25);}
@@ -64,13 +64,14 @@ button{font-family:inherit;cursor:pointer}
 .claimbtn:hover{border-color:var(--down)}
 .claimbtn.done{opacity:.55}
 .claimbtn.done::after{content:' ✓';color:var(--ok)}
+.players{margin:0 0 1rem;font-size:1.05rem;color:var(--ink)}.players .seg button{font-size:1rem;padding:.55rem 1.1rem}
 .howto{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.5rem;margin-top:1.2rem}
 .howto h3{font-size:1.15rem;margin-bottom:.4rem}
 .howto ol{padding-left:1.3rem;color:var(--dim)}.howto li{margin:.25rem 0}.howto b{color:var(--ink)}
 .qt{font-family:'Space Grotesk';font-weight:700;color:var(--ink);margin-left:.8rem}.qt.low{color:var(--bad)}
-.setup{display:flex;gap:.6rem;align-items:center;justify-content:center;margin-top:1.4rem;color:var(--dim);font-size:.95rem}
+.setup{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-top:1.4rem;color:var(--dim);font-size:.95rem}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{background:none;border:none;color:var(--dim);padding:.45rem .9rem;font-weight:600}
+.seg{flex-wrap:wrap}.seg button{white-space:nowrap;background:none;border:none;color:var(--dim);padding:.45rem .9rem;font-weight:600}
 .seg button.on{background:var(--card2);color:var(--ink)}
 
 /* game */
@@ -179,6 +180,15 @@ button{font-family:inherit;cursor:pointer}
       <span class="tag t-conc">↺ Pivot too soon: conceding before the line is done</span>
     </div>
   </div>
+  <div class="setup players"><b>Players:</b>
+    <div class="seg" id="teamseg">
+      <button data-t="1" class="on">Whole class</button>
+      <button data-t="2">2 teams</button>
+      <button data-t="3">3 teams</button>
+      <button data-t="4">4 teams</button>
+    </div>
+    <button class="ghost" onclick="resetScores()">Reset scores</button>
+  </div>
   <div class="modes">
     <div class="mode">
       <div class="kick">Warm-up · 90 seconds</div>
@@ -197,18 +207,10 @@ button{font-family:inherit;cursor:pointer}
       <div class="claims" id="claimlist"></div>
     </div>
   </div>
-  <div class="setup">Players:
-    <div class="seg" id="teamseg">
-      <button data-t="1" class="on">Whole class</button>
-      <button data-t="2">2 teams</button>
-      <button data-t="3">3 teams</button>
-      <button data-t="4">4 teams</button>
-    </div>
-    <button class="ghost" onclick="resetScores()">Reset scores</button>
     <div class="howto">
     <h3>How to play (one projector, teacher drives)</h3>
     <ol>
-      <li><b>Split the room</b> into 2–4 teams and pick the number below. Turns rotate automatically: one team per link.</li>
+      <li><b>Split the room</b> into 2–4 teams and pick the number at the top. Turns rotate automatically: one team per link.</li>
       <li><b>Read the chain aloud.</b> The team on the clock gets <b>30 seconds</b> to talk it over, then shouts its pick. You click it (or press 1–4).</li>
       <li><b>Each link has two steps</b>, worth 1 point each: pick the sentence that goes deeper, then pick the correctly punctuated joint. A full link = 2 points. Going sideways, pivoting to a concession too soon, leaping to an unearned conclusion, or repeating = 0 and the chain snaps. The wrong options are all on topic, so teams have to argue it out.</li>
       <li><b>Wrong answer? Steal!</b> The next team gets one shot at the remaining options for 1 point. The scoreboard at the top keeps track automatically.</li>
@@ -216,7 +218,6 @@ button{font-family:inherit;cursor:pointer}
       <li><b>After each claim</b>, read the finished paragraph together and hit the "Talk about it" question. Start with the 90-second warm-up as a whole class.</li>
     </ol>
   </div>
-</div>
 </div>
 
 <!-- GAME -->
