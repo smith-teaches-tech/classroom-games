@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chain Reaction: Build a Line That Goes Deep</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1220; --bg2:#151c2f; --card:#1c2540; --card2:#232e4f; --line:#2f3b61;
+  --ink:#eef2ff; --dim:#9aa6c7;
+  --down:#2dd4bf; --down-d:#0f3d3a;
+  --turn:#fbbf24; --turn-d:#3d300c;
+  --side:#f87171; --side-d:#401a1f;
+  --conc:#a78bfa; --conc-d:#2c2150;
+  --exp:#60a5fa; --exp-d:#14284a;
+  --ok:#4ade80; --bad:#f87171; --gold:#fde047;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(15px,1.25vw,22px)}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at top,#1a2342 0%,var(--bg) 60%);color:var(--ink);min-height:100vh;line-height:1.5}
+h1,h2,h3,.disp{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:1.2rem 1.5rem 3rem}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:1rem;padding:.7rem 1.5rem;background:rgba(0,0,0,.25);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.top .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.top .brand span{color:var(--down)}
+.top .sp{flex:1}
+.score{display:flex;gap:.6rem;align-items:center}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-weight:700;font-size:.95rem;display:flex;gap:.4rem;align-items:center}
+.pill.team{cursor:default;transition:all .2s}
+.pill.team.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(253,224,71,.25);}
+.pill .lbl{color:var(--dim);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.streak{color:var(--gold)}
+.ghost{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:.35rem .8rem;font-size:.85rem}
+.ghost:hover{color:var(--ink);border-color:var(--dim)}
+
+/* menu */
+.hero{text-align:center;padding:2.2rem 1rem 1.2rem}
+.hero h1{font-size:3.2rem;line-height:1.05}
+.hero h1 .c{color:var(--down)}
+.hero p{color:var(--dim);font-size:1.1rem;max-width:760px;margin:.8rem auto 0}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1.3rem 0}
+.tag{display:inline-flex;align-items:center;gap:.35rem;border-radius:6px;padding:.25rem .6rem;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.t-down{background:var(--down-d);color:var(--down)}
+.t-turn{background:var(--turn-d);color:var(--turn)}
+.t-side{background:var(--side-d);color:var(--side)}
+.t-conc{background:var(--conc-d);color:var(--conc)}
+.t-exp{background:var(--exp-d);color:var(--exp)}
+.t-rest{background:#2a2f3f;color:#cbd5e1}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1rem}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem;text-align:left}
+.mode h2{font-size:1.5rem;margin-bottom:.3rem}
+.mode .kick{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.mode p{color:var(--dim);margin:.4rem 0 1rem}
+.big{background:var(--down);color:#05201d;border:none;border-radius:10px;padding:.75rem 1.4rem;font-weight:700;font-size:1.05rem}
+.big:hover{filter:brightness(1.1)}
+.big.alt{background:var(--turn);color:#2a1d00}
+.claims{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.claimbtn{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.6rem .8rem;text-align:left;font-size:.9rem;font-weight:600}
+.claimbtn:hover{border-color:var(--down)}
+.claimbtn.done{opacity:.55}
+.claimbtn.done::after{content:' ✓';color:var(--ok)}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.5rem;margin-top:1.2rem}
+.howto h3{font-size:1.15rem;margin-bottom:.4rem}
+.howto ol{padding-left:1.3rem;color:var(--dim)}.howto li{margin:.25rem 0}.howto b{color:var(--ink)}
+.qt{font-family:'Space Grotesk';font-weight:700;color:var(--ink);margin-left:.8rem}.qt.low{color:var(--bad)}
+.setup{display:flex;gap:.6rem;align-items:center;justify-content:center;margin-top:1.4rem;color:var(--dim);font-size:.95rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:none;color:var(--dim);padding:.45rem .9rem;font-weight:600}
+.seg button.on{background:var(--card2);color:var(--ink)}
+
+/* game */
+.game{display:grid;grid-template-columns:1.05fr 1fr;gap:1.4rem;align-items:start}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem}
+.ph{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.6rem;display:flex;justify-content:space-between}
+.chain{display:flex;flex-direction:column;gap:0}
+.link{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .9rem;font-size:1.05rem;position:relative;animation:pop .35s ease}
+.link.claim{border-color:#cbd5e1;font-weight:700;font-size:1.2rem}
+.link .tag{position:absolute;top:-.7rem;right:.7rem;font-size:.65rem}
+.link.down{border-color:var(--down)} .link.turn{border-color:var(--turn)} .link.conc{border-color:var(--conc)} .link.exp{border-color:var(--exp)}
+.link.pending{border-style:dashed;color:var(--dim);font-style:italic}
+.joint{display:flex;align-items:center;gap:.6rem;padding:.25rem 0 .25rem 1.4rem;min-height:2rem}
+.joint .ring{width:14px;height:26px;border:3px solid var(--line);border-radius:8px}
+.joint .j{font-family:'Space Grotesk';font-weight:700;font-size:1rem;padding:.1rem .5rem;border-radius:6px;background:var(--card2)}
+.joint.snap .ring{border-color:var(--bad);transform:rotate(25deg)}
+.joint.ok .ring{border-color:var(--down)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.shake{animation:shake .45s}
+.q h2{font-size:1.45rem;margin-bottom:.2rem}
+.q .sub{color:var(--dim);margin-bottom:.9rem;font-size:.95rem}
+.opts{display:flex;flex-direction:column;gap:.6rem}
+.opt{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:.75rem .9rem;text-align:left;font-size:1.02rem;display:flex;gap:.7rem;align-items:flex-start;transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--dim);transform:translateX(3px)}
+.opt .k{flex:none;width:1.6rem;height:1.6rem;border-radius:6px;background:var(--card2);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--dim)}
+.opt.right{border-color:var(--ok);background:#12301f}
+.opt.wrong{border-color:var(--bad);background:#3a1418}
+.opt:disabled{cursor:default}
+.opt .why{display:block;font-size:.85rem;color:var(--dim);margin-top:.3rem}
+.opt .why b{color:var(--ink)}
+.opt .lab{margin-left:auto;flex:none}
+.punc{font-family:'Space Grotesk';font-weight:700;background:var(--turn-d);color:var(--turn);padding:0 .25rem;border-radius:4px;white-space:pre}
+.fb{margin-top:1rem;border-radius:12px;padding:.85rem 1rem;font-size:1rem;display:none}
+.fb.show{display:block;animation:pop .3s}
+.fb.good{background:#12301f;border-left:5px solid var(--ok)}
+.fb.bad{background:#3a1418;border-left:5px solid var(--bad)}
+.fb .head{font-family:'Space Grotesk';font-weight:700;font-size:1.25rem;margin-bottom:.2rem}
+.next{margin-top:1rem;display:none}
+.next.show{display:inline-block}
+.rules{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;font-size:.8rem;color:var(--dim)}
+.rules span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.2rem .5rem}
+.rules code{font-family:'Space Grotesk';color:var(--turn);font-weight:700}
+.prog{display:flex;gap:.3rem}
+.prog i{width:.9rem;height:.4rem;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--down)} .prog i.x{background:var(--bad)}
+.banner{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-family:'Space Grotesk';font-weight:700;font-size:5rem;pointer-events:none;opacity:0;z-index:20;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.banner.go{animation:bn 1s ease forwards}
+@keyframes bn{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+
+/* paragraph reveal */
+.final{max-width:980px;margin:0 auto}
+.final h2{font-size:2rem;text-align:center}
+.final .sub{text-align:center;color:var(--dim);margin-bottom:1.2rem}
+.para{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.6rem;font-size:1.3rem;line-height:1.85}
+.para .tw{font-weight:700;padding:0 .2rem;border-radius:4px}
+.tw.down{color:var(--down);background:var(--down-d)} .tw.turn{color:var(--turn);background:var(--turn-d)} .tw.conc{color:var(--conc);background:var(--conc-d)} .tw.exp{color:var(--exp);background:var(--exp-d)}
+.discuss{margin-top:1rem;background:var(--card);border-radius:12px;padding:1rem 1.2rem;color:var(--dim)}
+.discuss b{color:var(--ink)}
+.row{display:flex;gap:.8rem;justify-content:center;margin-top:1.4rem;flex-wrap:wrap}
+.statrow{display:flex;gap:1rem;justify-content:center;margin:1rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem 1.2rem;text-align:center}
+.stat b{display:block;font-family:'Space Grotesk';font-size:1.8rem}
+.stat span{font-size:.75rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+/* warmup */
+.wu{max-width:1000px;margin:0 auto;text-align:center}
+.wu .timer{font-family:'Space Grotesk';font-size:2.4rem;font-weight:700}
+.wu .timer.low{color:var(--bad)}
+.timebar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:.4rem 0 1.4rem}
+.timebar i{display:block;height:100%;background:var(--down);transition:width 1s linear}
+.pair{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.8rem;font-size:1.6rem;line-height:1.5;text-align:left}
+.pair .gap{display:inline-block;min-width:5.5rem;border-bottom:3px dashed var(--dim);margin:0 .3rem;text-align:center;color:var(--dim);font-size:1.1rem;vertical-align:middle}
+.pair .gap.fill{border:none;font-family:'Space Grotesk';font-weight:700}
+.wbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.wbtn{border:none;border-radius:14px;padding:1.1rem .8rem;font-family:'Space Grotesk';font-weight:700;font-size:1.5rem;color:#0b0f1a}
+.wbtn small{display:block;font-family:Inter;font-weight:600;font-size:.8rem;opacity:.8;margin-top:.2rem}
+.wbtn.d{background:var(--down)} .wbtn.t{background:var(--turn)} .wbtn.s{background:var(--side)}
+.wbtn:disabled{opacity:.4;cursor:default}
+.wfb{min-height:3.2rem;margin-top:1rem;font-size:1.05rem}
+.wfb .ok{color:var(--ok);font-weight:700}.wfb .no{color:var(--bad);font-weight:700}
+@media(max-width:820px){.game,.modes{grid-template-columns:1fr}.claims{grid-template-columns:1fr 1fr}.hero h1{font-size:2.3rem}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand" onclick="goMenu()">⛓️ Chain <span>Reaction</span></div>
+  <div class="sp"></div>
+  <div class="score" id="scorebox"></div>
+  <button class="ghost" onclick="goMenu()">Menu</button>
+</div>
+
+<div class="banner" id="banner"></div>
+
+<!-- MENU -->
+<div class="wrap" id="menu">
+  <div class="hero">
+    <h1>Chain <span class="c">Reaction</span></h1>
+    <p>Every claim needs a line of reasoning that goes <b style="color:var(--down)">down</b>, not sideways. Pick the sentence that pushes the idea deeper, then join it with the right punctuation and transition. Go sideways and the chain <b style="color:var(--side)">snaps</b>.</p>
+    <div class="legend">
+      <span class="tag t-down">↓ Down: therefore · as a result · so</span>
+      <span class="tag t-exp">→ Explain: colon · dash · in other words</span>
+      <span class="tag t-conc">↺ Concede: admittedly · granted</span>
+      <span class="tag t-turn">↻ Turn: however · still · yet</span>
+      <span class="tag t-side">⇢ Sideways: moreover · also</span>
+    </div>
+  </div>
+  <div class="modes">
+    <div class="mode">
+      <div class="kick">Warm-up · 90 seconds</div>
+      <h2>Down, Turn, or Sideways?</h2>
+      <p>Two sentences, one gap. Does the second sentence go deeper, push back, or just add another thing? Rapid fire. Use keys <b>D</b>, <b>T</b>, <b>S</b>.</p>
+      <button class="big alt" onclick="startWarm()">Start warm-up</button>
+    </div>
+    <div class="mode">
+      <div class="kick">Main game · about 5 min per claim</div>
+      <h2>Build the Chain</h2>
+      <p>Four links per claim. Each link: (1) pick the move that goes deeper, (2) punctuate the joint. Use keys <b>1–4</b> and <b>Enter</b>.</p>
+      <button class="big" onclick="playRounds()">Play <span id="rcount">3</span> claims</button>
+      <div class="setup" style="justify-content:flex-start;margin-top:.8rem">Rounds:
+        <div class="seg" id="roundseg"><button data-r="3" class="on">3 (~15 min)</button><button data-r="4">4 (~20 min)</button><button data-r="6">6 (~30 min)</button></div>
+      </div>
+      <div class="claims" id="claimlist"></div>
+    </div>
+  </div>
+  <div class="setup">Players:
+    <div class="seg" id="teamseg">
+      <button data-t="1" class="on">Whole class</button>
+      <button data-t="2">2 teams</button>
+      <button data-t="3">3 teams</button>
+      <button data-t="4">4 teams</button>
+    </div>
+    <button class="ghost" onclick="resetScores()">Reset scores</button>
+    <div class="howto">
+    <h3>How to play (one projector, teacher drives)</h3>
+    <ol>
+      <li><b>Split the room</b> into 2–4 teams and pick the number below. Turns rotate automatically: one team per link.</li>
+      <li><b>Read the chain aloud.</b> The team on the clock gets <b>30 seconds</b> to talk it over, then shouts its pick. You click it (or press 1–4).</li>
+      <li><b>Each link has two steps</b>, worth 1 point each: pick the sentence that goes deeper, then pick the correctly punctuated joint. A full link = 2 points. Going sideways or repeating = 0 and the chain snaps.</li>
+      <li><b>Wrong answer? Steal!</b> The next team gets one shot at the remaining options for 1 point. The scoreboard at the top keeps track automatically.</li>
+      <li><b>Timing:</b> warm-up 90 seconds, then 3 claims is about 15 minutes, 4 is about 20.</li>
+      <li><b>After each claim</b>, read the finished paragraph together and hit the "Talk about it" question. Start with the 90-second warm-up as a whole class.</li>
+    </ol>
+  </div>
+</div>
+</div>
+
+<!-- GAME -->
+<div class="wrap hidden" id="game">
+  <div class="game">
+    <div class="panel" id="chainpanel">
+      <div class="ph"><span id="claimname">Claim</span><span class="prog" id="prog"></span></div>
+      <div class="chain" id="chain"></div>
+    </div>
+    <div class="panel q">
+      <div class="ph"><span id="stepname">Step</span><span id="turnname"></span></div>
+      <h2 id="qtitle"></h2>
+      <div class="sub" id="qsub"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="big next" id="nextbtn" onclick="advance()">Next ⏎</button>
+      <div class="rules" id="rules"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL PARAGRAPH -->
+<div class="wrap hidden" id="final">
+  <div class="final">
+    <h2 id="finaltitle">The finished chain</h2>
+    <div class="sub">Read it out loud. Can you hear the line going down?</div>
+    <div class="statrow" id="finalstats"></div>
+    <div class="para" id="finalpara"></div>
+    <div class="discuss" id="discuss"></div>
+    <div class="row">
+      <button class="big" id="nextclaim" onclick="nextClaim()">Next claim →</button>
+      <button class="ghost" onclick="goMenu()">Back to menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- WARMUP -->
+<div class="wrap hidden" id="warm">
+  <div class="wu">
+    <div class="ph" style="justify-content:center;gap:2rem"><span>Down, Turn, or Sideways?</span><span id="wcount"></span></div>
+    <div class="timer" id="wtimer">90</div>
+    <div class="timebar"><i id="wbar" style="width:100%"></i></div>
+    <div class="pair" id="wpair"></div>
+    <div class="wbtns">
+      <button class="wbtn d" onclick="warmAnswer('down')">↓ Down<small>goes deeper · D</small></button>
+      <button class="wbtn t" onclick="warmAnswer('turn')">↻ Turn<small>pushes back · T</small></button>
+      <button class="wbtn s" onclick="warmAnswer('side')">⇢ Sideways<small>adds another thing · S</small></button>
+    </div>
+    <div class="wfb" id="wfb"></div>
+  </div>
+</div>
+
+<div class="wrap hidden" id="warmend">
+  <div class="final" style="text-align:center">
+    <h2>Time!</h2>
+    <div class="statrow" id="warmstats"></div>
+    <div class="discuss" style="text-align:left">
+      <b>The big idea:</b> sideways transitions (<i>moreover, also, additionally</i>) are fine for listing, but they don't build a line of reasoning. When you catch yourself writing "moreover," ask <b>"so what?"</b> and go <b style="color:var(--down)">down</b> instead: <i>therefore, as a result, which means, this matters because</i>.
+    </div>
+    <div class="row">
+      <button class="big" onclick="playRounds()">Now build the chain →</button>
+      <button class="big alt" onclick="startWarm()">Play again</button>
+      <button class="ghost" onclick="goMenu()">Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+/* rel: how the correct sentence connects to the one before it.
+   exp = explains/specifies, down = result/consequence, conc = concedes, turn = pushes back */
+const CLAIMS = [
+ {name:"Cereal Is Soup", claim:"Cereal is a soup.", links:[
+  {rel:"exp", s:"It has solid ingredients floating in a liquid, it is served in a bowl, and it is eaten with a spoon.",
+   side:"Cereal comes in hundreds of brightly colored shapes.", rest:"Cereal really is a kind of soup."},
+  {rel:"conc", s:"Some purists insist that a true soup must be served hot.",
+   side:"Many people eat cereal for dinner when they are too tired to cook.", rest:"The bowl, the spoon, and the liquid all say soup."},
+  {rel:"turn", s:"Gazpacho is served ice-cold, and nobody calls it a salad.",
+   side:"Milk is an excellent source of calcium.", rest:"Most soups, after all, are hot."},
+  {rel:"down", s:"The temperature rule collapses, and cereal takes its rightful place on the soup menu.",
+   side:"Some cereals even turn the milk chocolate-flavored.", rest:"Gazpacho is a cold soup."}
+ ]},
+ {name:"A Hot Dog Is a Sandwich", claim:"A hot dog is a sandwich.", links:[
+  {rel:"exp", s:"It is a filling held inside bread, which is the only rule a sandwich has ever had.",
+   side:"Hot dogs are especially popular at baseball games.", rest:"Calling a hot dog a sandwich is simply accurate."},
+  {rel:"down", s:"If we deny the hot dog its sandwich status, we must also kick out the sub, the hoagie, and the po'boy.",
+   side:"Mustard is the most popular hot dog topping in America.", rest:"The hot dog has bread and a filling."},
+  {rel:"conc", s:"The hot dog bun is attached at a hinge, unlike two separate slices.",
+   side:"Some people prefer turkey dogs to beef ones.", rest:"Subs and hoagies are sandwiches too."},
+  {rel:"turn", s:"A hinge is a design choice, not a change in identity, just as a book with a binding is still a book.",
+   side:"Hot dog eating contests are held every Fourth of July.", rest:"The bun really is connected on one side."}
+ ]},
+ {name:"Pineapple Belongs on Pizza", claim:"Pineapple belongs on pizza.", links:[
+  {rel:"exp", s:"Its sweetness cuts straight through the salt of the ham and cheese.",
+   side:"Pineapples take about two years to grow.", rest:"Pineapple is a great pizza topping."},
+  {rel:"down", s:"Every bite has contrast, the same principle behind salted caramel and sweet-and-sour chicken.",
+   side:"Pizza is the most ordered food on Friday nights.", rest:"The pineapple is sweet and the ham is salty."},
+  {rel:"conc", s:"Italian chefs have called the combination an insult to their tradition.",
+   side:"Some people put anchovies on their pizza.", rest:"Contrast is what makes flavors exciting."},
+  {rel:"turn", s:"Tradition describes where a food began, not where it is allowed to go, and tomatoes themselves were once newcomers to Italy.",
+   side:"Italy is also famous for its gelato.", rest:"Italian chefs really do dislike pineapple."}
+ ]},
+ {name:"Mandatory Nap Period", claim:"High schools should schedule a mandatory nap period.", links:[
+  {rel:"exp", s:"Teenagers' body clocks shift later, so most students arrive at school short on sleep.",
+   side:"Many schools are also adding more vending machines.", rest:"A nap period would be a smart addition to the school day."},
+  {rel:"down", s:"Tired students remember less of what they are taught, no matter how good the lesson is.",
+   side:"Some students like to sleep with a fan running.", rest:"Students are not getting enough sleep."},
+  {rel:"conc", s:"Critics argue that twenty minutes of sleep is twenty minutes of lost instruction.",
+   side:"Cafeteria food is another common student complaint.", rest:"Sleep affects memory."},
+  {rel:"turn", s:"A lesson taught to a half-asleep room is lost anyway, so the nap actually wins back learning time.",
+   side:"Some countries have longer summer breaks than the United States.", rest:"Critics do worry about lost class time."}
+ ]},
+ {name:"Ban the Snooze Button", claim:"The snooze button does more harm than good.", links:[
+  {rel:"exp", s:"It promises extra rest but delivers nine minutes of broken, low-quality sleep.",
+   side:"Most phones come with dozens of alarm sounds.", rest:"Hitting snooze is a bad habit."},
+  {rel:"down", s:"People who snooze often wake up groggier than if they had simply gotten up.",
+   side:"Some people set their clocks five minutes fast.", rest:"Snooze sleep is not good sleep."},
+  {rel:"conc", s:"Snoozing feels wonderful in the moment.",
+   side:"Coffee sales peak in the early morning.", rest:"Grogginess is a common result of snoozing."},
+  {rel:"turn", s:"A feeling that lasts nine minutes is a poor trade for a morning spent in a fog.",
+   side:"Many people also dislike Mondays.", rest:"Snoozing really does feel good."}
+ ]},
+ {name:"Water Is Not Wet", claim:"Water itself is not wet.", links:[
+  {rel:"exp", s:"Wetness is what happens when a liquid clings to something else.",
+   side:"Water covers about 71 percent of the Earth's surface.", rest:"Water does not have the property of wetness."},
+  {rel:"down", s:"Water can make a towel, a dog, or a sidewalk wet, but it cannot make itself wet.",
+   side:"Some people drink eight glasses of water a day.", rest:"Wetness involves a liquid touching something."},
+  {rel:"conc", s:"Common sense says that anything you can splash must be wet.",
+   side:"Ice is just frozen water.", rest:"Water cannot wet itself."},
+  {rel:"turn", s:"Fire is not burned and a knife is not cut, so the thing that causes a quality does not have to have it.",
+   side:"Firefighters use water to put out fires.", rest:"Water is very splashy."}
+ ]}
+];
+
+const REL = {
+ exp:{tag:"t-exp",cls:"exp",label:"→ Explain",
+   why:"It explains or specifies the sentence before it, which tells the reader exactly what you mean.",
+   right:[[": ","A colon says \"here's what I mean.\" Perfect when the second part explains the first."],
+          [" — ","A dash works like a louder colon: here comes the explanation."],
+          ["; in other words, ","Semicolon + transition + comma joins two full sentences correctly."],
+          ["; that is, ","Semicolon + transition + comma joins two full sentences correctly."]],
+   wrong:[[", ","Comma splice! A comma alone can't hold two complete sentences together."],
+          ["; however, ","Wrong logic. \"However\" signals a turn, but this sentence explains."],
+          ["; moreover, ","Sideways! \"Moreover\" just adds. This sentence explains, so the line goes deeper."],
+          [" in other words ","Run-on. Two full sentences need a semicolon or period, and the transition needs a comma."]]},
+ down:{tag:"t-down",cls:"down",label:"↓ Down",
+   why:"It shows what follows from the sentence before it. That's the line going deeper.",
+   right:[["; therefore, ","Semicolon + transition + comma: textbook."],
+          ["; consequently, ","Semicolon + transition + comma: textbook."],
+          [". As a result, ","Period + capital + transition + comma. Clean and correct."],
+          [", so ","Comma + coordinating conjunction (FANBOYS) can join two sentences."],
+          ["; as a result, ","Semicolon + transition + comma: textbook."]],
+   wrong:[[", therefore, ","Comma splice! \"Therefore\" is not a conjunction, so you need a semicolon or period before it."],
+          ["; however, ","Wrong logic. This sentence is a result, not a turn."],
+          ["; moreover, ","Sideways! \"Moreover\" just piles on. This sentence is a consequence."],
+          ["; therefore ","Missing comma. Semicolon + transition needs a comma after the transition."]]},
+ conc:{tag:"t-conc",cls:"conc",label:"↺ Concede",
+   why:"It admits the other side has a point, which sets up the push back and makes the argument stronger.",
+   right:[["; admittedly, ","Semicolon + transition + comma, and \"admittedly\" signals a concession."],
+          [". Granted, ","Period + capital + transition + comma. \"Granted\" signals a concession."],
+          [". Of course, ","Period + capital + transition + comma. \"Of course\" signals a concession."]],
+   wrong:[[", admittedly, ","Comma splice! A transition word can't glue two sentences together with just commas."],
+          ["; therefore, ","Wrong logic. The objection doesn't follow from your point; you're admitting it."],
+          ["; moreover, ","Wrong logic. \"Moreover\" adds support, but this sentence is the other side."],
+          [": ","A colon promises an explanation of what came before. This is a concession."]]},
+ turn:{tag:"t-turn",cls:"turn",label:"↻ Turn",
+   why:"It pushes back against the concession and steers the line back toward the claim.",
+   right:[["; however, ","Semicolon + transition + comma: textbook turn."],
+          [". Still, ","Period + capital + transition + comma."],
+          [", but ","Comma + coordinating conjunction (FANBOYS) can join two sentences."],
+          ["; nevertheless, ","Semicolon + transition + comma: textbook turn."],
+          [". Yet ","Period + \"Yet.\" As a conjunction it needs no comma after it."]],
+   wrong:[[", however, ","Comma splice! \"However\" is not a conjunction, so it needs a semicolon or period before it."],
+          ["; therefore, ","Wrong logic. You're pushing back, not drawing a conclusion."],
+          ["; moreover, ","Sideways! \"Moreover\" adds to the objection instead of answering it."],
+          ["; however ","Missing comma. Semicolon + transition needs a comma after the transition."]]}
+};
+
+const WARM = [
+ ["The cafeteria ran out of chicken nuggets by 11:30.","The lunch line turned into a riot of heartbroken freshmen.","down"],
+ ["My dog ate my homework.","I have nothing to turn in, and my grade is going to suffer.","down"],
+ ["Cats knock things off tables just to watch them fall.","They are basically running physics experiments on gravity.","down"],
+ ["The Wi-Fi went out during the group presentation.","Nobody could open the slides, and the whole thing fell apart.","down"],
+ ["Pigeons can recognize individual human faces.","The pigeon you shooed away yesterday probably remembers you.","down"],
+ ["The snooze button breaks up your last sleep cycle.","You wake up groggier than if you'd gotten up the first time.","down"],
+ ["Socks with sandals keep your feet warm and ventilated.","They are the most practical footwear for unpredictable spring weather.","down"],
+ ["Cereal looks like soup in every way.","Nobody has ever ordered it off a soup menu.","turn"],
+ ["Pineapple pizza has millions of fans.","Some Italian chefs treat it as a crime against food.","turn"],
+ ["Group projects are supposed to teach collaboration.","One person usually ends up doing all the work.","turn"],
+ ["Cats have a reputation for being aloof.","Many will follow their owners from room to room.","turn"],
+ ["Homework is supposed to build good study habits.","Too much of it leaves students exhausted and unmotivated.","turn"],
+ ["A hot dog technically has bread and a filling.","Almost no restaurant lists it under sandwiches.","turn"],
+ ["Cereal is crunchy.","It comes in fun shapes like stars and marshmallows.","side"],
+ ["Pizza is easy to share at parties.","Pizza comes in gluten-free crust.","side"],
+ ["The hot dog is a baseball classic.","Hot dogs are cheap to make.","side"],
+ ["Naps improve memory.","Naps can be taken on the couch or in a hammock.","side"],
+ ["Penguins are excellent swimmers.","Penguins mate for life.","side"],
+ ["Water covers most of the planet.","Water is needed to make coffee.","side"],
+ ["Tacos are portable.","Tacos come in hard and soft shells.","side"]
+];
+const WARMINFO = {
+ down:{name:"Down",col:"var(--down)",fits:"therefore · as a result · which means",why:"the second sentence follows from the first."},
+ turn:{name:"Turn",col:"var(--turn)",fits:"however · yet · still",why:"the second sentence pushes against the first."},
+ side:{name:"Sideways",col:"var(--side)",fits:"moreover · also · additionally",why:"the second sentence is just another fact. So what?"}
+};
+
+/* ============ STATE ============ */
+let rounds = 3, teams = 1, scores=[0,0,0,0], cur=0, streak=0, done=new Set();
+let G=null; // chain game state
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+document.querySelectorAll('#roundseg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#roundseg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); rounds=+b.dataset.r; $('rcount').textContent=rounds;
+});
+function playRounds(){ const order=[...CLAIMS.keys()].filter(i=>!done.has(i)).concat([...done]); startChain(order[0],true,order.slice(0,rounds)); }
+document.querySelectorAll('#teamseg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#teamseg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); teams=+b.dataset.t; cur=0; renderScore();
+});
+function resetScores(){scores=[0,0,0,0];streak=0;cur=0;done.clear();renderClaims();renderScore()}
+function renderScore(){
+  let h='';
+  if(teams===1) h+=`<div class="pill"><span class="lbl">Score</span>${scores[0]}</div>`;
+  else for(let t=0;t<teams;t++) h+=`<div class="pill team ${cur===t?'on':''}"><span class="lbl">Team ${TN[t]}</span>${scores[t]}</div>`;
+  if(streak>=2) h+=`<div class="pill streak">🔥 ${streak} streak</div>`;
+  $('scorebox').innerHTML=h;
+}
+const TN='ABCD';
+function addPts(n,t=cur){scores[t]+=n;renderScore()}
+const nextTeam=()=>(cur+1)%teams;
+let QT=null;
+function startQT(){stopQT();let t=30;const el=()=>document.getElementById('qtime');
+  const draw=()=>{if(el()){el().textContent=t>0?`⏱ ${t}s`:'⏱ Lock it in!';el().classList.toggle('low',t<=5)}};draw();
+  QT=setInterval(()=>{t--;draw();if(t<=0)stopQT()},1000)}
+function stopQT(){if(QT){clearInterval(QT);QT=null}}
+function banner(txt,col){const b=$('banner');b.textContent=txt;b.style.color=col;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}
+function show(id){['menu','game','final','warm','warmend'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function goMenu(){stopWarm();stopQT();renderClaims();show('menu')}
+function renderClaims(){
+  $('claimlist').innerHTML=CLAIMS.map((c,i)=>`<button class="claimbtn ${done.has(i)?'done':''}" onclick="startChain(${i},false)">${c.name}</button>`).join('');
+}
+
+/* ============ CHAIN GAME ============ */
+function lowerFirst(s){ if(/^(Italian|I |I')/.test(s)) return s; return s.charAt(0).toLowerCase()+s.slice(1) }
+function joinText(j,s){ // j ends with ". X" => capitalized; otherwise lower
+  const body=s.replace(/\.$/,'');
+  return lowerFirst(body);
+}
+function startChain(i,all,plan){
+  stopWarm(); cur=0;
+  G={ci:i,all,plan:plan||(all?(G&&G.plan)||[i]:[i]),li:0,phase:'move',joints:[],results:[],pts:0,moveRight:0,puncRight:0};
+  show('game'); renderScore(); renderChain(); askMove();
+}
+function claim(){return CLAIMS[G.ci]}
+function renderChain(extra){
+  const c=claim();
+  $('claimname').textContent=c.name;
+  $('prog').innerHTML=c.links.map((_,i)=>`<i class="${i<G.results.length?(G.results[i].move?'on':'x'):''}"></i>`).join('');
+  let h=`<div class="link claim">${esc(c.claim)}</div>`;
+  for(let i=0;i<G.joints.length;i++){
+    const L=c.links[i], J=G.joints[i], R=REL[L.rel];
+    h+=`<div class="joint ${J.snap?'snap':'ok'}"><span class="ring"></span>${J.j?`<span class="j">${esc(J.j.trim()||'—')}</span>`:''}</div>`;
+    h+=`<div class="link ${R.cls}"><span class="tag ${R.tag}">${R.label}</span>${esc(L.s)}</div>`;
+  }
+  if(extra) h+=extra;
+  else if(G.li<c.links.length) h+=`<div class="joint"><span class="ring"></span></div><div class="link pending">Link ${G.li+1}: what comes next?</div>`;
+  $('chain').innerHTML=h;
+}
+function turnLabel(stealT){
+  const who = teams>1 ? (stealT!==undefined?`<span style="color:var(--side)">Team ${TN[stealT]} STEAL!</span>`:`<span style="color:var(--gold)">Team ${TN[cur]}'s turn</span>`) : '';
+  $('turnname').innerHTML = who+`<span class="qt" id="qtime"></span>`; startQT(); }
+function askMove(){
+  const c=claim(), L=c.links[G.li];
+  G.phase='move'; G.steal=false;
+  G.opts=shuffle([{t:L.s,k:'right'},{t:L.side,k:'side'},{t:L.rest,k:'rest'}]);
+  $('stepname').textContent=`Link ${G.li+1} of ${c.links.length} · Step 1: The move`;
+  turnLabel();
+  $('qtitle').textContent='Which sentence takes the line deeper?';
+  $('qsub').textContent='Look at the last link in the chain. Which next sentence builds on it, instead of wandering sideways or repeating?';
+  $('opts').innerHTML=G.opts.map((o,i)=>`<button class="opt" onclick="chooseMove(${i})"><span class="k">${i+1}</span><span>${esc(o.t)}</span></button>`).join('');
+  $('rules').innerHTML='';
+  hideFb();
+}
+function chooseMove(i){
+  if(G.phase!=='move')return;
+  const c=claim(),L=c.links[G.li],R=REL[L.rel],o=G.opts[i];
+  const whatOf=k=>k==='side'?'That one went <b>sideways</b>: it\'s a new, unrelated point. A "moreover" sentence like that leaves the last idea unfinished.':'That one just <b>repeats</b> what the chain already said. The line spins its wheels instead of moving.';
+  if(teams>1&&!G.steal&&o.k!=='right'){
+    G.steal=true; streak=0; renderScore();
+    const b=$('opts').children[i]; b.disabled=true; b.classList.add('wrong');
+    b.insertAdjacentHTML('beforeend',o.k==='side'?`<span class="tag t-side lab">⇢ Sideways</span>`:`<span class="tag t-rest lab">⟲ Repeats</span>`);
+    fb(false,'SNAP!',`${whatOf(o.k)}<br><b style="color:var(--gold)">Team ${TN[nextTeam()]}, steal it for 1 point!</b>`);
+    banner('SNAP!','var(--side)'); $('chainpanel').classList.remove('shake');void $('chainpanel').offsetWidth;$('chainpanel').classList.add('shake');
+    turnLabel(nextTeam()); return;
+  }
+  stopQT();
+  G.phase='moveDone';
+  const stealing=G.steal, team=stealing?nextTeam():cur;
+  const btns=[...$('opts').children];
+  btns.forEach((b,bi)=>{b.disabled=true;const k=G.opts[bi].k;
+    const lab=k==='right'?`<span class="tag ${R.tag} lab">${R.label}</span>`:k==='side'?`<span class="tag t-side lab">⇢ Sideways</span>`:`<span class="tag t-rest lab">⟲ Repeats</span>`;
+    if(!b.querySelector('.lab'))b.insertAdjacentHTML('beforeend',lab);
+    if(k==='right')b.classList.add('right'); else if(bi===i)b.classList.add('wrong');});
+  const ok=o.k==='right';
+  G.curMove=ok;
+  if(ok&&stealing){
+    G.pts+=1; addPts(1,team); G.moveRight++;
+    fb(true,`Stolen! Team ${TN[team]} +1`,R.why); banner('Stolen!','var(--gold)');
+  } else if(ok){
+    streak++; const p=1; G.pts+=p; addPts(p); G.moveRight++;
+    fb(true,`Deeper! +${p}`,R.why);
+    banner(streak>=3?`🔥 ${streak} streak!`:'Deeper!',`var(--down)`);
+  } else {
+    streak=0; renderScore();
+    const what=whatOf(o.k);
+    fb(false,stealing?'No steal. The chain broke.':'SNAP! The chain broke.',`${what} The deeper move is highlighted in green. ${R.why}`);
+    banner('SNAP!','var(--side)');
+    $('chainpanel').classList.remove('shake');void $('chainpanel').offsetWidth;$('chainpanel').classList.add('shake');
+  }
+  $('nextbtn').textContent='Now punctuate it ⏎';
+  showNext();
+}
+function askPunc(){
+  const c=claim(),L=c.links[G.li],R=REL[L.rel];
+  G.phase='punc'; G.steal=false; turnLabel();
+  const prev=G.li===0?c.claim:c.links[G.li-1].s;
+  const r=pick(R.right), w=shuffle(R.wrong).slice(0,3);
+  G.popts=shuffle([{j:r[0],why:r[1],ok:true},...w.map(x=>({j:x[0],why:x[1],ok:false}))]);
+  $('stepname').textContent=`Link ${G.li+1} of ${c.links.length} · Step 2: The joint`;
+  $('qtitle').textContent='Which joint is punctuated correctly?';
+  const tail=prev.replace(/\.$/,'').split(' ').slice(-5).join(' ');
+  $('qsub').innerHTML=`Join the last link to the new one. This move is a <span class="tag ${R.tag}">${R.label}</span>, so the transition has to match the logic <i>and</i> the punctuation.`;
+  const head=s=>s.split(' ').slice(0,6).join(' ');
+  $('opts').innerHTML=G.popts.map((o,i)=>{
+    const nxt=joinText(o.j,L.s);
+    return `<button class="opt" onclick="choosePunc(${i})"><span class="k">${i+1}</span><span>…${esc(tail)}<span class="punc">${esc(o.j)}</span>${esc(head(nxt))}…</span></button>`}).join('');
+  $('rules').innerHTML=`<span><code>; however,</code> semicolon + transition + comma</span><span><code>. However,</code> period + transition + comma</span><span><code>, so</code> comma + FANBOYS</span><span><code>:</code> here's what I mean</span><span><code>, however,</code> = comma splice</span>`;
+  renderChain(`<div class="joint"><span class="ring"></span><span class="j">?</span></div><div class="link ${R.cls}"><span class="tag ${R.tag}">${R.label}</span>${esc(L.s)}</div>`);
+  hideFb();
+}
+function choosePunc(i){
+  if(G.phase!=='punc')return;
+  const c=claim(),L=c.links[G.li],o=G.popts[i];
+  if(teams>1&&!G.steal&&!o.ok){
+    G.steal=true;
+    const b=$('opts').children[i]; b.disabled=true; b.classList.add('wrong');
+    b.children[1].insertAdjacentHTML('beforeend',`<span class="why"><b>✗</b> ${esc(o.why)}</span>`);
+    fb(false,'Not quite.',`<b style="color:var(--gold)">Team ${TN[nextTeam()]}, steal it for 1 point!</b>`);
+    turnLabel(nextTeam()); return;
+  }
+  stopQT();
+  G.phase='puncDone';
+  const stealing=G.steal, team=stealing?nextTeam():cur;
+  const btns=[...$('opts').children];
+  btns.forEach((b,bi)=>{b.disabled=true;const p=G.popts[bi];
+    if(p.ok)b.classList.add('right'); else if(bi===i)b.classList.add('wrong');
+    if(p.ok||bi===i) b.children[1].insertAdjacentHTML('beforeend',`<span class="why">${p.ok?'<b>✓</b> ':'<b>✗</b> '}${esc(p.why)}</span>`);});
+  const right=G.popts.find(p=>p.ok);
+  if(o.ok){ const p=1; G.pts+=p; addPts(p,team); G.puncRight++; fb(true,stealing?`Stolen! Team ${TN[team]} +${p}`:`Clean joint! +${p}`,o.why); banner(stealing?'Stolen!':'+1','var(--turn)'); }
+  else { fb(false,'Not quite.',`${o.why}<br>Correct: <span class="punc">${esc(right.j)}</span> ${esc(right.why)}`); }
+  G.joints.push({j:right.j,snap:!G.curMove});
+  G.results.push({move:G.curMove,punc:o.ok});
+  G.li++;
+  renderChain();
+  $('nextbtn').textContent=G.li<c.links.length?'Next link ⏎':'See the finished paragraph ⏎';
+  showNext();
+}
+function advance(){
+  if(!$('final').classList.contains('hidden')){nextClaim();return}
+  if(G.phase==='moveDone'){askPunc();return}
+  if(G.phase==='puncDone'){
+    if(teams>1){cur=nextTeam();renderScore()}
+    if(G.li<claim().links.length) askMove(); else finish();
+  }
+}
+function finish(){
+  const c=claim(); done.add(G.ci);
+  let h=esc(c.claim.replace(/\.$/,''));
+  c.links.forEach((L,i)=>{
+    const j=G.joints[i].j, R=REL[L.rel];
+    h+=`<span class="tw ${R.cls}">${esc(j).trimEnd()}</span> `+esc(joinText(j,L.s));
+  });
+  h+='.';
+  $('finaltitle').textContent=c.name;
+  $('finalpara').innerHTML=h;
+  $('finalstats').innerHTML=`<div class="stat"><b>${G.moveRight}/4</b><span>Deep moves</span></div><div class="stat"><b>${G.puncRight}/4</b><span>Clean joints</span></div><div class="stat"><b>+${G.pts}</b><span>Points (of 8)</span></div>`;
+  $('discuss').innerHTML=`<b>Talk about it:</b> Where does the paragraph <b style="color:var(--conc)">concede</b> and then <b style="color:var(--turn)">turn</b>? Why does admitting the other side make the claim stronger? Now try it: replace one transition with <i>"moreover"</i> and read it again. What breaks?`;
+  const pos=G.plan.indexOf(G.ci);
+  $('nextclaim').textContent=G.all&&pos<G.plan.length-1?`Next claim (${pos+2} of ${G.plan.length}) →`:(G.all?'Final scores →':'Pick another claim →');
+  show('final');
+}
+function nextClaim(){
+  if(G&&G.all){const pos=G.plan.indexOf(G.ci); if(pos>-1&&pos<G.plan.length-1){startChain(G.plan[pos+1],true,G.plan);return}}
+  if(G&&G.all){showFinalScores();return}
+  goMenu();
+}
+function showFinalScores(){
+  $('finaltitle').textContent='Final Scores';
+  $('finalstats').innerHTML=teams===1?`<div class="stat"><b>${scores[0]}</b><span>Class score</span></div>`:
+   scores.slice(0,teams).map((v,t)=>`<div class="stat"><b>${v}</b><span>Team ${TN[t]}</span></div>`).join('');
+  const top=Math.max(...scores.slice(0,teams)), winners=[...TN.slice(0,teams)].filter((_,t)=>scores[t]===top);
+  $('finalpara').innerHTML=teams>1?(winners.length>1?`It's a tie between Team ${winners.join(' and Team ')}! 🤝`:`🏆 Team ${winners[0]} wins the chain!`):`🏆 ${G.plan.length} chains built. Down, not sideways.`;
+  $('discuss').innerHTML='<b>Exit ticket:</b> Write your own 3-link chain for a silly claim (is a Pop-Tart a ravioli? is a straw one hole or two?). Use one <b style="color:var(--down)">down</b> transition with a semicolon, one <b style="color:var(--conc)">concession</b>, and one <b style="color:var(--turn)">turn</b>.';
+  $('nextclaim').textContent='Back to menu';
+  G.all=false; G.ci=-1;
+  show('final');
+}
+function fb(good,head,body){const f=$('fb');f.className='fb show '+(good?'good':'bad');f.innerHTML=`<div class="head">${head}</div>${body}`}
+function hideFb(){$('fb').className='fb';$('nextbtn').classList.remove('show')}
+function showNext(){$('nextbtn').classList.add('show')}
+
+/* ============ WARM-UP ============ */
+let W=null;
+function startWarm(){
+  stopWarm();
+  W={q:shuffle(WARM),i:0,right:0,total:0,t:90,best:0,run:0,locked:false};
+  show('warm'); renderScore(); warmQ();
+  W.timer=setInterval(()=>{W.t--;$('wtimer').textContent=W.t;$('wtimer').classList.toggle('low',W.t<=10);$('wbar').style.width=(W.t/90*100)+'%';if(W.t<=0)endWarm()},1000);
+  $('wtimer').textContent=90;$('wbar').style.width='100%';$('wtimer').classList.remove('low');
+}
+function stopWarm(){if(W&&W.timer){clearInterval(W.timer);W.timer=null}}
+function warmQ(){
+  if(W.i>=W.q.length){W.q=W.q.concat(shuffle(WARM));}
+  const [a,b]=W.q[W.i];
+  $('wpair').innerHTML=`${esc(a)} <span class="gap" id="wgap">???</span> ${esc(b)}`;
+  $('wcount').textContent=`${W.right} right · ${W.total} answered`;
+  document.querySelectorAll('.wbtn').forEach(x=>x.disabled=false);
+  W.locked=false;
+}
+function warmAnswer(k){
+  if(!W||W.locked||!W.timer)return; W.locked=true;
+  const [a,b,ans]=W.q[W.i], I=WARMINFO[ans];
+  W.total++;
+  const ok=k===ans;
+  if(ok){W.right++;W.run++;W.best=Math.max(W.best,W.run);}else W.run=0;
+  const g=$('wgap'); g.classList.add('fill'); g.style.color=I.col; g.textContent=I.fits.split(' · ')[0];
+  $('wfb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'✓ Yes!':'✗ Nope.'}</span> It's <b style="color:${I.col}">${I.name}</b>: ${I.why} <span style="color:var(--dim)">Fits: ${I.fits}</span>`;
+  document.querySelectorAll('.wbtn').forEach(x=>x.disabled=true);
+  setTimeout(()=>{if(!W.timer)return;W.i++;warmQ()},ok?1100:2200);
+}
+function endWarm(){
+  stopWarm();
+  $('warmstats').innerHTML=`<div class="stat"><b>${W.right}</b><span>Correct</span></div><div class="stat"><b>${W.total?Math.round(W.right/W.total*100):0}%</b><span>Accuracy</span></div><div class="stat"><b>${W.best}</b><span>Best run</span></div>`;
+  $('wfb').innerHTML='';
+  show('warmend');
+}
+
+/* ============ KEYS ============ */
+document.addEventListener('keydown',e=>{
+  if(!$('warm').classList.contains('hidden')){
+    const m={d:'down',t:'turn',s:'side','1':'down','2':'turn','3':'side'}[e.key.toLowerCase()];
+    if(m)warmAnswer(m); return;
+  }
+  if(!$('game').classList.contains('hidden')){
+    const n=parseInt(e.key);
+    if(n>=1&&n<=4){const b=$('opts').children[n-1];if(b&&!b.disabled)b.click()}
+    if((e.key==='Enter'||e.key===' ')&&$('nextbtn').classList.contains('show')){e.preventDefault();advance()}
+    return;
+  }
+  if(!$('final').classList.contains('hidden')&&e.key==='Enter'){nextClaim()}
+});
+
+renderClaims(); renderScore();
+</script>
+</body>
+</html>
