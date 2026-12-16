@@ -199,7 +199,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="mode">
       <div class="kick">Main game · about 5 min per claim</div>
       <h2>Build the Chain</h2>
-      <p>Four links per claim. Each link: (1) pick the move that goes deeper, (2) punctuate the joint. Use keys <b>1–4</b> and <b>Enter</b>.</p>
+      <p>3 to 5 links per claim, never in the same pattern. Each link: (1) pick the move that goes deeper, (2) punctuate the joint or choose the conjunctive adverb. Then a bonus round on dashes or super-comma semicolons. Use keys <b>1–4</b> and <b>Enter</b>.</p>
       <button class="big" onclick="playRounds()">Play <span id="rcount">3</span> claims</button>
       <div class="setup" style="justify-content:flex-start;margin-top:.8rem">Rounds:
         <div class="seg" id="roundseg"><button data-r="3" class="on">3 (~15 min)</button><button data-r="4">4 (~20 min)</button><button data-r="6">6 (~30 min)</button></div>
@@ -212,7 +212,7 @@ button{font-family:inherit;cursor:pointer}
     <ol>
       <li><b>Split the room</b> into 2–4 teams and pick the number at the top. Turns rotate automatically: one team per link.</li>
       <li><b>Read the chain aloud.</b> The team on the clock gets <b>30 seconds</b> to talk it over, then shouts its pick. You click it (or press 1–4).</li>
-      <li><b>Each link has two steps</b>, worth 1 point each: pick the sentence that goes deeper, then pick the correctly punctuated joint. A full link = 2 points. Going sideways, pivoting to a concession too soon, leaping to an unearned conclusion, or repeating = 0 and the chain snaps. The wrong options are all on topic, so teams have to argue it out.</li>
+      <li><b>Each link has two steps</b>, worth 1 point each: pick the sentence that goes deeper, then either punctuate the joint or choose the right conjunctive adverb. A full link = 2 points. Every chain ends with a 1-point bonus on dashes or super-comma semicolons. Every question has exactly one right answer. Going sideways, pivoting to a concession too soon, leaping to an unearned conclusion, or repeating = 0 and the chain snaps. The wrong options are all on topic, so teams have to argue it out.</li>
       <li><b>Wrong answer? Steal!</b> The next team gets one shot at the remaining options for 1 point. The scoreboard at the top keeps track automatically.</li>
       <li><b>Timing:</b> warm-up 90 seconds, then 3 claims is about 15 minutes, 4 is about 20.</li>
       <li><b>After each claim</b>, read the finished paragraph together and hit the "Talk about it" question. Start with the 90-second warm-up as a whole class.</li>
@@ -295,17 +295,13 @@ const CLAIMS = [
    side:"Cereal is also eaten at any time of day, from an early breakfast to a late-night snack.",
    leap:"Restaurants should be required to list cereal in the soup section of their menus.",
    pivot:"Some purists insist that a true soup must be served hot."},
-  {rel:"down", s:"The only thing keeping cereal off the soup list is habit, not logic.",
+  {rel:"down", s:"By every rule we use to define soup, cereal qualifies.",
    side:"Cereal can be made with oat milk, almond milk, or even yogurt instead.",
    rest:"Floating solids, a bowl, and a spoon are exactly what define a soup.",
    pivot:"Most people would never think of calling their breakfast soup."},
-  {rel:"exp", s:"We call it breakfast because of when we eat it, but timing describes a meal, not a dish.",
-   side:"Many soups, like chicken noodle, are eaten for comfort, just as cereal often is.",
-   leap:"Every food eaten in the morning, including eggs and toast, could be called soup.",
-   pivot:"Critics point out that soup is usually savory, while cereal is almost always sweet."},
   {rel:"down", s:"Once we sort food by what it is rather than when we eat it, cereal earns its place on the soup menu.",
    side:"Breakfast is often called the most important meal of the day by nutrition experts.",
-   rest:"Breakfast and lunch are names for times of day, not names for types of food.",
+   rest:"Cereal fits each of the rules that people use to define a soup.",
    pivot:"Soup lovers might still object that cereal has no real broth at all."}
  ]},
  {name:"A Hot Dog Is a Sandwich", claim:"A hot dog is a sandwich.", links:[
@@ -320,11 +316,7 @@ const CLAIMS = [
   {rel:"exp", s:"Every one of those is a single hinged roll wrapped around a filling, exactly like a hot dog.",
    side:"Subs and hoagies are usually eaten for lunch, which is when most hot dogs are eaten too.",
    leap:"Since subs are sandwiches, the hot dog must be the most important sandwich of all.",
-   pivot:"Many people simply feel that a hot dog belongs in a category of its own."},
-  {rel:"down", s:"The hot dog question is really a test of whether our definitions mean anything at all.",
-   side:"Some hot dog buns are even sliced from the top instead of from the side.",
-   rest:"Subs, hoagies, and po'boys all share the hot dog's basic design.",
-   pivot:"Food experts disagree, and some say the shape of the bread matters most."}
+   pivot:"Many people simply feel that a hot dog belongs in a category of its own."}
  ]},
  {name:"Pineapple Belongs on Pizza", claim:"Pineapple belongs on pizza.", links:[
   {rel:"exp", s:"Its sweetness cuts straight through the salt of the ham and cheese.",
@@ -335,13 +327,9 @@ const CLAIMS = [
    side:"Ham is one of the most popular pizza toppings in the United States, with or without fruit.",
    rest:"The sweet fruit balances out the salty meat and cheese sitting underneath it.",
    pivot:"Plenty of people pick the pineapple off before they take a single bite."},
-  {rel:"exp", s:"Salt makes sweetness taste brighter, and sweetness keeps salt from overwhelming the tongue.",
+  {rel:"down", s:"Rejecting pineapple means rejecting one of the oldest tricks in cooking, not just one topping.",
    side:"Pineapple also caramelizes in a hot oven, which adds a slightly smoky flavor.",
    leap:"Contrast, then, is the only thing that really matters in cooking.",
-   pivot:"Some people argue that fruit simply doesn't belong in a hot, savory dish."},
-  {rel:"down", s:"Rejecting pineapple means rejecting one of the oldest tricks in cooking, not just one topping.",
-   side:"Italian food has many regional styles, from Neapolitan to Roman to Sicilian.",
-   rest:"Sweet and salty flavors each make the other one taste stronger.",
    pivot:"Tradition-minded chefs say pizza should stay the way it was first made."}
  ]},
  {name:"Mandatory Nap Period", claim:"High schools should schedule a mandatory nap period.", links:[
@@ -357,27 +345,27 @@ const CLAIMS = [
    side:"A short nap can also improve mood and lower stress for the rest of the day.",
    leap:"Sleep deprivation is the real cause of nearly every bad grade in the building.",
    pivot:"Not every student would actually be able to fall asleep in a bright classroom."},
-  {rel:"down", s:"A nap period would not be a break from learning but the thing that makes the rest of the day stick.",
-   side:"Some districts have already experimented with pushing back their start times.",
-   rest:"Memory depends on sleep, which is why tired students forget so much.",
-   pivot:"Finding a quiet space for hundreds of sleeping students would be a challenge."}
+  {rel:"inst", s:"It spends the whole class fighting just to stay awake.",
+   side:"Many teachers also notice more yawning in the afternoon.",
+   leap:"No student should be taught anything at all after lunch.",
+   pivot:"Some students insist they focus fine on very little sleep."}
  ]},
  {name:"Ban the Snooze Button", claim:"The snooze button does more harm than good.", links:[
   {rel:"exp", s:"It promises extra rest but delivers nine minutes of broken, low-quality sleep.",
    side:"Most phones also let users choose from dozens of different alarm sounds.",
    leap:"Phone makers should be banned from including a snooze button at all.",
    pivot:"Snoozing does feel wonderful in the moment."},
-  {rel:"down", s:"People who snooze often wake up groggier than if they had simply gotten up.",
-   side:"Many people also set several alarms in a row to make sure they wake up.",
-   rest:"Those extra nine minutes are interrupted, shallow, and not truly restful.",
-   pivot:"Some people claim they genuinely need those extra minutes to feel human."},
   {rel:"exp", s:"Each alarm drags the brain out of deep sleep, and nine minutes is not enough time to sink back in.",
    side:"Grogginess can also be caused by dehydration or a late dinner.",
    leap:"Snoozing is more dangerous than skipping sleep entirely.",
    pivot:"A few studies suggest that snoozing may not affect everyone equally."},
+  {rel:"down", s:"People who snooze often wake up groggier than if they had simply gotten up.",
+   side:"Many people also set several alarms in a row to make sure they wake up.",
+   rest:"Nine minutes is too short for the brain to return to deep sleep.",
+   pivot:"Some people claim they genuinely need those extra minutes to feel human."},
   {rel:"down", s:"The button that promises a gentler morning actually guarantees a rougher one.",
    side:"Plenty of people also love staying in bed late on the weekends.",
-   rest:"The brain cannot sink back into deep sleep in just nine minutes.",
+   rest:"Snoozers tend to feel more tired than people who get up right away.",
    pivot:"Many people would rather feel groggy than face the alarm right away."}
  ]},
  {name:"Water Is Not Wet", claim:"Water itself is not wet.", links:[
@@ -389,52 +377,101 @@ const CLAIMS = [
    side:"Other liquids, like oil and juice, can cling to surfaces in the same way.",
    rest:"A surface becomes wet only when some liquid sticks to it.",
    pivot:"Most people would laugh at the idea that water isn't wet."},
-  {rel:"exp", s:"Wetness needs both a liquid and a surface for it to cling to, and water alone is only one of them.",
+  {rel:"inst", s:"It is the cause of wetness, the way fire is the cause of burning.",
    side:"Water also feels cold on the skin because it carries heat away.",
    leap:"Wetness is not a real physical property at all.",
    pivot:"Some scientists define wetness differently, as simply being made of liquid."},
   {rel:"down", s:"Calling water wet confuses the cause of a quality with the thing that has it.",
    side:"Splashing is also one of the most fun ways to play with water.",
-   rest:"A liquid by itself is missing the surface it needs to make anything wet.",
+   rest:"Water makes other things wet the way fire makes other things burn.",
    pivot:"Everyday language treats water and wetness as basically the same thing."}
  ]}
 ];
 
 const REL = {
  exp:{tag:"t-exp",cls:"exp",label:"→ Explain",
-   why:"It explains what the last sentence means, so the reader sees exactly why it's true.",
-   words:["in other words","that is","specifically"], wrongW:["therefore","moreover","however"],
+   why:"It explains or specifies the last sentence, so the reader sees exactly what it means.",
+   words:["that is","specifically"], wrongW:["therefore","however","instead"],
    wwhy:{therefore:"Backwards! \"Therefore\" would make this the RESULT of the last sentence, but it's actually the explanation."},
-   ok:"and the transition signals an explanation."},
+   ok:"and the transition signals an explanation.", adv:"explains or specifies the last sentence"},
  down:{tag:"t-down",cls:"down",label:"↓ Down",
    why:"It shows what follows from the last sentence. That's the line going deeper.",
-   words:["therefore","consequently","as a result","thus"], wrongW:["moreover","however","similarly"],
-   wwhy:{}, ok:"and the transition signals a result."},
- conc:{tag:"t-conc",cls:"conc",label:"↺ Concede",
-   why:"It admits the other side has a point, which sets up the push-back and makes the argument stronger.",
-   words:["admittedly","granted","of course","to be fair"], wrongW:["therefore","moreover","similarly"],
-   wwhy:{moreover:"\"Moreover\" adds support for your side, but this sentence gives the OTHER side a point."},
-   ok:"and the transition signals a concession."},
- turn:{tag:"t-turn",cls:"turn",label:"↻ Turn",
-   why:"It pushes back against the concession and steers the line back toward the claim.",
-   words:["however","nevertheless","still","even so"], wrongW:["therefore","moreover","in fact"],
-   wwhy:{moreover:"\"Moreover\" would add to the objection instead of answering it."},
-   ok:"and the transition signals a push-back."}
+   words:["therefore","consequently","as a result"], wrongW:["however","instead","similarly"],
+   wwhy:{}, ok:"and the transition signals a result.", adv:"is a result of the last sentence"},
+ inst:{tag:"t-turn",cls:"turn",label:"⇄ Instead",
+   why:"The last sentence ruled something out; this one says what happens in its place.",
+   words:["instead"], wrongW:["therefore","similarly","in other words"],
+   wwhy:{}, ok:"and \"instead\" replaces what the last sentence ruled out.", adv:"replaces what the last sentence ruled out"}
 };
 const WORDWHY={
  therefore:"\"Therefore\" signals a result, but this sentence doesn't follow from the last one.",
+ consequently:"\"Consequently\" signals a result, but this sentence doesn't follow from the last one.",
  moreover:"\"Moreover\" just adds another point: the sideways move.",
- however:"\"However\" signals a turn, but this sentence doesn't push against the last one.",
- similarly:"\"Similarly\" signals a parallel example, but this sentence isn't a comparison.",
- "in fact":"\"In fact\" intensifies the last point, but this sentence pushes back against it."
+ however:"\"However\" signals a contrast, but this sentence doesn't push against the last one.",
+ nevertheless:"\"Nevertheless\" means \"in spite of that,\" but nothing here is being pushed against.",
+ similarly:"\"Similarly\" signals a comparison, but this sentence isn't a parallel example.",
+ instead:"\"Instead\" replaces something the last sentence rejected, but nothing was rejected.",
+ "in other words":"\"In other words\" restates the same idea, but this sentence says something new.",
+ "that is":"\"That is\" restates or clarifies, but this sentence moves to a new idea."
 };
+/* adverb rounds: one correct word, distractors drawn from groups so no two synonyms both fit */
+const ADV={
+ exp:{right:["that is","specifically"], groups:[["therefore","consequently"],["however","nevertheless"],["instead"]]},
+ down:{right:["therefore","consequently","as a result"], groups:[["however","nevertheless"],["instead"],["similarly"]]},
+ inst:{right:["instead"], groups:[["therefore","consequently"],["similarly"],["in other words"]]}
+};
+function genAdverb(rel){
+  const A=ADV[rel], R=REL[rel], p=Math.random()<.6?';':'.';
+  const w=pick(A.right);
+  return [{j:fmtJ(p,w,true),ok:true,why:`"${cap(w)}" is right: this sentence ${R.adv}.`},
+    ...A.groups.map(g=>{const x=pick(g);return {j:fmtJ(p,x,true),ok:false,why:(R.wwhy[x]||WORDWHY[x])}})];
+}
+const BONUS=[
+ {kind:"Super-comma semicolons", q:"Which sentence is punctuated correctly?", o:[
+  ["The judges came from Austin, Texas; Portland, Oregon; and Miami, Florida.",1,"Semicolons work as super-commas: they separate list items that already contain commas."],
+  ["The judges came from Austin, Texas, Portland, Oregon, and Miami, Florida.",0,"All commas: the reader can't tell where one city ends and the next begins."],
+  ["The judges came from Austin; Texas, Portland; Oregon, and Miami; Florida.",0,"The semicolons are in the wrong spots: they split each city from its own state."],
+  ["The judges came from: Austin, Texas; Portland, Oregon; and Miami, Florida.",0,"No colon after a preposition like \"from.\" A colon needs a complete sentence before it."]]},
+ {kind:"Super-comma semicolons", q:"Which sentence is punctuated correctly?", o:[
+  ["The snack table had cereal, which is soup; hot dogs, which are sandwiches; and water, which is not wet.",1,"Each item has its own comma inside it, so semicolons separate the items."],
+  ["The snack table had cereal, which is soup, hot dogs, which are sandwiches, and water, which is not wet.",0,"All commas: it reads like a jumble. Items that contain commas need semicolons between them."],
+  ["The snack table had cereal; which is soup, hot dogs; which are sandwiches, and water; which is not wet.",0,"Semicolons and commas are swapped: the semicolons cut each item in half."],
+  ["The snack table had: cereal, which is soup; hot dogs, which are sandwiches; and water, which is not wet.",0,"No colon right after a verb. \"The snack table had\" isn't a complete sentence."]]},
+ {kind:"Super-comma semicolons", q:"Which sentence is punctuated correctly?", o:[
+  ["The nap room would need a dim light, which calms; soft music, which relaxes; and a strict timer, which keeps naps short.",1,"Semicolons separate the three items because each item already has a comma."],
+  ["The nap room would need a dim light, which calms, soft music, which relaxes, and a strict timer, which keeps naps short.",0,"All commas: is \"soft music\" a new item or part of the last one? Super-commas fix that."],
+  ["The nap room would need a dim light; which calms, soft music; which relaxes, and a strict timer; which keeps naps short.",0,"The semicolons are in the wrong spots: they split each item from its own description."],
+  ["The nap room would need a dim light, which calms; soft music, which relaxes, and a strict timer, which keeps naps short.",0,"Inconsistent: once you use a super-comma semicolon, every item break needs one, including before \"and.\""]]},
+ {kind:"Dashes", q:"Which sentence is punctuated correctly?", o:[
+  ["The hot dog — despite its hinged bun — is still a sandwich.",1,"A pair of dashes sets off an interruption. Open it, close it."],
+  ["The hot dog — despite its hinged bun, is still a sandwich.",0,"Mismatched: an interruption that opens with a dash has to close with a dash."],
+  ["The hot dog despite its hinged bun — is still a sandwich.",0,"Only one dash: the interruption never opens."],
+  ["The hot dog; despite its hinged bun; is still a sandwich.",0,"Semicolons join complete sentences. They can't set off an interruption."]]},
+ {kind:"Dashes", q:"Which sentence is punctuated correctly?", o:[
+  ["Three things make a soup — liquid, solids, and a spoon — and cereal has all three.",1,"Dashes wrap a list that has its own commas, so the main sentence stays clear."],
+  ["Three things make a soup, liquid, solids, and a spoon, and cereal has all three.",0,"All commas: the list blends into the main sentence."],
+  ["Three things make a soup — liquid, solids, and a spoon, and cereal has all three.",0,"The dash opens the list but never closes it."],
+  ["Three things make a soup: liquid, solids, and a spoon: and cereal has all three.",0,"Colons don't come in pairs. You can't close a list with a second colon."]]},
+ {kind:"Dashes", q:"Which sentence is punctuated correctly?", o:[
+  ["Water makes everything it touches wet — towels, dogs, sidewalks — but never itself.",1,"Paired dashes set off the list of examples in the middle of the sentence."],
+  ["Water makes everything it touches wet, towels, dogs, sidewalks, but never itself.",0,"All commas: the examples blur into the main sentence."],
+  ["Water makes everything it touches wet; towels, dogs, sidewalks; but never itself.",0,"Semicolons need complete sentences on both sides. These are fragments."],
+  ["Water makes everything it touches wet — towels, dogs, sidewalks, but never itself.",0,"The dash opens the examples but never closes them."]]},
+ {kind:"Dashes", q:"Which sentence is punctuated correctly?", o:[
+  ["Only one topping can end a friendship — pineapple.",1,"A single dash sets up a dramatic reveal at the end of a sentence."],
+  ["Only one topping can end a friendship; pineapple.",0,"A semicolon needs a complete sentence after it. \"Pineapple\" is just a word."],
+  ["Only one topping — can end a friendship pineapple.",0,"The dash splits the subject from its verb, and the reveal has no punctuation."],
+  ["Only one topping can end a friendship pineapple.",0,"No punctuation: the reveal crashes into the sentence."]]}
+];
+
 const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
 function fmtJ(p,w,comma){return p==='.'?`. ${cap(w)}${comma?', ':' '}`:`; ${w}${comma?', ':' '}`}
 function genPunc(rel){
   const R=REL[rel];
   const lw=w=>R.wwhy[w]||WORDWHY[w];
-  if(rel==='exp'&&Math.random()<0.3){
-    return [{j:": ",ok:true,why:"A colon says \"here's what I mean,\" which is perfect when the second sentence explains the first."},
+  if(rel==='exp'&&Math.random()<0.4){
+    const dash=Math.random()<.5;
+    return [{j:dash?" — ":": ",ok:true,why:dash?"A dash works like a louder colon: here comes what I mean.":"A colon says \"here's what I mean,\" which is perfect when the second sentence explains the first."},
       {j:", ",ok:false,why:"Comma splice! A comma alone can't join two complete sentences."},
       {j:"; therefore, ",ok:false,why:lw('therefore')},
       {j:", therefore, ",ok:false,why:"Comma splice, and the logic is backwards: "+lw('therefore')}];
@@ -442,7 +479,7 @@ function genPunc(rel){
   // 2x2 design: {right word, wrong word} x {correct punctuation, one punctuation error}
   // so no single word or mark gives the answer away by appearing more often.
   const w=pick(R.words), x=pick(R.wrongW), p=Math.random()<.6?';':'.';
-  const err=Math.random()<.5?'splice':'nocomma';
+  const err=(w==='instead'||Math.random()<.5)?'splice':'nocomma'; // "Instead" without a comma is debatable, so never test it
   const bad=word=>err==='splice'?`, ${word}, `:fmtJ(p,word,false);
   const badWhy=word=>err==='splice'?`Comma splice! "${word}" is not a conjunction, so two complete sentences need a semicolon or period before it.`:`Missing comma. A transition like "${word}" needs a comma after it.`;
   const out=[{j:fmtJ(p,w,true),ok:true,why:`${p===';'?'Semicolon':'Period'} + transition + comma, ${R.ok}`},
@@ -528,7 +565,8 @@ function joinText(j,s){ // j ends with ". X" => capitalized; otherwise lower
 }
 function startChain(i,all,plan){
   stopWarm(); cur=0;
-  G={ci:i,all,plan:plan||(all?(G&&G.plan)||[i]:[i]),li:0,phase:'move',joints:[],results:[],pts:0,moveRight:0,puncRight:0};
+  G={modes:null,ci:i,all,plan:plan||(all?(G&&G.plan)||[i]:[i]),li:0,phase:'move',joints:[],results:[],pts:0,moveRight:0,puncRight:0};
+  { const n=CLAIMS[i].links.length; const m=[]; for(let k=0;k<n;k++) m.push(k%2?'adv':'joint'); G.modes=shuffle(m); }
   show('game'); renderScore(); renderChain(); askMove();
 }
 function claim(){return CLAIMS[G.ci]}
@@ -605,11 +643,12 @@ function askPunc(){
   const c=claim(),L=c.links[G.li],R=REL[L.rel];
   G.phase='punc'; G.steal=false; turnLabel();
   const prev=G.li===0?c.claim:c.links[G.li-1].s;
-  G.popts=shuffle(genPunc(L.rel));
-  $('stepname').textContent=`Link ${G.li+1} of ${c.links.length} · Step 2: The joint`;
-  $('qtitle').textContent='Which joint is punctuated correctly?';
+  const adv=G.modes[G.li]==='adv';
+  G.popts=shuffle(adv?genAdverb(L.rel):genPunc(L.rel));
+  $('stepname').textContent=`Link ${G.li+1} of ${c.links.length} · Step 2: ${adv?'The adverb':'The joint'}`;
+  $('qtitle').textContent=adv?'Which conjunctive adverb fits the logic?':'Which joint is punctuated correctly?';
   const tail=prev.replace(/\.$/,'').split(' ').slice(-5).join(' ');
-  $('qsub').innerHTML=`Figure out how the new sentence relates to the last one, then pick the joint that gets the logic <i>and</i> the punctuation right. Look closely: some differ by a single mark.`;
+  $('qsub').innerHTML=adv?`The punctuation is fine in all four. Only one word matches how the new sentence relates to the last one: result, explanation, or replacement?`:`Figure out how the new sentence relates to the last one, then pick the joint that gets the logic <i>and</i> the punctuation right. Look closely: some differ by a single mark.`;
   const head=s=>s.split(' ').slice(0,6).join(' ');
   $('opts').innerHTML=G.popts.map((o,i)=>{
     const nxt=joinText(o.j,L.s);
@@ -650,8 +689,40 @@ function advance(){
   if(G.phase==='moveDone'){askPunc();return}
   if(G.phase==='puncDone'){
     if(teams>1){cur=nextTeam();renderScore()}
-    if(G.li<claim().links.length) askMove(); else finish();
+    if(G.li<claim().links.length) askMove(); else askBonus();
+  } else if(G.phase==='bonusDone'){ finish();
   }
+}
+function askBonus(){
+  G.phase='bonus'; G.steal=false;
+  const B=BONUS[(G.ci+Math.floor(Math.random()*BONUS.length))%BONUS.length];
+  G.bonus=B; G.bopts=shuffle(B.o.map(x=>({t:x[0],ok:!!x[1],why:x[2]})));
+  $('stepname').textContent=`⚡ Bonus round · ${B.kind}`; turnLabel();
+  $('qtitle').textContent=B.q;
+  $('qsub').textContent='Chain complete! One punctuation challenge before the paragraph. Watch the semicolons, colons, and dashes.';
+  const hl=t=>esc(t).replace(/([;:—])/g,'<span class="punc">$1</span>');
+  $('opts').innerHTML=G.bopts.map((o,i)=>`<button class="opt" onclick="chooseBonus(${i})"><span class="k">${i+1}</span><span>${hl(o.t)}</span></button>`).join('');
+  $('rules').innerHTML='';
+  renderChain('');
+  hideFb();
+}
+function chooseBonus(i){
+  if(G.phase!=='bonus')return;
+  const o=G.bopts[i], b=$('opts').children[i];
+  if(teams>1&&!G.steal&&!o.ok){
+    G.steal=true; b.disabled=true; b.classList.add('wrong');
+    b.children[1].insertAdjacentHTML('beforeend',`<span class="why"><b>✗</b> ${esc(o.why)}</span>`);
+    fb(false,'Not quite.',`<b style="color:var(--gold)">Team ${TN[nextTeam()]}, steal it for 1 point!</b>`);
+    turnLabel(nextTeam()); return;
+  }
+  stopQT(); G.phase='bonusDone';
+  const team=G.steal?nextTeam():cur;
+  [...$('opts').children].forEach((x,k)=>{x.disabled=true;const p=G.bopts[k];
+    if(p.ok)x.classList.add('right'); else if(k===i)x.classList.add('wrong');
+    if((p.ok||k===i)&&!x.querySelector('.why')) x.children[1].insertAdjacentHTML('beforeend',`<span class="why"><b>${p.ok?'✓':'✗'}</b> ${esc(p.why)}</span>`);});
+  if(o.ok){G.pts+=1;addPts(1,team);G.bonusRight=1;fb(true,G.steal?`Stolen! Team ${TN[team]} +1`:'Bonus! +1',o.why);banner('⚡ +1','var(--gold)')}
+  else fb(false,'No bonus this time.',o.why);
+  $('nextbtn').textContent='See the finished paragraph ⏎'; showNext();
 }
 function finish(){
   const c=claim(); done.add(G.ci);
@@ -663,7 +734,7 @@ function finish(){
   h+='.';
   $('finaltitle').textContent=c.name;
   $('finalpara').innerHTML=h;
-  $('finalstats').innerHTML=`<div class="stat"><b>${G.moveRight}/4</b><span>Deep moves</span></div><div class="stat"><b>${G.puncRight}/4</b><span>Clean joints</span></div><div class="stat"><b>+${G.pts}</b><span>Points (of 8)</span></div>`;
+  const NL=c.links.length; $('finalstats').innerHTML=`<div class="stat"><b>${G.moveRight}/${NL}</b><span>Deep moves</span></div><div class="stat"><b>${G.puncRight}/${NL}</b><span>Joints &amp; adverbs</span></div><div class="stat"><b>+${G.pts}</b><span>Points (of ${2*NL+1})</span></div>`;
   $('discuss').innerHTML=`<b>Talk about it:</b> Notice there's no concession yet. Every link is commentary. Which link explains <i>why</i> the claim is true? Which one says <i>why it matters</i>? Now that the line is fully developed, where could a concession go, and what would the push-back say? Try swapping one transition for <i>"moreover"</i> and read it again. What breaks?`;
   const pos=G.plan.indexOf(G.ci);
   $('nextclaim').textContent=G.all&&pos<G.plan.length-1?`Next claim (${pos+2} of ${G.plan.length}) →`:(G.all?'Final scores →':'Pick another claim →');
