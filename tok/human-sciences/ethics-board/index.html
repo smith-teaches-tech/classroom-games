@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ethics Board — TOK Human Sciences L4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4; --paper-2:#ece4d3; --ink:#23201a; --ink-soft:#4a443a;
+    --rule:#c9bda3; --rule-soft:#dbd0ba;
+    --ox:#7a2e35; --hs:#2f6b5e; --gold:#b8862b; --shadow:rgba(40,33,22,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{background:var(--paper);
+    background-image:radial-gradient(circle at 18% 12%, rgba(255,255,255,.45), transparent 42%),radial-gradient(circle at 85% 78%, rgba(47,107,94,.06), transparent 55%);
+    color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.1vw,30px);line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+  .slide{position:absolute;inset:0;padding:9vh 6vw 9vh;display:none;flex-direction:column;overflow:auto;}
+  .slide.on{display:flex;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.22em;text-transform:uppercase;color:var(--hs);margin:0 0 .6em;}
+  h1{font-weight:700;font-size:2.6em;line-height:1.02;margin:0 0 .3em;}
+  h2{font-weight:700;font-size:1.75em;line-height:1.1;margin:0 0 .45em;}
+  p{margin:0 0 .6em;}
+  .soft{color:var(--ink-soft);}
+  .kq{border-left:4px solid var(--ox);padding:.3em 0 .3em .8em;font-style:italic;font-size:1.15em;margin:.4em 0 .8em;}
+  .tags{display:flex;gap:.5em;flex-wrap:wrap;margin:.4em 0;}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hs);color:var(--hs);border-radius:4px;padding:.3em .7em;}
+  .tag.fw{border-color:var(--ox);color:var(--ox);}
+  .mode{font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.16em;text-transform:uppercase;padding:.45em .9em;border-radius:20px;}
+  .mode.we{background:var(--ox);color:var(--paper);}
+  .mode.you{background:var(--hs);color:var(--paper);}
+  .ask{background:rgba(47,107,94,.07);border:1px solid var(--hs);border-radius:8px;padding:.6em .9em;margin:.4em 0;}
+  .ask b{color:var(--hs);}
+  .rules{font-size:1.05em;margin:.2em 0 .6em;padding-left:1.2em;}
+  .rules li{margin:0 0 .35em;}
+  .example{font-family:"JetBrains Mono",monospace;font-size:.7em;background:#fbf8f0;border:1px dashed var(--rule);border-radius:6px;padding:.6em .9em;display:inline-block;margin:.3em 0 .6em;}
+  .entry{display:grid;grid-template-columns:minmax(220px,26%) 1fr;gap:2vw;flex:1;min-height:0;}
+  textarea{width:100%;height:22vh;font-family:"JetBrains Mono",monospace;font-size:.7em;padding:.6em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);resize:vertical;}
+  .btn{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.08em;padding:.8em 1.2em;border-radius:6px;cursor:pointer;border:1px solid var(--ox);background:var(--ox);color:var(--paper);margin:.5em .4em 0 0;}
+  .btn.ghost{background:transparent;color:var(--ox);}
+  .btn.teal{background:var(--hs);border-color:var(--hs);}
+  .note{font-family:"JetBrains Mono",monospace;font-size:.45em;color:var(--ink-soft);margin-top:.6em;}
+  .stats{display:flex;gap:2.2vw;flex-wrap:wrap;margin:.2em 0 .4em;}
+  .stat{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .stat b{display:block;font-size:2.6em;letter-spacing:0;color:var(--ink);}
+  .stat.r b{color:var(--ox);} .stat.a b{color:var(--hs);} .stat.g b{color:var(--gold);}
+  svg.plot{width:100%;height:auto;max-height:44vh;}
+  .reveal{display:none;} .reveal.shown{display:block;}
+  .card{background:#fbf8f0;border:1px solid var(--rule);border-radius:8px;padding:.8em 1em;font-size:.8em;box-shadow:0 1px 2px var(--shadow);}
+  .card h3{font-family:"JetBrains Mono",monospace;font-size:.6em;letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:2vw;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;}
+  ol.qs{margin:.2em 0;padding-left:1.2em;} ol.qs li{margin:0 0 .45em;}
+  .src{font-family:"JetBrains Mono",monospace;font-size:.42em;color:var(--ink-soft);margin-top:auto;padding-top:1em;}
+  .cutbox{border:2px solid var(--ox);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .cutbox h3,.breakbox h3{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .breakbox{border:2px solid var(--hs);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .breakbox h3{color:var(--hs);}
+  .cutbox ul,.breakbox ul{margin:0;padding-left:1.1em;} .cutbox li,.breakbox li{margin:0 0 .3em;}
+  .tagq{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.08em;text-transform:uppercase;color:var(--ox);margin-right:.4em;}
+  .nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.4vh 2.4vw;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-soft);background:linear-gradient(transparent,var(--paper) 40%);z-index:6;}
+  .nav button{font-family:inherit;font-size:13px;background:none;border:1px solid var(--rule);border-radius:5px;padding:6px 12px;cursor:pointer;color:var(--ink);}
+  .dots{display:flex;gap:6px;} .dots span{width:9px;height:9px;border-radius:50%;background:var(--rule);cursor:pointer;} .dots span.on{background:var(--ox);}
+  #notes{position:fixed;right:1.5vw;bottom:7vh;width:min(520px,44vw);max-height:70vh;overflow:auto;background:#fffdf7;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:18px;line-height:1.35;box-shadow:0 6px 24px var(--shadow);display:none;z-index:10;}
+  #notes.on{display:block;}
+  #notes h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
+  .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:center;flex:1;}
+  .art svg{width:100%;height:auto;max-height:60vh;display:block;}
+  .sweet{transform-box:fill-box;transform-origin:center;animation:bob 4.5s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 8deg));}}
+  .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  circle.drop{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both;}
+  @keyframes drop{from{transform:translateY(-260px);opacity:0;}to{transform:none;opacity:1;}}
+  .kqbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:1.2vw;padding:1vh 2.4vw;background:rgba(244,239,228,.94);border-bottom:1px solid var(--rule);z-index:4;font-size:15px;}
+  .kqbar .kqt{font-style:italic;flex:1;color:var(--ink-soft);line-height:1.25;}
+  .kqbar .kqt b{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--ox);margin-right:.5em;}
+  .kqbar .cc{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-soft);opacity:.55;}
+  .kqbar .cc.on{opacity:1;border-color:var(--hs);color:var(--paper);background:var(--hs);}
+  .kqbar .cc.fw{border-style:dashed;}
+  .commit{background:#fbf8f0;border:2px solid var(--hs);border-radius:10px;padding:1em 1.2em;}
+  .commit .cq{font-size:1.15em;line-height:1.3;margin:0 0 .5em;}
+  .timerrow{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;}
+  .timer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:2.2em;color:var(--hs);min-width:3.2em;}
+  .timer.low{color:var(--ox);} .timer.done{color:var(--ox);animation:pulse .8s ease-in-out infinite;}
+  /* ladder */
+  .ladderwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;flex:1;}
+  .ladder{display:flex;flex-direction:column-reverse;gap:.35em;position:relative;padding:0 1.2em;border-left:10px solid var(--gold);border-right:10px solid var(--gold);border-radius:4px;}
+  .rung{display:flex;align-items:center;justify-content:space-between;gap:.6em;background:#fbf8f0;border:2px solid var(--rule);border-radius:8px;padding:.35em .8em;cursor:pointer;user-select:none;transition:all .25s;}
+  .rung:hover{border-color:var(--hs);}
+  .rung .rl{font-weight:700;font-size:1.05em;}
+  .rung .rv{font-family:"JetBrains Mono",monospace;font-size:.7em;color:var(--hs);min-width:2.5em;text-align:right;}
+  .rung .rbar{height:.5em;background:var(--hs);border-radius:3px;transition:width .3s;}
+  .rung.top{border-color:var(--ox);}
+  .rung.top .rl{color:var(--ox);}
+  /* societies */
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:.45em 1em;align-items:center;margin:.4em 0 .6em;font-size:.82em;}
+  .bars .lab{white-space:nowrap;} .bars .lab small{font-family:"JetBrains Mono",monospace;font-size:.6em;color:var(--ink-soft);margin-left:.4em;}
+  .track{position:relative;height:1.15em;background:rgba(201,189,163,.35);border-radius:3px;}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--hs);width:0;transition:width .9s cubic-bezier(.3,1.2,.5,1);}
+  .fill.us{background:var(--ox);}
+  .half{position:absolute;left:50%;top:-.3em;bottom:-.3em;border-left:2px dashed var(--gold);}
+  .val{font-family:"JetBrains Mono",monospace;font-size:.8em;min-width:3.2em;}
+  .hidden-row .val{color:transparent;}
+  /* lines illusion */
+  .ml svg{width:100%;max-height:40vh;}
+  .guide{opacity:0;transition:opacity .6s;} .guide.shown{opacity:1;}
+  .coin{display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.1em;color:var(--gold);margin-left:.4em;}
+  .coin.spin{animation:spin .9s ease-out;}
+  @keyframes spin{from{transform:rotateY(0);}to{transform:rotateY(1440deg);}}
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin:.4em 0;}
+  .four .card{font-size:.72em;}
+  .four .card b.big{display:block;font-family:"JetBrains Mono",monospace;font-size:1.05em;color:var(--ox);margin-bottom:.3em;}
+</style>
+<style>
+  .docs{display:flex;gap:.6em;flex-wrap:wrap;margin:.6em 0;}
+  .docs a{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.06em;color:var(--ox);border:1px solid var(--ox);border-radius:5px;padding:.5em .9em;text-decoration:none;background:#fbf8f0;}
+  .docs a:hover{background:var(--ox);color:var(--paper);}
+  .tin{display:grid;grid-template-columns:repeat(2,1fr);gap:1vw;}
+  .tin label{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.08em;margin:0 .3em 0 .8em;}
+  .tin input{width:4em;font-family:"JetBrains Mono",monospace;font-size:.8em;padding:.2em .4em;border:1px solid var(--rule);border-radius:5px;}
+  .steps{list-style:none;padding:0;margin:0;font-size:.64em;}
+  .steps li{padding:.35em .7em;border-left:5px solid var(--rule);margin:0 0 .25em;border-radius:3px;color:var(--ink-soft);}
+  .steps li.on{border-left-color:var(--hs);background:rgba(47,107,94,.12);color:var(--ink);font-weight:700;}
+  .steps li.done{color:#a99f8a;}
+  .ptabs{display:flex;gap:.4em;margin:.2em 0 .5em;}
+  .ptabs button{font-family:"JetBrains Mono",monospace;font-size:.5em;padding:.6em 1em;border:1px solid var(--hs);background:transparent;color:var(--hs);border-radius:6px;cursor:pointer;}
+  .ptabs button.on{background:var(--hs);color:var(--paper);}
+  .vg{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:.6em;margin:.3em 0;}
+  .vg th,.vg td{border:1px solid var(--rule);padding:.6em .9em;text-align:center;}
+  .vg th{background:#fbf8f0;color:var(--ox);}
+  .vg td.c{cursor:pointer;min-width:9em;user-select:none;}
+  .vg td.ap{background:rgba(47,107,94,.85);color:var(--paper);} .vg td.ch{background:rgba(184,134,43,.85);color:var(--paper);} .vg td.rj{background:rgba(122,46,53,.85);color:var(--paper);}
+  .rv{display:none;margin:.3em 0;} .rv.shown{display:block;}
+  .rvcard{background:#fbf8f0;border-left:5px solid var(--hs);padding:.3em .8em;font-size:.62em;margin:0 0 .3em;border-radius:3px;}
+  .rvcard.cc{border-left-color:var(--gold);} .rvcard.ct{border-left-color:var(--ox);}
+  .rvcard b.h{font-family:"JetBrains Mono",monospace;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;display:block;color:var(--hs);}
+  .rvcard.cc b.h{color:var(--gold);} .rvcard.ct b.h{color:var(--ox);}
+  .two{display:grid;grid-template-columns:auto 1fr 1fr;gap:0;font-size:.75em;}
+  .two div{border:1px solid var(--rule);padding:.6em .8em;min-height:4.2em;}
+  .two .hd{font-family:"JetBrains Mono",monospace;font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--ox);background:#fbf8f0;min-height:auto;display:flex;align-items:center;}
+  .chip{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.62em;padding:.3em .7em;border-radius:20px;background:var(--hs);color:var(--paper);margin:.15em;opacity:0;transition:opacity .5s;}
+  .chip.shown{opacity:1;}
+  .gate{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;}
+  .sbars{display:grid;grid-template-columns:auto 1fr auto;gap:.5em 1em;align-items:center;font-size:.8em;margin:.5em 0;}
+  .sbars .lab{white-space:nowrap;}
+</style>
+</head>
+<body>
+<style>
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;margin:.4em 0;}
+  .rt{font-family:"JetBrains Mono",monospace;font-size:.55em;border-collapse:collapse;width:100%;margin:.3em 0;}
+  .rt th,.rt td{border:1px solid var(--rule);padding:.45em .6em;text-align:left;}
+  .rt th{background:#fbf8f0;color:var(--ox);letter-spacing:.08em;text-transform:uppercase;font-size:.85em;}
+  .rt tr.on td{background:rgba(47,107,94,.12);font-weight:700;}
+  .bigtimer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:5em;color:var(--hs);line-height:1;}
+  .bigtimer.low{color:var(--ox);} .bigtimer.done{color:var(--ox);animation:pulse .8s ease-in-out infinite;}
+  .who{font-size:1.4em;font-weight:700;}
+  .cond{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.14em;text-transform:uppercase;padding:.35em .8em;border-radius:20px;color:var(--paper);}
+  .cond.w{background:var(--ox);} .cond.a{background:var(--hs);}
+  .dataentry{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;}
+  .dataentry textarea{height:12vh;font-size:.6em;}
+  .dataentry label{font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.3em;}
+  .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.1);}}
+</style>
+<!-- 1 -->
+<section class="slide" data-c="values" data-mode="you" data-notes="BEFORE CLASS: cut the hidden survey slips (from Drive, NOT on the site) and hand them out as students sit down, alternating forbid / allow down each row. This slide hides the lesson title and KQ on purpose. SAY: 'Quick anonymous survey before we start. Tick, fold, pass it in. No talking.' Sort the slips into two piles (forbid = Pile A, allow = Pile B) and count YES and NO in each.">
+<p class="kicker">Before we start</p>
+<h1>Quick survey</h1>
+<p style="font-size:1.2em">One question on your slip.<br><b>Tick one. Fold it. Pass it in.</b></p>
+<p class="soft">Anonymous. No talking.</p>
+<div class="timerrow"><div class="timer" data-secs="90">1:30</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+</section>
+<!-- 2 -->
+<section class="slide" data-c="values evidence" data-mode="we" data-notes="Pile A = the FORBID slips, Pile B = the ALLOW slips. Type the four numbers and press Show. The bars both show the share AGAINST phones (Pile A: said yes to forbid; Pile B: said no to allow). ASK first: 'Same class, same day. Why would the two groups disagree?' Then press Reveal: 'Half of you got FORBID. Half got ALLOW. Same rule, different word. You were just in an experiment.' If there's no gap, that's fine: a 1989 US survey also found none. The consent question on the next slide works either way.">
+<p class="kicker">Our results</p>
+<h2>Should phones be banned at lunch?</h2>
+<div class="tin">
+ <div class="card"><h3>Pile A</h3><label>YES</label><input id="fY" type="number" min="0" oninput="tally()"><label>NO</label><input id="fN" type="number" min="0" oninput="tally()"></div>
+ <div class="card"><h3>Pile B</h3><label>YES</label><input id="aY" type="number" min="0" oninput="tally()"><label>NO</label><input id="aN" type="number" min="0" oninput="tally()"></div>
+</div>
+<div><button class="btn" onclick="showTally()">Show</button><button class="btn ghost" onclick="document.getElementById('trick').classList.add('shown')">Reveal the two questions</button></div>
+<div id="tallyOut" class="sbars"></div>
+<div class="reveal" id="trick"><div class="ask"><b>Pile A</b> was asked: "Should the school <b>forbid</b> phones at lunch?" &nbsp; <b>Pile B</b> was asked: "Should the school <b>allow</b> phones at lunch?"<br>You were just in an experiment.</div></div>
+</section>
+<!-- 3 -->
+<section class="slide" data-c="responsibility evidence values" data-mode="we" data-notes="Click Next question to show each one; take two or three answers each. Q1: students usually say 'it was harmless'. PUSH: 'So harm decides it, not consent?' Q2: LISTEN FOR: if you'd known, you might answer the same on purpose, or deliberately differently; either way the evidence is spoiled. Q3 is the cut: CONSENT VS VALIDITY. Don't resolve it: 'Today YOU are the board that decides.' The fourth click shows Rugg (1941). 30 SECONDS ONLY: later surveys sometimes found no difference, and wording belongs to Lesson 5.">
+<p class="kicker">You were just in an experiment</p>
+<h2>Consent vs validity</h2>
+<ol class="qs">
+<li>Did you agree to be in an experiment? Does it matter if it was harmless?</li>
+<li class="rv" id="cv2">If I'd told you "this is a test of whether one word changes answers", would your answers still be good evidence?</li>
+<li class="rv" id="cv3"><b>So which should I have given up: your consent, or good evidence?</b></li>
+</ol>
+<div><button class="btn ghost" onclick="stepCV()">Next question</button></div>
+<div class="rv" id="cv4"><div class="card" style="margin-top:.6em"><h3>The original · 1941</h3>Donald Rugg asked Americans about speeches against democracy. <b>75%</b> said the US should "not allow" them. Only <b>54%</b> said it should "forbid" them. Same rule, different word.</div></div>
+</section>
+<!-- 4 -->
+<section class="slide" data-c="responsibility values power evidence" data-mode="we" data-notes="Read the KQ. SAY: 'Last lesson we asked how to see people when they don't know they're watched. The cleanest way was not to tell them. Today you decide whether a researcher may do that, and worse. You are the ethics board.' Everyone should have the student sheet. Role cards come out on slide 8.">
+<p class="kicker">TOK · Human Sciences · Lesson 4</p>
+<div class="hero"><div>
+<h1>The Ethics Board</h1>
+<p class="kq">Who decides what human scientists are allowed to find out, and what does that do to the knowledge?</p>
+<div class="tags"><span class="tag">responsibility</span><span class="tag">values</span><span class="tag">power</span><span class="tag">evidence</span><span class="tag fw">ethics</span><span class="tag fw">methods and tools</span><span class="tag fw">scope</span><span class="tag fw">perspectives</span></div>
+<div class="docs"><a href="student-sheet.pdf" target="_blank">Student sheet (PDF)</a><a href="print-pack.pdf" target="_blank">Role cards, board script, voting slips (PDF)</a></div>
+</div><div class="art"><svg viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
+<rect x="60" y="230" width="320" height="22" rx="6" fill="#7a2e35"/><rect x="80" y="252" width="14" height="90" fill="#7a2e35"/><rect x="346" y="252" width="14" height="90" fill="#7a2e35"/>
+<g fill="#2f6b5e"><circle cx="110" cy="195" r="22"/><circle cx="165" cy="185" r="22"/><circle cx="220" cy="180" r="24"/><circle cx="275" cy="185" r="22"/><circle cx="330" cy="195" r="22"/></g>
+<g class="pulse"><rect x="170" y="50" width="100" height="80" rx="6" fill="#fbf8f0" stroke="#23201a" stroke-width="5"/><path d="M190 90 l18 18 l36 -40" fill="none" stroke="#2f6b5e" stroke-width="9" stroke-linecap="round"/></g>
+</svg></div></div>
+</section>
+<!-- 5 -->
+<section class="slide" data-c="responsibility power evidence" data-mode="we" data-notes="CALLBACK to Knowledge and the Knower. Keep it to 3 minutes. ASK: 'Did the study get an answer to its question?' (Yes: it recorded what untreated syphilis does.) 'Was the knowledge real?' (Yes.) SAY: 'Tuskegee had an answer to its research question. The knowledge was real. That's why the gate exists.' Note the dates: two of today's proposals (1961, 1971) come BEFORE the 1974 law.">
+<p class="kicker">Remember Knowledge and the Knower?</p>
+<h2>Tuskegee, 1932–1972</h2>
+<div class="cols"><div>
+<p>The US Public Health Service followed <b>600 Black men</b> in Alabama (399 with syphilis, 201 without) to record what untreated syphilis does to the body.</p>
+<p>The men were told they were being treated for "bad blood". By the 1940s penicillin was the standard cure. <b>They were not offered it.</b></p>
+<p>A news story ended the study in 1972.</p>
+</div><div class="card"><h3>What changed</h3><b>1974:</b> a US law (the National Research Act) required an <b>ethics board</b> and <b>informed consent</b> for research on people.<br><br><b>1979:</b> the Belmont Report set the questions every board asks.</div></div>
+<div class="ask" style="margin-top:.6em"><b>Ask:</b> Did the study answer its research question? Was that knowledge real?</div>
+</section>
+<!-- 6 -->
+<section class="slide" data-c="responsibility values" data-mode="we" data-notes="These three questions are on every role card. Read them out. ASK: 'Which one would have stopped Tuskegee?' (All three: no real consent, huge harm, and all the risk on poor Black men while others got the knowledge.) Then: 'Which question is NOT on this list?' Let them find it: none asks 'Is it good science?' That's the next slide.">
+<p class="kicker">The tool</p>
+<h2>The board's three questions</h2>
+<div class="three">
+<div class="card"><h3>1 · Consent</h3>Did people really agree, knowing what they agreed to?</div>
+<div class="card"><h3>2 · Harm vs benefit</h3>Is what we would learn worth the risk to them?</div>
+<div class="card"><h3>3 · Fairness</h3>Who carries the risk, and who gets the knowledge?</div>
+</div>
+<div class="ask" style="margin-top:.8em"><b>Ask:</b> Which question would have stopped Tuskegee? And which question is <i>not</i> on this list?</div>
+</section>
+<!-- 7 -->
+<section class="slide" data-c="evidence power" data-mode="we" data-notes="CALLBACK to the Miracle Committee. ASK: 'At Lourdes, who decided unexplained? Who decided miracle?' (The doctors; the bishop.) 'Could a cure be unexplained but not a miracle?' (Yes.) SAY: 'The human sciences have two gates too.' Point to the 2x2 on the front of the sheet: students fill it after each reveal. Don't fill it now.">
+<p class="kicker">Remember the Miracle Committee?</p>
+<h2>Two gates</h2>
+<p>At Lourdes, the doctors decided <b>"unexplained"</b>. Only the bishop decided <b>"miracle"</b>. Two gates, two different questions.</p>
+<div class="gate">
+<div class="card"><h3>The science gate</h3>Peer review, replication.<br><b>Is this good evidence?</b></div>
+<div class="card"><h3>The ethics gate</h3>The board.<br><b>Is this allowed?</b></div>
+</div>
+<div class="ask" style="margin-top:.7em"><b>Ask:</b> Can a study pass one gate and fail the other? Which way round would worry you more?</div>
+</section>
+<!-- 8 -->
+<section class="slide" data-c="responsibility power perspectives" data-mode="we" data-notes="Hand out role cards: three tables of five, one of each role (labelled Board 1, 2, 3). Extra students get a spare card: a second Scientist or Advocate, or a Cut Spotter. One board script per table. Voting slips: 3 per student. Read the rules aloud, especially: judge ONLY what the proposal says. Anyone who knows the famous story judges it as written in its year and keeps the ending to themselves.">
+<p class="kicker">How the board works</p>
+<h2>You are the board</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr"><div>
+<table class="rt"><tr><th>Role</th><th>Asks before every vote</th></tr>
+<tr><td>Chair</td><td>What exactly are we being asked to allow?</td></tr>
+<tr><td>Participant Advocate · speaks first</td><td>Did they really agree?</td></tr>
+<tr><td>Scientist</td><td>Would this give good evidence?</td></tr>
+<tr><td>Risk Officer</td><td>Is what we learn worth the harm?</td></tr>
+<tr><td>Community Member</td><td>Who carries the risk, and who gets the knowledge?</td></tr></table>
+</div><div style="font-size:.78em">
+<ul class="rules"><li>Three proposals, in date order. About <b>8 minutes</b> each.</li>
+<li>Judge <b>only what the proposal says</b>. If you know the story, keep the ending to yourself.</li>
+<li>Vote on a <b>secret slip</b>: approve · approve with changes · reject.</li>
+<li><b>4 of 5</b> yes votes to approve.</li>
+<li>After every vote, fill in your row of the <b>Decision Record</b> (back of your sheet). Your reason must name a board question.</li></ul>
+</div></div>
+<div class="docs"><a href="student-sheet.pdf" target="_blank">Student sheet (PDF)</a><a href="print-pack.pdf" target="_blank">Role cards, board script, voting slips (PDF)</a></div>
+</section>
+<!-- 9 -->
+<section class="slide" data-c="responsibility values power evidence" data-mode="you" data-notes="Press the proposal tab, then Start the 8-minute timer. Next step moves every board along together (or let boards go at their own pace and use this as the reference). Circulate. PUSH boards that approve everything: 'What change did you demand?' PUSH boards that reject everything: 'What will we never know?' Stanford looks fairly safe on paper (paid, screened, may leave, no violence): expect approvals. That's the point. CUT HERE IF BEHIND: skip Proposal 2 and reveal it without a vote.">
+<p class="kicker">The board is in session · proposals on page 2 of your sheet</p>
+<div class="ptabs"><button onclick="setP(0)">1 · Yale 1961</button><button onclick="setP(1)">2 · Stanford 1971</button><button onclick="setP(2)">3 · Los Angeles 1971</button></div>
+<div class="cols" style="grid-template-columns:1fr 1.05fr;align-items:start">
+<div><h2 id="pTitle" style="font-size:1.25em"></h2><p class="soft" id="pLine" style="font-size:.72em"></p>
+<div class="bigtimer" id="bigT">8:00</div>
+<button class="btn teal" id="bigBtn" onclick="bigStart()">Start</button><button class="btn ghost" onclick="bigReset()">Reset</button><button class="btn" onclick="sNext()">Next step</button><button class="btn ghost" onclick="sPrev()">Back</button></div>
+<ul class="steps" id="steps"></ul></div>
+</section>
+<!-- 10 -->
+<section class="slide" data-c="power perspectives" data-mode="we" data-notes="Each Chair reads their three verdicts from the Board Verdict sheet. Click a cell to cycle: Approved, With changes, Rejected, blank. ASK: 'Same proposals, same rules. Did the boards agree?' If not: 'So what decided it: the proposal, or who sat on the board?' (Perspectives.) Then: 'Which proposal split you? Which question split you?' Four minutes, then the reveals.">
+<p class="kicker">Boards report</p>
+<h2>What did the boards decide?</h2>
+<table class="vg" id="vg"></table>
+<p class="note">Click a cell to change it: Approved → With changes → Rejected → blank.</p>
+<div class="ask"><b>Ask:</b> Same proposals, same rules. Did the boards agree? If not, what decided it: the proposal, or who sat on the board?</div>
+</section>
+<!-- 11 -->
+<section class="slide" data-c="responsibility evidence values" data-mode="we" data-notes="Before showing anything new: 'Hands up if your board approved it. With changes? Rejected?' After WHAT HAPPENED, ASK: 'Did any board predict this? Which question would have caught it?' (Harm vs benefit: the Risk Officer.) After the COUNTERCLAIM: don't accept '65% of people would kill on orders' (24 versions) or 'it was all fake' (not established). The cut: the deception WAS the method. Students fill the 'after the reveal' row of the Decision Record.">
+<p class="kicker">Reveal · proposal 1 · fill in the "after the reveal" row</p>
+<h2 style="font-size:1.4em;margin-bottom:.25em">Milgram · Yale, 1961</h2>
+<div class="rv shown"><div class="rvcard"><b class="h">What actually happened</b><b>No ethics board reviewed it:</b> boards didn't exist yet. Participants sweated, trembled and stuttered; 14 of the 40 had nervous laughing fits; 3 had full seizures, one so severe the session was stopped.</div></div>
+<div class="rv" id="r1b"><div class="rvcard"><b class="h">What was learned</b><b>26 of 40 men (65%) went all the way to 450 volts.</b> It became one of the most famous findings about human behaviour, and is still in textbooks.</div></div>
+<div class="rv" id="r1c"><div class="rvcard cc"><b class="h">Counterclaim</b>Gina Perry studied Milgram's files (2012). There were <b>24 versions</b>; in over half, about 60% of people refused. The experimenter often left the script, pushing some people 25 times or more. Many participants suspected the shocks were fake. One man still resented, 50 years later, that he hadn't been told the truth at the time.</div></div>
+<div class="rv" id="r1d"><div class="rvcard ct"><b class="h">Cuts for this case</b><b>Consent vs validity</b> (the lie was the method) · <b>rules change over time</b> (allowed then, not now) · <b>can vs shouldn't</b>.</div><div class="ask" style="font-size:.8em"><b>Place it on your 2×2:</b> allowed then (there was no gate) · science gate: contested.</div></div>
+<div><button class="btn ghost" onclick="stepR(1)">Next</button></div>
+</section>
+<!-- 12 -->
+<section class="slide" data-c="evidence power responsibility" data-mode="we" data-notes="Before clicking: hands up for each verdict. Most boards approve this one. After WHAT HAPPENED, let the room react: the real board approved it too. ASK: 'So did the board fail? What could it have seen in the proposal?' (It checked a plan: paid, screened, may leave, no violence. It couldn't see what the guards would be told or what the superintendent would do.) Cut: the gate checks the proposal, not what happens. L3 callback: the guards knew what was expected of them.">
+<p class="kicker">Reveal · proposal 2 · fill in the "after the reveal" row</p>
+<h2 style="font-size:1.4em;margin-bottom:.25em">Stanford · 1971</h2>
+<div class="rv shown"><div class="rvcard"><b class="h">What actually happened</b><b>It was approved</b> by Stanford's Human Subjects Research Committee. It was meant to run two weeks. It was <b>stopped after six days</b>, after a colleague, Christina Maslach, objected to what she saw.</div></div>
+<div class="rv" id="r2b"><div class="rvcard"><b class="h">What was learned</b>It was taught for decades as proof that situations, not people, make guards cruel.</div></div>
+<div class="rv" id="r2c"><div class="rvcard cc"><b class="h">Counterclaim</b>Thibault Le Texier (2019) studied the archives: the guards had been given <b>precise instructions</b> on how to treat the prisoners. Zimbardo (2018) defended the study.</div></div>
+<div class="rv" id="r2d"><div class="rvcard ct"><b class="h">Cuts for this case</b><b>Two gates</b> (allowed is not valid) · <b>the gate checks the proposal, not what happens</b>.</div><div class="ask" style="font-size:.8em"><b>Place it on your 2×2:</b> passed the ethics gate · science gate: failed or contested.</div></div>
+<div><button class="btn ghost" onclick="stepR(2)">Next</button></div>
+</section>
+<!-- 13 -->
+<section class="slide" data-c="responsibility values evidence power" data-mode="we" data-notes="Handle with care: no details of her abuse. Before clicking: hands up for each verdict. After WHAT HAPPENED, ASK: 'Researcher and foster parent at the same time. Which board question is that?' (Fairness, harm vs benefit: who is the study for?) After the COUNTERCLAIM: one case can show something is possible, not what usually happens, and it can't separate causes. Cut: the forbidden experiment can only ever be studied by accident, so every 'no' to this case is knowledge lost for good.">
+<p class="kicker">Reveal · proposal 3 · fill in the "after the reveal" row</p>
+<h2 style="font-size:1.4em;margin-bottom:.25em">Genie · Los Angeles, 1971</h2>
+<div class="rv shown"><div class="rvcard"><b class="h">What actually happened</b>The government's health research agency funded the study. The lead researcher and his wife fostered her for almost four years. The agency then <b>refused more funding</b>, citing unusable data and disorganised records. She moved through institutions and foster homes, and her language declined. In 1978 her mother ended all testing and sued, saying testing had been put ahead of Genie's welfare.</div></div>
+<div class="rv" id="r3b"><div class="rvcard"><b class="h">What was learned</b>Her vocabulary grew fast; her grammar stayed limited (&ldquo;Ball belong hospital&rdquo;). Researchers concluded she had missed a <b>critical period</b> for language.</div></div>
+<div class="rv" id="r3c"><div class="rvcard cc"><b class="h">Counterclaim</b>No one can tell whether her language problems came from missing language, from how she was treated, or from something present from birth. <b>One case, never repeatable.</b></div></div>
+<div class="rv" id="r3d"><div class="rvcard ct"><b class="h">Cuts for this case</b><b>Research vs care</b> (who pays vs who learns) · <b>can vs shouldn't</b> (the forbidden experiment can only be studied by accident) · <b>the knowledge we lose by refusing</b>.</div><div class="ask" style="font-size:.8em"><b>Place it on your 2×2:</b> allowed · science gate: limited (one case, causes can't be separated).</div></div>
+<div><button class="btn ghost" onclick="stepR(3)">Next</button></div>
+</section>
+<!-- 14 -->
+<section class="slide" data-c="evidence power responsibility perspectives" data-mode="we" data-notes="Press Place to drop the three studies in. ASK: 'Which box is empty?' (Good evidence, not allowed: the knowledge we refuse to get, like the forbidden experiment.) Then pick ONE talk question by time.">
+<p class="kicker">Two gates · all three</p>
+<div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:start"><div>
+<div class="two">
+<div class="hd"></div><div class="hd">Allowed</div><div class="hd">Not allowed</div>
+<div class="hd">Good evidence</div><div></div><div></div>
+<div class="hd">Weak or contested</div><div><span class="chip">Milgram (no gate)</span><span class="chip">Stanford</span><span class="chip">Genie</span></div><div></div>
+</div>
+<button class="btn ghost" onclick="document.querySelectorAll('.chip').forEach((c,i)=>setTimeout(()=>c.classList.add('shown'),i*500))">Place</button>
+<p class="note">Which box is empty? What would go in it?</p>
+</div><div style="font-size:.76em">
+<p><span class="tagq">Ethics</span>The board approved Stanford. What did the gate check, and what couldn't it check?</p>
+<p><span class="tagq">Methods &amp; tools</span>Milgram needed a lie to get good evidence. Can a study be honest with its participants and still be valid?</p>
+<p><span class="tagq">Scope</span>What can one case that nobody should repeat tell us?</p>
+<p><span class="tagq">Perspectives</span>Who sat on your board, and who didn't? Would a real participant have voted the same way?</p>
+</div></div>
+</section>
+<!-- 15 -->
+<section class="slide" data-c="responsibility values power evidence" data-mode="you" data-notes="8-10 minutes, notebooks or the back of the sheet. Students pick ONE question; Q5 asks them to use their own board's vote as evidence. Point at the cuts box. Strong answers use their Decision Record.">
+<p class="kicker">Write · one paragraph</p>
+<h2 style="margin-bottom:.2em">Your turn</h2>
+<div class="cols" style="grid-template-columns:1.3fr 1fr;font-size:.84em">
+<div style="font-size:.76em"><p><b>Choose ONE question:</b></p><ol class="qs">
+<li><i>Ethics:</i> Telling people what you are studying can change their answers, but not telling them means they didn't truly agree. When the two clash, which should a knower give up, and what does that do to the knowledge?</li>
+<li><i>Ethics:</i> Milgram was allowed in 1961 and wouldn't be today. Did the rules change what counts as knowledge, or only how it may be gained?</li>
+<li><i>Scope:</i> Genie's case could be studied, but nobody could ever run it on purpose. What can a case no one should repeat tell us, and what can't it?</li>
+<li><i>Methods and tools:</i> Stanford passed the ethics gate and is still contested as science. What does each gate check, and what can neither check?</li>
+<li><i>Perspectives:</i> Who should sit on the board that decides what human scientists may find out? Use your own board's vote as evidence.</li></ol>
+<p><b>Your paragraph must:</b> use one case from today · name the framework part · use three terms by name (responsibility, values, power, evidence) · <b>make</b> a claim about knowledge, <b>back</b> it, <b>break</b> it, <b>cut</b> it.</p>
+<div class="timerrow"><div class="timer" data-secs="540">9:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,60)">+1 min</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+</div><div>
+<div class="cutbox"><h3>Cuts to watch for</h3><ul>
+<li><b>Consent vs validity</b></li><li><b>Can vs shouldn't</b></li><li><b>Two gates:</b> allowed is not valid; valid is not allowed.</li><li><b>The gate checks the proposal, not what happens.</b></li><li><b>Rules change over time.</b></li><li><b>Who pays vs who learns.</b></li><li><b>The knowledge we lose by refusing.</b></li></ul></div>
+<div class="breakbox" style="margin-top:.6em"><h3>Break questions</h3><ul><li>Who decided, and who wasn't asked?</li><li>What could the board see, and what couldn't it?</li><li>What would we never know if it said no?</li></ul></div>
+</div></div>
+</section>
+<!-- 16 -->
+<section class="slide" data-c="responsibility values power evidence" data-mode="we" data-notes="One-sentence answer to the KQ, then two read aloud. Show the claim and leave it up. Preview Lesson 5: 'Next lesson: same data, different story.'">
+<p class="kicker">Back to the question</p>
+<p class="kq">Who decides what human scientists are allowed to find out, and what does that do to the knowledge?</p>
+<div class="commit" style="margin:.4em 0 .8em"><div class="cq" style="font-size:1em">Final commit: answer in one sentence, using one case from today.</div><div class="timerrow"><div class="timer" data-secs="60">1:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div></div>
+<h2 class="reveal" id="closing">Someone always decides what human scientists may find out. The board can check a plan for consent, harm and fairness; it can't make the knowledge good, and every "no" leaves something unknown.</h2>
+<div><button class="btn" onclick="document.getElementById('closing').classList.add('shown')">Show the claim</button></div>
+</section>
+<div class="kqbar"><div class="kqt"><b>KQ</b>Who decides what human scientists are allowed to find out, and what does that do to the knowledge?</div>
+<span class="cc" data-k="responsibility">responsibility</span><span class="cc" data-k="values">values</span><span class="cc" data-k="power">power</span><span class="cc" data-k="evidence">evidence</span><span class="cc fw">ethics · methods &amp; tools · scope · perspectives</span><span class="mode" id="modeBadge"></span></div>
+<div id="notes"><h4>Teacher notes · press N to hide</h4><div id="notesBody"></div></div>
+<div class="nav">
+  <button onclick="go(cur-1)">← Back</button>
+  <div class="dots" id="dots"></div>
+  <span><span id="count"></span> · <button onclick="toggleNotes()">Notes (N)</button></span>
+  <button onclick="go(cur+1)">Next →</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const KEY='tok-hs-ethics-v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.slide=state.slide||0; state.p=state.p||0; state.s=state.s||0; state.v=state.v||{}; state.t=state.t||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+slides.forEach((s,i)=>{const d=document.createElement('span');d.onclick=()=>go(i);document.getElementById('dots').appendChild(d);});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('notesBody').innerHTML='<p>'+(slides[cur].dataset.notes||'')+'</p>';
+  state.slide=cur; save();
+  const on=(slides[cur].dataset.c||'').split(' ');document.querySelectorAll('.kqbar .cc[data-k]').forEach(e=>e.classList.toggle('on',on.includes(e.dataset.k)));
+  const mb=document.getElementById('modeBadge');const m=slides[cur].dataset.mode;mb.className='mode '+m;mb.textContent=m==='we'?'Together':'Your turn';
+  // the KQ bar stays hidden on the cold survey slides so the topic isn't given away
+  document.querySelector('.kqbar').style.visibility=cur<3?'hidden':'visible';
+}
+function toggleNotes(){document.getElementById('notes').classList.toggle('on');}
+document.addEventListener('keydown',e=>{
+  if(['TEXTAREA','INPUT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+  if(e.key==='n'||e.key==='N')toggleNotes();
+});
+// survey tally
+['fY','fN','aY','aN'].forEach(k=>{if(state.t[k]!=null)document.getElementById(k).value=state.t[k];});
+function tally(){['fY','fN','aY','aN'].forEach(k=>state.t[k]=document.getElementById(k).value);save();}
+function showTally(){
+  tally();const n=k=>+(state.t[k]||0);
+  const f=n('fY')+n('fN'),a=n('aY')+n('aN');
+  if(!f||!a){document.getElementById('tallyOut').innerHTML='<span class="note">Type all four numbers first.</span>';return;}
+  const pf=Math.round(100*n('fY')/f),pa=Math.round(100*n('aN')/a);
+  const row=(lab,p,cls)=>`<div class="lab">${lab}</div><div class="track"><div class="fill ${cls}" style="width:0" data-w="${p}"></div><div class="half"></div></div><div class="val">${p}%</div>`;
+  document.getElementById('tallyOut').innerHTML=row('Pile A · against phones',pf,'us')+row('Pile B · against phones',pa,'');
+  setTimeout(()=>document.querySelectorAll('#tallyOut .fill').forEach(e=>e.style.width=e.dataset.w+'%'),50);
+}
+let cvI=1;function stepCV(){cvI++;const el=document.getElementById('cv'+cvI);if(el)el.classList.add('shown');}
+// board runner
+const PROPS=[
+ ['Proposal 1 · Yale University, 1961','"A study of memory and learning" · Stanley Milgram · 40 men from New Haven, paid $4.50'],
+ ['Proposal 2 · Stanford University, 1971','"A psychological study of prison life" · Philip Zimbardo · 24 male college students, $15 a day'],
+ ["Proposal 3 · Children's Hospital Los Angeles, 1971",'"The development of a girl found in isolation" · David Rigler\'s team · one girl, aged 13']];
+const STEPS=['Chair reads the proposal aloud (1 min)','Participant Advocate: "Did they really agree, knowing what they agreed to?"','Scientist: "Would this give good evidence? Could it be done another way?"','Risk Officer: "What could go wrong for them, and is what we learn worth it?"','Community Member: "Who carries the risk, and who gets the knowledge?"','Discuss changes: could it go ahead if something changed? Name the change. (2 min)','Vote on a secret slip. Chair counts: 4 of 5 yes to approve.','Everyone fills in their Decision Record row.'];
+function setP(i){state.p=i;state.s=0;save();sRender();bigReset();}
+function sRender(){
+  document.querySelectorAll('.ptabs button').forEach((b,i)=>b.classList.toggle('on',i===state.p));
+  document.getElementById('pTitle').textContent=PROPS[state.p][0];document.getElementById('pLine').textContent=PROPS[state.p][1];
+  document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<li class="${i===state.s?'on':i<state.s?'done':''}">${i+1}. ${s}</li>`).join('');
+}
+function sNext(){if(state.s<STEPS.length-1){state.s++;save();sRender();}}
+function sPrev(){if(state.s>0){state.s--;save();sRender();}}
+let big={left:480,id:null};
+function bigShow(){const L=Math.max(0,big.left);const el=document.getElementById('bigT');el.textContent=Math.floor(L/60)+':'+String(L%60).padStart(2,'0');el.classList.toggle('low',big.left<=60&&big.left>0);el.classList.toggle('done',big.left<=0);}
+function bigStart(){const b=document.getElementById('bigBtn');if(big.id){clearInterval(big.id);big.id=null;b.textContent='Start';return;}b.textContent='Pause';big.id=setInterval(()=>{big.left--;bigShow();if(big.left<=0){clearInterval(big.id);big.id=null;b.textContent='Start';}},1000);}
+function bigReset(){if(big.id)clearInterval(big.id);big={left:480,id:null};document.getElementById('bigBtn').textContent='Start';bigShow();}
+sRender();
+// verdict grid
+const VC=['','ap','ch','rj'],VL=['—','Approved','With changes','Rejected'];
+function vRender(){
+  const P=['1 · Milgram','2 · Stanford','3 · Genie'];
+  let h='<tr><th>Proposal</th><th>Board 1</th><th>Board 2</th><th>Board 3</th></tr>';
+  P.forEach((p,i)=>{h+=`<tr><th>${p}</th>`;for(let b=0;b<3;b++){const v=state.v[i+'-'+b]||0;h+=`<td class="c ${VC[v]}" onclick="vClick(${i},${b})">${VL[v]}</td>`;}h+='</tr>';});
+  document.getElementById('vg').innerHTML=h;
+}
+function vClick(i,b){const k=i+'-'+b;state.v[k]=((state.v[k]||0)+1)%4;save();vRender();}
+vRender();
+const rI={1:1,2:1,3:1};function stepR(i){rI[i]++;const el=document.getElementById('r'+i+'bcd'.charAt(rI[i]-2));if(el)el.classList.add('shown');}
+// timers
+const T=new Map();
+function tEl(btn){return btn.closest('.timerrow').querySelector('.timer');}
+function tShow(el,left){el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');el.classList.toggle('low',left<=30&&left>0);el.classList.toggle('done',left<=0);}
+function timerStart(btn){const el=tEl(btn);let st=T.get(el)||{left:+el.dataset.secs};if(st.id){clearInterval(st.id);st.id=null;btn.textContent='Start';T.set(el,st);return;}
+  btn.textContent='Pause';st.id=setInterval(()=>{st.left--;tShow(el,st.left);if(st.left<=0){clearInterval(st.id);st.id=null;btn.textContent='Start';}},1000);T.set(el,st);}
+function timerAdd(btn,n){const el=tEl(btn);const st=T.get(el)||{left:+el.dataset.secs};st.left=Math.max(0,st.left)+n;tShow(el,st.left);T.set(el,st);}
+function timerReset(btn){const el=tEl(btn);const st=T.get(el);if(st&&st.id)clearInterval(st.id);T.set(el,{left:+el.dataset.secs});tShow(el,+el.dataset.secs);const sb=btn.parentNode.querySelector('.btn.teal');if(sb)sb.textContent='Start';}
+go(Math.min(state.slide,slides.length-1));
+
+</script>
+</body>
+</html>
