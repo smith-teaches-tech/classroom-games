@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Same Data, Different Story — TOK Human Sciences L5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4; --paper-2:#ece4d3; --ink:#23201a; --ink-soft:#4a443a;
+    --rule:#c9bda3; --rule-soft:#dbd0ba;
+    --ox:#7a2e35; --hs:#2f6b5e; --gold:#b8862b; --shadow:rgba(40,33,22,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{background:var(--paper);
+    background-image:radial-gradient(circle at 18% 12%, rgba(255,255,255,.45), transparent 42%),radial-gradient(circle at 85% 78%, rgba(47,107,94,.06), transparent 55%);
+    color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.1vw,30px);line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+  .slide{position:absolute;inset:0;padding:9vh 6vw 9vh;display:none;flex-direction:column;overflow:auto;}
+  .slide.on{display:flex;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.22em;text-transform:uppercase;color:var(--hs);margin:0 0 .6em;}
+  h1{font-weight:700;font-size:2.6em;line-height:1.02;margin:0 0 .3em;}
+  h2{font-weight:700;font-size:1.75em;line-height:1.1;margin:0 0 .45em;}
+  p{margin:0 0 .6em;}
+  .soft{color:var(--ink-soft);}
+  .kq{border-left:4px solid var(--ox);padding:.3em 0 .3em .8em;font-style:italic;font-size:1.15em;margin:.4em 0 .8em;}
+  .tags{display:flex;gap:.5em;flex-wrap:wrap;margin:.4em 0;}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hs);color:var(--hs);border-radius:4px;padding:.3em .7em;}
+  .tag.fw{border-color:var(--ox);color:var(--ox);}
+  .mode{font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.16em;text-transform:uppercase;padding:.45em .9em;border-radius:20px;}
+  .mode.we{background:var(--ox);color:var(--paper);}
+  .mode.you{background:var(--hs);color:var(--paper);}
+  .ask{background:rgba(47,107,94,.07);border:1px solid var(--hs);border-radius:8px;padding:.6em .9em;margin:.4em 0;}
+  .ask b{color:var(--hs);}
+  .rules{font-size:1.05em;margin:.2em 0 .6em;padding-left:1.2em;}
+  .rules li{margin:0 0 .35em;}
+  .example{font-family:"JetBrains Mono",monospace;font-size:.7em;background:#fbf8f0;border:1px dashed var(--rule);border-radius:6px;padding:.6em .9em;display:inline-block;margin:.3em 0 .6em;}
+  .entry{display:grid;grid-template-columns:minmax(220px,26%) 1fr;gap:2vw;flex:1;min-height:0;}
+  textarea{width:100%;height:22vh;font-family:"JetBrains Mono",monospace;font-size:.7em;padding:.6em;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);resize:vertical;}
+  .btn{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.08em;padding:.8em 1.2em;border-radius:6px;cursor:pointer;border:1px solid var(--ox);background:var(--ox);color:var(--paper);margin:.5em .4em 0 0;}
+  .btn.ghost{background:transparent;color:var(--ox);}
+  .btn.teal{background:var(--hs);border-color:var(--hs);}
+  .note{font-family:"JetBrains Mono",monospace;font-size:.45em;color:var(--ink-soft);margin-top:.6em;}
+  .stats{display:flex;gap:2.2vw;flex-wrap:wrap;margin:.2em 0 .4em;}
+  .stat{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .stat b{display:block;font-size:2.6em;letter-spacing:0;color:var(--ink);}
+  .stat.r b{color:var(--ox);} .stat.a b{color:var(--hs);} .stat.g b{color:var(--gold);}
+  svg.plot{width:100%;height:auto;max-height:44vh;}
+  .reveal{display:none;} .reveal.shown{display:block;}
+  .card{background:#fbf8f0;border:1px solid var(--rule);border-radius:8px;padding:.8em 1em;font-size:.8em;box-shadow:0 1px 2px var(--shadow);}
+  .card h3{font-family:"JetBrains Mono",monospace;font-size:.6em;letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:2vw;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;}
+  ol.qs{margin:.2em 0;padding-left:1.2em;} ol.qs li{margin:0 0 .45em;}
+  .src{font-family:"JetBrains Mono",monospace;font-size:.42em;color:var(--ink-soft);margin-top:auto;padding-top:1em;}
+  .cutbox{border:2px solid var(--ox);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .cutbox h3,.breakbox h3{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin:0 0 .4em;}
+  .breakbox{border:2px solid var(--hs);border-radius:8px;padding:.6em .9em;font-size:.8em;}
+  .breakbox h3{color:var(--hs);}
+  .cutbox ul,.breakbox ul{margin:0;padding-left:1.1em;} .cutbox li,.breakbox li{margin:0 0 .3em;}
+  .tagq{font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.08em;text-transform:uppercase;color:var(--ox);margin-right:.4em;}
+  .nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.4vh 2.4vw;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-soft);background:linear-gradient(transparent,var(--paper) 40%);z-index:6;}
+  .nav button{font-family:inherit;font-size:13px;background:none;border:1px solid var(--rule);border-radius:5px;padding:6px 12px;cursor:pointer;color:var(--ink);}
+  .dots{display:flex;gap:6px;} .dots span{width:9px;height:9px;border-radius:50%;background:var(--rule);cursor:pointer;} .dots span.on{background:var(--ox);}
+  #notes{position:fixed;right:1.5vw;bottom:7vh;width:min(520px,44vw);max-height:70vh;overflow:auto;background:#fffdf7;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:18px;line-height:1.35;box-shadow:0 6px 24px var(--shadow);display:none;z-index:10;}
+  #notes.on{display:block;}
+  #notes h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
+  .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:center;flex:1;}
+  .art svg{width:100%;height:auto;max-height:60vh;display:block;}
+  .sweet{transform-box:fill-box;transform-origin:center;animation:bob 4.5s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 8deg));}}
+  .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  circle.drop{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both;}
+  @keyframes drop{from{transform:translateY(-260px);opacity:0;}to{transform:none;opacity:1;}}
+  .kqbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:1.2vw;padding:1vh 2.4vw;background:rgba(244,239,228,.94);border-bottom:1px solid var(--rule);z-index:4;font-size:15px;}
+  .kqbar .kqt{font-style:italic;flex:1;color:var(--ink-soft);line-height:1.25;}
+  .kqbar .kqt b{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--ox);margin-right:.5em;}
+  .kqbar .cc{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-soft);opacity:.55;}
+  .kqbar .cc.on{opacity:1;border-color:var(--hs);color:var(--paper);background:var(--hs);}
+  .kqbar .cc.fw{border-style:dashed;}
+  .commit{background:#fbf8f0;border:2px solid var(--hs);border-radius:10px;padding:1em 1.2em;}
+  .commit .cq{font-size:1.15em;line-height:1.3;margin:0 0 .5em;}
+  .timerrow{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;}
+  .timer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:2.2em;color:var(--hs);min-width:3.2em;}
+  .timer.low{color:var(--ox);} .timer.done{color:var(--ox);animation:pulse .8s ease-in-out infinite;}
+  /* ladder */
+  .ladderwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;flex:1;}
+  .ladder{display:flex;flex-direction:column-reverse;gap:.35em;position:relative;padding:0 1.2em;border-left:10px solid var(--gold);border-right:10px solid var(--gold);border-radius:4px;}
+  .rung{display:flex;align-items:center;justify-content:space-between;gap:.6em;background:#fbf8f0;border:2px solid var(--rule);border-radius:8px;padding:.35em .8em;cursor:pointer;user-select:none;transition:all .25s;}
+  .rung:hover{border-color:var(--hs);}
+  .rung .rl{font-weight:700;font-size:1.05em;}
+  .rung .rv{font-family:"JetBrains Mono",monospace;font-size:.7em;color:var(--hs);min-width:2.5em;text-align:right;}
+  .rung .rbar{height:.5em;background:var(--hs);border-radius:3px;transition:width .3s;}
+  .rung.top{border-color:var(--ox);}
+  .rung.top .rl{color:var(--ox);}
+  /* societies */
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:.45em 1em;align-items:center;margin:.4em 0 .6em;font-size:.82em;}
+  .bars .lab{white-space:nowrap;} .bars .lab small{font-family:"JetBrains Mono",monospace;font-size:.6em;color:var(--ink-soft);margin-left:.4em;}
+  .track{position:relative;height:1.15em;background:rgba(201,189,163,.35);border-radius:3px;}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--hs);width:0;transition:width .9s cubic-bezier(.3,1.2,.5,1);}
+  .fill.us{background:var(--ox);}
+  .half{position:absolute;left:50%;top:-.3em;bottom:-.3em;border-left:2px dashed var(--gold);}
+  .val{font-family:"JetBrains Mono",monospace;font-size:.8em;min-width:3.2em;}
+  .hidden-row .val{color:transparent;}
+  /* lines illusion */
+  .ml svg{width:100%;max-height:40vh;}
+  .guide{opacity:0;transition:opacity .6s;} .guide.shown{opacity:1;}
+  .coin{display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.1em;color:var(--gold);margin-left:.4em;}
+  .coin.spin{animation:spin .9s ease-out;}
+  @keyframes spin{from{transform:rotateY(0);}to{transform:rotateY(1440deg);}}
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin:.4em 0;}
+  .four .card{font-size:.72em;}
+  .four .card b.big{display:block;font-family:"JetBrains Mono",monospace;font-size:1.05em;color:var(--ox);margin-bottom:.3em;}
+</style>
+<style>
+  .docs{display:flex;gap:.6em;flex-wrap:wrap;margin:.6em 0;}
+  .docs a{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.06em;color:var(--ox);border:1px solid var(--ox);border-radius:5px;padding:.5em .9em;text-decoration:none;background:#fbf8f0;}
+  .docs a:hover{background:var(--ox);color:var(--paper);}
+  .tin{display:grid;grid-template-columns:repeat(2,1fr);gap:1vw;}
+  .tin label{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.08em;margin:0 .3em 0 .8em;}
+  .tin input{width:4em;font-family:"JetBrains Mono",monospace;font-size:.8em;padding:.2em .4em;border:1px solid var(--rule);border-radius:5px;}
+  .steps{list-style:none;padding:0;margin:0;font-size:.64em;}
+  .steps li{padding:.35em .7em;border-left:5px solid var(--rule);margin:0 0 .25em;border-radius:3px;color:var(--ink-soft);}
+  .steps li.on{border-left-color:var(--hs);background:rgba(47,107,94,.12);color:var(--ink);font-weight:700;}
+  .steps li.done{color:#a99f8a;}
+  .ptabs{display:flex;gap:.4em;margin:.2em 0 .5em;}
+  .ptabs button{font-family:"JetBrains Mono",monospace;font-size:.5em;padding:.6em 1em;border:1px solid var(--hs);background:transparent;color:var(--hs);border-radius:6px;cursor:pointer;}
+  .ptabs button.on{background:var(--hs);color:var(--paper);}
+  .vg{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:.6em;margin:.3em 0;}
+  .vg th,.vg td{border:1px solid var(--rule);padding:.6em .9em;text-align:center;}
+  .vg th{background:#fbf8f0;color:var(--ox);}
+  .vg td.c{cursor:pointer;min-width:9em;user-select:none;}
+  .vg td.ap{background:rgba(47,107,94,.85);color:var(--paper);} .vg td.ch{background:rgba(184,134,43,.85);color:var(--paper);} .vg td.rj{background:rgba(122,46,53,.85);color:var(--paper);}
+  .rv{display:none;margin:.3em 0;} .rv.shown{display:block;}
+  .rvcard{background:#fbf8f0;border-left:5px solid var(--hs);padding:.3em .8em;font-size:.62em;margin:0 0 .3em;border-radius:3px;}
+  .rvcard.cc{border-left-color:var(--gold);} .rvcard.ct{border-left-color:var(--ox);}
+  .rvcard b.h{font-family:"JetBrains Mono",monospace;font-size:.7em;letter-spacing:.12em;text-transform:uppercase;display:block;color:var(--hs);}
+  .rvcard.cc b.h{color:var(--gold);} .rvcard.ct b.h{color:var(--ox);}
+  .two{display:grid;grid-template-columns:auto 1fr 1fr;gap:0;font-size:.75em;}
+  .two div{border:1px solid var(--rule);padding:.6em .8em;min-height:4.2em;}
+  .two .hd{font-family:"JetBrains Mono",monospace;font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--ox);background:#fbf8f0;min-height:auto;display:flex;align-items:center;}
+  .chip{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.62em;padding:.3em .7em;border-radius:20px;background:var(--hs);color:var(--paper);margin:.15em;opacity:0;transition:opacity .5s;}
+  .chip.shown{opacity:1;}
+  .gate{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;}
+  .sbars{display:grid;grid-template-columns:auto 1fr auto;gap:.5em 1em;align-items:center;font-size:.8em;margin:.5em 0;}
+  .sbars .lab{white-space:nowrap;}
+</style>
+<style>
+  .chart svg{width:100%;max-height:46vh;}
+  .guesses textarea{height:16vh;}
+  .pin{display:grid;grid-template-columns:repeat(5,1fr);gap:.8vw;}
+  .pin label{font-family:"JetBrains Mono",monospace;font-size:.45em;letter-spacing:.08em;display:block;}
+  .pin input{width:100%;font-family:"JetBrains Mono",monospace;font-size:.9em;padding:.2em .4em;border:1px solid var(--rule);border-radius:5px;}
+  .stack{display:flex;height:2.2em;border:2px solid var(--ink);border-radius:4px;overflow:visible;position:relative;margin:.8em 0 .4em;}
+  .stack .seg{height:100%;display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:"JetBrains Mono",monospace;font-size:.5em;overflow:hidden;white-space:nowrap;transition:width .8s;}
+  .stack .line100{position:absolute;top:-.6em;bottom:-.6em;border-left:3px dashed var(--ox);}
+  .period{font-family:"JetBrains Mono",monospace;font-size:.5em;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:var(--paper);padding:.4em .9em;border-radius:20px;display:inline-block;margin-bottom:.6em;}
+  .termq{font-family:"JetBrains Mono",monospace;font-size:.62em;color:var(--hs);}
+</style>
+</head>
+<body>
+<style>
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;margin:.4em 0;}
+  .rt{font-family:"JetBrains Mono",monospace;font-size:.55em;border-collapse:collapse;width:100%;margin:.3em 0;}
+  .rt th,.rt td{border:1px solid var(--rule);padding:.45em .6em;text-align:left;}
+  .rt th{background:#fbf8f0;color:var(--ox);letter-spacing:.08em;text-transform:uppercase;font-size:.85em;}
+  .rt tr.on td{background:rgba(47,107,94,.12);font-weight:700;}
+  .bigtimer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:5em;color:var(--hs);line-height:1;}
+  .bigtimer.low{color:var(--ox);} .bigtimer.done{color:var(--ox);animation:pulse .8s ease-in-out infinite;}
+  .who{font-size:1.4em;font-weight:700;}
+  .cond{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.55em;letter-spacing:.14em;text-transform:uppercase;padding:.35em .8em;border-radius:20px;color:var(--paper);}
+  .cond.w{background:var(--ox);} .cond.a{background:var(--hs);}
+  .dataentry{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vw;}
+  .dataentry textarea{height:12vh;font-size:.6em;}
+  .dataentry label{font-family:"JetBrains Mono",monospace;font-size:.48em;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.3em;}
+  .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.1);}}
+</style>
+<!-- 1 -->
+<section class="slide" data-c="evidence explanation interpretation perspective" data-mode="we" data-notes="PERIOD 1. Student sheets out (packets NOT yet). Read the KQ and the concept list aloud. SAY: 'Today there's no psychology. You'll be economists, sociologists, public health researchers and demographers. Four concepts all lesson: evidence, explanation, interpretation, perspective. Every answer you give today should use at least one of them by name.'">
+<p class="kicker">TOK · Human Sciences · Lesson 5 · two periods</p>
+<div class="hero"><div>
+<h1>Same Data, Different Story</h1>
+<p class="kq">How far does the data a discipline collects decide the story it tells?</p>
+<div class="tags"><span class="tag">evidence</span><span class="tag">explanation</span><span class="tag">interpretation</span><span class="tag">perspective</span><span class="tag fw">methods and tools</span><span class="tag fw">perspectives</span><span class="tag fw">scope</span></div>
+<p class="soft" style="font-size:.7em">Economics · sociology · public health · demography</p>
+<div class="docs"><a href="student-sheet.pdf" target="_blank">Student sheet (PDF)</a><a href="case-packets.pdf" target="_blank">Case packets A–E (PDF · teacher prints, one per group)</a></div>
+</div><div class="art"><svg viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
+<polyline points="40,120 110,90 180,70 240,80 300,170 360,240 410,270" fill="none" stroke="#7a2e35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="pulse"><circle cx="110" cy="330" r="26" fill="#2f6b5e"/><circle cx="190" cy="330" r="26" fill="#b8862b"/><circle cx="270" cy="330" r="26" fill="#2f6b5e"/><circle cx="350" cy="330" r="26" fill="#b8862b"/></g>
+<text x="220" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="28" fill="#23201a">?</text>
+</svg></div></div>
+</section>
+<!-- 2 -->
+<section class="slide" data-c="evidence explanation" data-mode="we" data-notes="Click Show prediction, then Show what happened. SAY: 'In 1995 some criminologists warned that a new generation of violent teenagers was coming and crime would explode. Here's what actually happened.' Stress: almost everywhere, at once, and nobody predicted it. ASK: 'What kind of evidence is this chart? What can't it tell us?' (It shows WHAT changed, not WHY: that's an explanation, and we have to build it.)">
+<p class="kicker">The puzzle · US, FBI figures</p>
+<h2>Experts predicted a crime wave. What happened?</h2>
+<div class="chart"><svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono">
+<line x1="70" y1="280" x2="870" y2="280" stroke="#c9bda3" stroke-width="2"/><line x1="70" y1="30" x2="70" y2="280" stroke="#c9bda3" stroke-width="2"/>
+<g font-size="15" fill="#4a443a"><text x="70" y="305" text-anchor="middle">1980</text><text x="270" y="305" text-anchor="middle">1985</text><text x="470" y="305" text-anchor="middle">1990</text><text x="670" y="305" text-anchor="middle">1995</text><text x="870" y="305" text-anchor="middle">2000</text>
+<text x="60" y="285" text-anchor="end">0</text><text x="60" y="155" text-anchor="end">6</text><text x="60" y="47" text-anchor="end">11</text></g>
+<text x="80" y="22" font-size="14" fill="#7a2e35">Murders per 100,000 people</text>
+<polyline points="70,58 190,99 510,67" fill="none" stroke="#7a2e35" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#7a2e35"><circle cx="70" cy="58" r="7"/><circle cx="190" cy="99" r="7"/><circle cx="510" cy="67" r="7"/></g>
+<g font-size="14" fill="#23201a"><text x="70" y="48">10.2</text><text x="190" y="122">8.3</text><text x="510" y="56">9.8 (1991)</text></g>
+<g id="pred" style="opacity:0;transition:opacity .6s"><polyline points="510,67 870,35" fill="none" stroke="#b8862b" stroke-width="5" stroke-dasharray="10 8"/><text x="700" y="32" font-size="14" fill="#b8862b">the prediction</text></g>
+<g id="actual" style="opacity:0;transition:opacity .9s"><polyline points="510,67 830,156 870,161" fill="none" stroke="#2f6b5e" stroke-width="6" stroke-linecap="round"/><circle cx="830" cy="156" r="7" fill="#2f6b5e"/><circle cx="870" cy="161" r="7" fill="#2f6b5e"/><text x="780" y="190" font-size="14" fill="#2f6b5e">5.7 (1999) · 5.5 (2000)</text></g>
+</svg></div>
+<button class="btn ghost" onclick="document.getElementById('pred').style.opacity=1">Show prediction</button><button class="btn" onclick="document.getElementById('actual').style.opacity=1;document.getElementById('pz').classList.add('shown')">Show what happened</button>
+<p class="reveal" id="pz" style="font-size:.85em">1991–2001: murder <b>−43%</b> · violent crime <b>−34%</b> · property crime <b>−29%</b>. Almost everywhere, at about the same time.</p>
+</section>
+<!-- 3 -->
+<section class="slide" data-c="explanation perspective" data-mode="you" data-notes="Pairs, 2 minutes: one-line explanation. Type 5-8 guesses into the box (they're saved for period 2). Don't judge any of them. ASK: 'Where did your explanation come from: evidence, or what you already believed?' That's perspective. Keep the box: in period 2 you'll check which guesses matched a published explanation.">
+<p class="kicker">Pairs · 2 minutes</p>
+<h2>Why did crime fall? Your first explanation.</h2>
+<div class="guesses"><textarea id="guesses" placeholder="Type the class's guesses here, one per line" oninput="saveG()"></textarea></div>
+<div class="ask"><b>Ask:</b> Where did your explanation come from: <b>evidence</b>, or a <b>perspective</b> you already had?</div>
+<div class="timerrow"><div class="timer" data-secs="120">2:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,60)">+1 min</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+</section>
+<!-- 4 -->
+<section class="slide" data-c="evidence explanation interpretation" data-mode="we" data-notes="WE WORK, then a quick practice. Read the four possibilities. Then the timing test: it's the one tool that pushes toward possibility 1. PRACTICE: 'Children with bigger feet are better readers.' Click Show. LISTEN FOR possibility 3: age causes both. ASK: 'What evidence would you need to check?' (Compare children of the same age.) Use the words: the correlation is the evidence; which possibility you pick is an interpretation; only possibility 1 is a causal explanation.">
+<p class="kicker">The tool · four possibilities</p>
+<h2>Correlation is not causation… except when it is</h2>
+<p style="font-size:.8em">When A and B change together:</p>
+<div class="four">
+<div class="card"><b class="big">1</b>A causes B</div>
+<div class="card"><b class="big">2</b>B causes A<br><span class="soft">reverse cause</span></div>
+<div class="card"><b class="big">3</b>Something else causes both<br><span class="soft">third factor</span></div>
+<div class="card"><b class="big">4</b>Coincidence</div>
+</div>
+<div class="ask" style="font-size:.82em"><b>The test that pushes toward 1: timing across places.</b> If A changes at different times in different places, and B follows each time, 2–4 get harder to believe.</div>
+<div class="cols" style="grid-template-columns:1fr 1fr;font-size:.8em"><div class="card"><h3>Practice</h3>Children with bigger feet are better readers. Which possibility?</div>
+<div class="reveal" id="feet"><div class="card"><h3>Possibility 3</h3><b>Age</b> causes both. Compare children of the same age and the link disappears.</div></div></div>
+<button class="btn ghost" onclick="document.getElementById('feet').classList.add('shown')">Show</button>
+</section>
+<!-- 5 -->
+<section class="slide" data-c="perspective evidence" data-mode="we" data-notes="Packets out: ONE packet per group, and each group sees only its own. Five groups of 2-4 (if short of students, drop B). Read the rule aloud. SAY: 'You are not trying to find the truth about crime. You are building the best case your discipline's data allows, and being honest about what it can't see.' That's the TOK job.">
+<p class="kicker">Your discipline</p>
+<h2>Five groups, five disciplines</h2>
+<table class="rt"><tr><th>Packet</th><th>Discipline</th><th>Starting idea</th></tr>
+<tr><td>A</td><td>Economics</td><td>Crime is a choice; raise its cost and there's less of it.</td></tr>
+<tr><td>B</td><td>Urban sociology</td><td>Disorder breeds crime: "broken windows".</td></tr>
+<tr><td>C</td><td>Sociology of illegal markets</td><td>Illegal markets settle disputes with violence.</td></tr>
+<tr><td>D</td><td>Public health</td><td>What children are exposed to shapes the adults they become.</td></tr>
+<tr><td>E</td><td>Demography</td><td>Changes in who is born show up 18 years later.</td></tr></table>
+<div class="ask" style="font-size:.82em"><b>The rule:</b> use <b>only the data in your packet</b>. You are building the best case your discipline's evidence allows, and saying honestly what it can't see.</div>
+</section>
+<!-- 6 -->
+<section class="slide" data-c="evidence explanation interpretation perspective" data-mode="you" data-notes="25 minutes. Circulate with the packet prompts (teacher notes): A: does the economy pass the timing test in BOTH periods? Reverse cause is the real threat. B: don't rescue them from San Diego. C: gun vs non-gun homicide is the key evidence; property crime is the scope limit. D: why is comparing states stronger than the national chart? E: same logic as D; park moral objections as the ethics gate (L4). PUSH every group to use the step's term out loud.">
+<p class="kicker">Build your case · groups</p>
+<h2>Five steps</h2>
+<ol class="qs" style="font-size:.8em">
+<li><b>Describe</b>: what changed, by how much, and when? <span class="termq">evidence</span></li>
+<li><b>Timing</b>: does your cause come before the effect? Why that gap? <span class="termq">evidence</span></li>
+<li><b>Mechanism</b>: how would your cause produce less crime? One sentence. <span class="termq">explanation</span></li>
+<li><b>Four possibilities</b>: which one is your biggest threat? How does your data deal with it? <span class="termq">interpretation</span></li>
+<li><b>Limits</b>: what can't your data see? What would you need? <span class="termq">scope · perspective</span></li>
+</ol>
+<div class="timerrow"><div class="timer" data-secs="1500">25:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,60)">+1 min</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+</section>
+<!-- 7 -->
+<section class="slide" data-c="evidence explanation perspective" data-mode="you" data-notes="12 minutes to plan and rehearse. Every member speaks. They must give a PERCENTAGE: 'how much of the drop does your cause explain?' (Their best estimate from their data; you'll add them up in period 2.) Collect packets at the end or let groups keep them for period 2.">
+<p class="kicker">Plan your presentation · 4 minutes each · every member speaks</p>
+<h2>Your presentation (next period)</h2>
+<ol class="qs" style="font-size:.8em">
+<li><b>Who we are:</b> our discipline and the data we had.</li>
+<li><b>Our explanation:</b> what caused the drop, and <b>how much of it (a %)</b>.</li>
+<li><b>Our best evidence:</b> one table or number. Show it or draw it.</li>
+<li><b>The four possibilities:</b> why it isn't reverse cause, a third factor or coincidence.</li>
+<li><b>What our data can't see:</b> use the words <i>scope</i> and <i>perspective</i>.</li>
+</ol>
+<div class="timerrow"><div class="timer" data-secs="720">12:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,60)">+1 min</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+</section>
+<!-- 8 -->
+<section class="slide" data-c="evidence explanation interpretation perspective" data-mode="we" data-notes="PERIOD 2. Recall the KQ and the puzzle (go back to slide 2 if needed). Audience grid on the back of the sheet. Explain the audience job: for each group, their explanation, their best evidence, their biggest threat, one question.">
+<span class="period">Period 2</span>
+<p class="kq">How far does the data a discipline collects decide the story it tells?</p>
+<h2>Five groups, one drop in crime</h2>
+<div class="ask"><b>Your job while you listen:</b> fill in the audience grid. For each group: their <b>explanation</b>, their best <b>evidence</b>, the possibility that threatens them most, and one question.</div>
+</section>
+<!-- 9 -->
+<section class="slide" data-c="evidence explanation perspective" data-mode="you" data-notes="Press the group, then Start (4 minutes, then 1 minute of questions: press +1 min or reset). Order: A, C, D, E, then B last (B's own data breaks its story, which sets up the reveal). Write each group's claimed % on the board or type it straight into the next slide.">
+<p class="kicker">Presentations · 4 minutes + 1 minute of questions</p>
+<div class="ptabs"><button onclick="setG(0)">A · Economists</button><button onclick="setG(1)">C · Drug markets</button><button onclick="setG(2)">D · Public health</button><button onclick="setG(3)">E · Demographers</button><button onclick="setG(4)">B · Urban sociologists</button></div>
+<h2 id="gName"></h2>
+<div class="bigtimer" id="bigT">4:00</div>
+<button class="btn teal" id="bigBtn" onclick="bigStart()">Start</button><button class="btn ghost" onclick="bigAdd(60)">+1 min for questions</button><button class="btn ghost" onclick="bigReset()">Reset</button>
+<p class="soft" style="font-size:.7em;margin-top:.6em">Audience: explanation · evidence · biggest threat · your question.</p>
+</section>
+<!-- 10 -->
+<section class="slide" data-c="evidence explanation interpretation" data-mode="we" data-notes="Type each group's claimed percentage, then press Add them up. If the total passes 100%, the bar crosses the dashed line. ASK: 'Each group's evidence was real. So what's gone wrong?' Let them reach it: each discipline claimed the same drop, and the explanations can't all be fully right. If the class total is UNDER 100%, ask what's missing: who would explain the rest?">
+<p class="kicker">Our claims</p>
+<h2>How much of the drop did each group explain?</h2>
+<div class="pin">
+<div><label>A · ECONOMISTS %</label><input id="cA" type="number" oninput="saveC()"></div>
+<div><label>B · BROKEN WINDOWS %</label><input id="cB" type="number" oninput="saveC()"></div>
+<div><label>C · CRACK %</label><input id="cC" type="number" oninput="saveC()"></div>
+<div><label>D · LEAD %</label><input id="cD" type="number" oninput="saveC()"></div>
+<div><label>E · ABORTION %</label><input id="cE" type="number" oninput="saveC()"></div>
+</div>
+<button class="btn" onclick="addUp()">Add them up</button>
+<div class="stack" id="stack"><div class="line100" id="l100"></div></div>
+<p id="total" class="mono" style="font-size:.7em"></p>
+<div class="ask" style="font-size:.82em"><b>Ask:</b> Every group's <b>evidence</b> was real. If the total passes 100%, what does that tell us about each group's <b>explanation</b>?</div>
+</section>
+<!-- 11 -->
+<section class="slide" data-c="evidence explanation perspective" data-mode="we" data-notes="All five are real, published explanations. Click Show to reveal the published estimates row by row. Point at Levitt vs Reyes: Levitt says his four explain ALL of it; Reyes says lead alone explains more than half. Then the bonus facts: newspapers mentioned abortion 0 times; Levitt put lead in a footnote. ASK: 'Why would an economist leave lead in a footnote?' (His data and his discipline's toolkit didn't point him there: perspective.) Check the guesses box from period 1: which guesses match a published explanation?">
+<p class="kicker">Reveal · every group's explanation is a real, published one</p>
+<table class="rt" id="pub"><tr><th>Explanation</th><th>Who said so</th><th>Their estimate of the drop</th></tr>
+<tr class="rv"><td>More police</td><td>Levitt, economist (2004)</td><td>a tenth to a fifth</td></tr>
+<tr class="rv"><td>More prisoners</td><td>Levitt (2004)</td><td>about a third</td></tr>
+<tr class="rv"><td>Crack burning out</td><td>Levitt (2004)</td><td>about 15% of the murder drop</td></tr>
+<tr class="rv"><td>Abortion</td><td>Donohue &amp; Levitt (2001)</td><td>25–30% (first paper: up to 50%)</td></tr>
+<tr class="rv"><td>Lead</td><td>Reyes, economist (2007)</td><td>more than half of the violent-crime drop</td></tr>
+<tr class="rv"><td>Broken windows</td><td>newspapers' favourite</td><td>Levitt: little role</td></tr>
+<tr class="rv"><td>Strong economy</td><td>newspapers</td><td>Levitt: almost none for violent crime</td></tr></table>
+<button class="btn ghost" onclick="stepPub()">Show next</button>
+<p class="reveal" id="bonus" style="font-size:.78em">Levitt says his four explain <b>all</b> of it. Reyes says lead explains <b>more than half</b>. Newspapers mentioned abortion <b>0</b> times; Levitt put lead in a footnote as "highly speculative".</p>
+</section>
+<!-- 12 -->
+<section class="slide" data-c="evidence interpretation" data-mode="we" data-notes="CUT HERE IF BEHIND (skip to slide 13). One counterclaim per case. Ask each group: 'Did you already name this threat in your presentation?' Groups that did get the credit: that's what step 4 was for. On abortion: the coding error is a great example of the science gate working (other researchers checked the data).">
+<p class="kicker">Counterclaims · one per case</p>
+<h2>Every explanation has a threat</h2>
+<ul class="rules" style="font-size:.74em">
+<li><b>Police and prisons:</b> places hire police and fill prisons when crime rises: reverse cause.</li>
+<li><b>Broken windows:</b> San Diego did the opposite and its crime fell just as much.</li>
+<li><b>Crack:</b> explains killing, not the fall in theft and burglary.</li>
+<li><b>Lead:</b> the timing fits, but so does abortion's: same lag, same years.</li>
+<li><b>Abortion:</b> other researchers (Foote &amp; Goetz, 2005) found a coding error in the original study; fixing it roughly halved the effect. The authors admitted the error and say the effect survives. Other countries give mixed results.</li>
+</ul>
+<div class="ask" style="font-size:.8em"><b>Ask:</b> Did your group name its biggest threat before I showed it? Which possibility was it?</div>
+</section>
+<!-- 13 -->
+<section class="slide" data-c="evidence interpretation explanation" data-mode="we" data-notes="The strongest cut of the lesson. Lead (D) and abortion (E) used the SAME test (timing across states) on the SAME years, and both passed. ASK: 'So does the test work?' LISTEN FOR: the test rules things out (coincidence, national one-offs) but can't pick between two explanations that predict the same pattern. The evidence fits both; choosing one is an interpretation. Callback to L2: matching vs proving.">
+<p class="kicker">Groups D and E</p>
+<h2>Same test, same years, two explanations</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3>D · Lead</h3>Lead removed from the late 1970s → about 20 years later, crime falls. States that removed it faster saw faster falls.</div>
+<div class="card"><h3>E · Abortion</h3>Legal from 1970 or 1973 → about 18 years later, crime falls. States that legalised earlier saw earlier falls.</div>
+</div>
+<div class="ask" style="margin-top:.6em"><b>Ask:</b> Both passed the timing test. What does the test's <b>evidence</b> rule out, and what is left to <b>interpretation</b>?</div>
+<div class="cutbox" style="margin-top:.5em;font-size:.75em"><h3>Cut</h3>Fits vs proves: one test can support two explanations.</div>
+</section>
+<!-- 14 -->
+<section class="slide" data-c="evidence interpretation perspective" data-mode="we" data-notes="SOCIOLOGY SEGMENT, part 1. Start with the vote (hands). Then click Show. The FBI index never included drug crimes, so legalising marijuana cuts drug ARRESTS but doesn't touch the FBI rate. Two measures disagree on the size of the drop (34% vs 50%). Becker (1963), paraphrased: deviance is behaviour people label as deviant. ASK: 'So is the crime drop real?' (Yes, on both measures. But how BIG it is, and what counts, is decided by people.)">
+<p class="kicker">The sociologists' question · part 1</p>
+<h2>If a country legalises marijuana tomorrow, does crime fall?</h2>
+<button class="btn ghost" onclick="document.getElementById('cnt').classList.add('shown')">Show</button>
+<div class="reveal" id="cnt"><div class="cols" style="grid-template-columns:1fr 1fr;font-size:.78em">
+<div class="card"><h3>The FBI "crime rate"</h3>Counts only crimes <b>reported</b> to police, and only <b>eight</b>: murder, rape, robbery, assault, burglary, theft, car theft, arson. <b>Drug crimes aren't in it.</b></div>
+<div class="card"><h3>The victim survey</h3>Asks households what happened to them, reported or not.<br>1991–2001, violent crime: <b>−34%</b> (FBI) vs <b>−50%</b> (survey).</div></div>
+<p style="font-size:.78em;margin-top:.5em">New York, 1990s: drug arrests nearly <b>doubled</b> while the crime rate fell. Sociologist Howard Becker (1963): deviance is behaviour that people <b>label</b> as deviant.</p></div>
+</section>
+<!-- 15 -->
+<section class="slide" data-c="evidence interpretation" data-mode="you" data-notes="Pairs, 4 minutes, with their own packet. LISTEN FOR: A: prison numbers depend on sentencing laws; B: arrests for small offences rose because police chose to make them; C: drug arrests depend on drug laws; D: Reyes's crime data is reported crime; E: arrests by age. Cut: what counts as crime decides how much crime there is.">
+<p class="kicker">Pairs · your own packet · 4 minutes</p>
+<h2>Which of your numbers were made by people?</h2>
+<div class="ask">Find one number in your packet that would change if the <b>law</b> or the <b>way it was counted</b> changed, even though nobody behaved differently.</div>
+<div class="cutbox" style="margin-top:.6em;font-size:.8em"><h3>Cut</h3>What counts as crime decides how much crime there is.</div>
+<div class="timerrow"><div class="timer" data-secs="240">4:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,60)">+1 min</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div>
+</section>
+<!-- 16 -->
+<section class="slide" data-c="explanation perspective" data-mode="we" data-notes="SOCIOLOGY SEGMENT, part 2: reflexivity, L1 callback. ASK: 'In the 2/3 game, why did your guesses change in round 2?' (You knew how others were thinking.) Then broken windows: police who believe the theory make more small arrests, and those arrests become the evidence that the theory 'works'. Keep the two ideas apart: changing the COUNT changes the number without anyone behaving differently; reflexivity changes the BEHAVIOUR itself.">
+<p class="kicker">The sociologists' question · part 2 · remember the 2/3 game?</p>
+<h2>The theory changes the thing</h2>
+<div class="cols" style="grid-template-columns:1fr 1fr;font-size:.8em">
+<div class="card"><h3>Lesson 1 · the 2/3 game</h3>Once you knew how others were thinking, your own guess changed.</div>
+<div class="card"><h3>Broken windows</h3>Police who believe the theory make more small arrests. Those arrests become the <b>evidence</b> that the theory works.</div></div>
+<div class="ask" style="margin-top:.6em"><b>Ask:</b> Can a natural scientist's <b>explanation</b> change what a rock does? What does it mean that a human scientist's can?</div>
+</section>
+<!-- 17 -->
+<section class="slide" data-c="evidence explanation interpretation perspective" data-mode="we" data-notes="Pick ONE by time. Insist the answer uses the term in green by name.">
+<p class="kicker">Talk · one question · use the term in green</p>
+<div style="font-size:.82em">
+<p><span class="tagq">Methods &amp; tools</span>Your group had only its own data. Could you have found another group's explanation with it? <span class="termq">evidence</span></p>
+<p><span class="tagq">Perspectives</span>Five disciplines, five causes. Is one right, are all partly right, or is that the wrong question? <span class="termq">perspective · explanation</span></p>
+<p><span class="tagq">Scope</span>The crack data covers murder; the lead data covers violent crime. What happens when an explanation reaches beyond its data? <span class="termq">evidence</span></p>
+<p><span class="tagq">Methods &amp; tools</span>When the same test supports two causes, what is left for the knower to decide? <span class="termq">interpretation</span></p>
+</div>
+</section>
+<!-- 18 -->
+<section class="slide" data-c="evidence explanation interpretation perspective" data-mode="you" data-notes="10-12 minutes. Students pick ONE. Each question names the terms to use. Point at the cuts box.">
+<p class="kicker">Write · one paragraph</p>
+<div class="cols" style="grid-template-columns:1.35fr 1fr;font-size:.84em">
+<div style="font-size:.72em"><p><b>Choose ONE question:</b></p><ol class="qs">
+<li><i>Methods and tools:</i> Your group could see only what its data showed. Using <b>evidence</b> and <b>explanation</b>, how far does the data a discipline collects decide the explanation it finds?</li>
+<li><i>Perspectives:</i> Five disciplines explained the same drop, and their claims add up to more than 100%. Using <b>perspective</b> and <b>interpretation</b>: can't the human sciences find causes, or does each find part of one?</li>
+<li><i>Methods and tools:</i> "Correlation is not causation… except when it is." Using <b>evidence</b> and <b>explanation</b>, what must a human scientist show to move from a correlation to a cause?</li>
+<li><i>Scope:</i> Lead and abortion passed the same test in the same years. Using <b>evidence</b> and <b>interpretation</b>, what does that tell a knower?</li>
+<li><i>Methods and tools:</i> If a law removes a crime, crime "falls". Using <b>evidence</b> and <b>interpretation</b>, how far is "the crime rate" made by the people who count it?</li>
+<li><i>Perspectives:</i> A theory can change the behaviour it studies. Using <b>explanation</b> and <b>perspective</b>, what does that do to knowledge in the human sciences?</li></ol>
+<p><b>Your paragraph must:</b> use one case from today · name the framework part · use three terms by name · <b>make</b> a claim about knowledge, <b>back</b> it, <b>break</b> it, <b>cut</b> it.</p>
+<div class="timerrow"><div class="timer" data-secs="660">11:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerAdd(this,60)">+1 min</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div></div><div>
+<div class="cutbox"><h3>Cuts to watch for</h3><ul style="font-size:.9em">
+<li><b>Your data, your story</b></li><li><b>Correlation is not causation… except when it is</b></li><li><b>Fits vs proves</b></li><li><b>Five stories, one drop</b></li><li><b>A framework is a map, not the territory</b></li><li><b>What counts as crime decides how much crime there is</b></li><li><b>The theory changes the thing</b></li></ul></div>
+<div class="breakbox" style="margin-top:.6em"><h3>Break questions</h3><ul><li>What data didn't they have?</li><li>Which possibility did they not rule out?</li><li>Who decided what was counted?</li></ul></div>
+</div></div>
+</section>
+<!-- 19 -->
+<section class="slide" data-c="evidence explanation interpretation perspective" data-mode="we" data-notes="One-sentence answer to the KQ using one case and one term. Two read aloud. Show the claim.">
+<p class="kicker">Back to the question</p>
+<p class="kq">How far does the data a discipline collects decide the story it tells?</p>
+<div class="commit" style="margin:.4em 0 .8em"><div class="cq" style="font-size:1em">Final commit: answer in one sentence, using one case from today and one term by name.</div><div class="timerrow"><div class="timer" data-secs="60">1:00</div><button class="btn teal" onclick="timerStart(this)">Start</button><button class="btn ghost" onclick="timerReset(this)">Reset</button></div></div>
+<h2 class="reveal" id="closing">Each discipline found the cause its data could see. The drop was real, but what gets counted, and which explanation gets looked for, are decided by people.</h2>
+<div><button class="btn" onclick="document.getElementById('closing').classList.add('shown')">Show the claim</button></div>
+</section>
+<div class="kqbar"><div class="kqt"><b>KQ</b>How far does the data a discipline collects decide the story it tells?</div>
+<span class="cc" data-k="evidence">evidence</span><span class="cc" data-k="explanation">explanation</span><span class="cc" data-k="interpretation">interpretation</span><span class="cc" data-k="perspective">perspective</span><span class="cc fw">methods &amp; tools · perspectives · scope</span><span class="mode" id="modeBadge"></span></div>
+<div id="notes"><h4>Teacher notes · press N to hide</h4><div id="notesBody"></div></div>
+<div class="nav">
+  <button onclick="go(cur-1)">← Back</button>
+  <div class="dots" id="dots"></div>
+  <span><span id="count"></span> · <button onclick="toggleNotes()">Notes (N)</button></span>
+  <button onclick="go(cur+1)">Next →</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const KEY='tok-hs-samedata-v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.slide=state.slide||0; state.g=state.g||0; state.c=state.c||{}; state.guesses=state.guesses||'';
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+slides.forEach((s,i)=>{const d=document.createElement('span');d.onclick=()=>go(i);document.getElementById('dots').appendChild(d);});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('notesBody').innerHTML='<p>'+(slides[cur].dataset.notes||'')+'</p>';
+  state.slide=cur; save();
+  const on=(slides[cur].dataset.c||'').split(' ');document.querySelectorAll('.kqbar .cc[data-k]').forEach(e=>e.classList.toggle('on',on.includes(e.dataset.k)));
+  const mb=document.getElementById('modeBadge');const m=slides[cur].dataset.mode;mb.className='mode '+m;mb.textContent=m==='we'?'Together':'Your turn';
+}
+function toggleNotes(){document.getElementById('notes').classList.toggle('on');}
+document.addEventListener('keydown',e=>{
+  if(['TEXTAREA','INPUT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+  if(e.key==='n'||e.key==='N')toggleNotes();
+});
+// guesses
+document.getElementById('guesses').value=state.guesses;
+function saveG(){state.guesses=document.getElementById('guesses').value;save();}
+// presentations
+const GROUPS=['A · The economists','C · The drug-market sociologists','D · The public health researchers','E · The demographers','B · The urban sociologists'];
+function setG(i){state.g=i;save();gRender();bigReset();}
+function gRender(){document.querySelectorAll('.ptabs button').forEach((b,i)=>b.classList.toggle('on',i===state.g));document.getElementById('gName').textContent=GROUPS[state.g];}
+let big={left:240,id:null};
+function bigShow(){const L=Math.max(0,big.left);const el=document.getElementById('bigT');el.textContent=Math.floor(L/60)+':'+String(L%60).padStart(2,'0');el.classList.toggle('low',big.left<=30&&big.left>0);el.classList.toggle('done',big.left<=0);}
+function bigStart(){const b=document.getElementById('bigBtn');if(big.id){clearInterval(big.id);big.id=null;b.textContent='Start';return;}b.textContent='Pause';big.id=setInterval(()=>{big.left--;bigShow();if(big.left<=0){clearInterval(big.id);big.id=null;b.textContent='Start';}},1000);}
+function bigAdd(n){big.left=Math.max(0,big.left)+n;bigShow();}
+function bigReset(){if(big.id)clearInterval(big.id);big={left:240,id:null};document.getElementById('bigBtn').textContent='Start';bigShow();}
+gRender();bigShow();
+// claims
+const CK=['cA','cB','cC','cD','cE'],CL=['A','B','C','D','E'],CC=['#7a2e35','#b8862b','#2f6b5e','#4a443a','#8a5a2b'];
+CK.forEach(k=>{if(state.c[k]!=null)document.getElementById(k).value=state.c[k];});
+function saveC(){CK.forEach(k=>state.c[k]=document.getElementById(k).value);save();}
+function addUp(){
+  saveC();const v=CK.map(k=>Math.max(0,+(state.c[k]||0)));const t=v.reduce((a,b)=>a+b,0);
+  const scale=Math.max(100,t);const st=document.getElementById('stack');
+  st.innerHTML='<div class="line100" style="left:'+(100*100/scale)+'%"></div>'+v.map((x,i)=>x?`<div class="seg" style="width:0;background:${CC[i]}" data-w="${100*x/scale}">${CL[i]} ${x}%</div>`:'').join('');
+  setTimeout(()=>st.querySelectorAll('.seg').forEach(s=>s.style.width=s.dataset.w+'%'),50);
+  document.getElementById('total').innerHTML='Total: <b>'+t+'%</b>'+(t>100?' · more than the whole drop':t<100?' · less than the whole drop: who explains the rest?':'');
+}
+// reveal rows
+function stepPub(){const r=document.querySelector('#pub tr.rv:not(.shown)');if(r){r.classList.add('shown');r.style.display='table-row';}else document.getElementById('bonus').classList.add('shown');}
+// timers
+const T=new Map();
+function tEl(btn){return btn.closest('.timerrow').querySelector('.timer');}
+function tShow(el,left){el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');el.classList.toggle('low',left<=30&&left>0);el.classList.toggle('done',left<=0);}
+function timerStart(btn){const el=tEl(btn);let st=T.get(el)||{left:+el.dataset.secs};if(st.id){clearInterval(st.id);st.id=null;btn.textContent='Start';T.set(el,st);return;}
+  btn.textContent='Pause';st.id=setInterval(()=>{st.left--;tShow(el,st.left);if(st.left<=0){clearInterval(st.id);st.id=null;btn.textContent='Start';}},1000);T.set(el,st);}
+function timerAdd(btn,n){const el=tEl(btn);const st=T.get(el)||{left:+el.dataset.secs};st.left=Math.max(0,st.left)+n;tShow(el,st.left);T.set(el,st);}
+function timerReset(btn){const el=tEl(btn);const st=T.get(el);if(st&&st.id)clearInterval(st.id);T.set(el,{left:+el.dataset.secs});tShow(el,+el.dataset.secs);const sb=btn.parentNode.querySelector('.btn.teal');if(sb)sb.textContent='Start';}
+go(Math.min(state.slide,slides.length-1));
+
+</script>
+</body>
+</html>
